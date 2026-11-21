@@ -2,6 +2,25 @@
   "pageTitle": "DATABASES WORKSPACE",
   "status": "Engines Online",
   "description": "Designing normalized data architectures, high-performance indexing strategies, ACID transactional guarantees, and distributed caches.",
+  "explorer": {
+    "title": "Database skills",
+    "description": "Databases and tools for storing and querying application data.",
+    "filterLabel": "Filter by category",
+    "searchLabel": "Search skills",
+    "searchPlaceholder": "Search",
+    "noResults": "No skills match that search.",
+    "selectedLabel": "Selected skill",
+    "focusLabel": "What I use it for",
+    "learnMore": "View skill page",
+    "selectPrompt": "Choose a skill to see details.",
+    "categories": {
+      "all": "All",
+      "sql": "SQL",
+      "nosql": "NoSQL",
+      "cache": "Cache",
+      "orm": "Data tools"
+    }
+  },
   "activeEngines": "Active Engines",
   "bufferCacheHit": "Buffer Cache Hit",
   "queryTime": "P95 Query Time",

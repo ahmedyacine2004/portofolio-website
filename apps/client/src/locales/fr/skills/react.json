@@ -3,6 +3,45 @@
   "metaDescription": "Détails de l'espace de travail frontend pour ReactJS",
   "workspaceTitle": "ESPACE FRONTEND -ReactJS-",
   "workspaceSubtitle": "Architecture de composants, mises en page réactives, physique de mouvement et télémétrie de l'expérience utilisateur",
+  "compact": {
+    "title": "React",
+    "summary": "Créer des interfaces avec des composants réutilisables, des hooks et un état maîtrisé.",
+    "navigationTitle": "Frontend",
+    "navigationHint": "Choisir une compétence",
+    "searchLabel": "Rechercher une compétence",
+    "searchPlaceholder": "Rechercher",
+    "noResults": "Aucune compétence correspondante.",
+    "eyebrow": "Frontend",
+    "tabsLabel": "Détails de la compétence",
+    "focusTitle": "Choisir un sujet",
+    "approachTitle": "Ma méthode",
+    "stackTitle": "Outils et concepts",
+    "tabs": { "focus": "Axes", "approach": "Méthode", "stack": "Outils" },
+    "focus": [
+      {
+        "label": "Composants",
+        "description": "Créer des éléments d'interface ciblés, réutilisables et composables."
+      },
+      {
+        "label": "Hooks et état",
+        "description": "Gérer l'état local et les comportements partagés avec des hooks."
+      },
+      {
+        "label": "Formulaires",
+        "description": "Gérer la saisie, la validation et l'envoi des formulaires."
+      },
+      {
+        "label": "Accessibilité",
+        "description": "Rendre les contrôles utilisables au clavier et avec les technologies d'assistance."
+      }
+    ],
+    "approach": [
+      "Garder les composants centrés sur une seule responsabilité.",
+      "Partager l'état uniquement lorsque c'est nécessaire.",
+      "Prévoir les états de chargement, les résultats vides et les erreurs."
+    ],
+    "stack": ["React 19", "TypeScript", "React Hook Form", "Zod"]
+  },
   "clientRuntime": "RUNTIME CLIENT",
   "lighthouseBadge": "Lighthouse 100/100",
   "fpsBadge": "Mouvement 60 FPS",

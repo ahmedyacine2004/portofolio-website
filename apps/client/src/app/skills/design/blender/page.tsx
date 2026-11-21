@@ -1,5 +1,4 @@
-import DesignView from '@/components/skills/DesignView';
-import { blenderWorkspaceData } from '@/data/skills/design-workspace';
+import SkillDetailView from '@/components/skills/SkillDetailView';
 
 export const metadata = {
   title: 'Blender Workspace | Skills',
@@ -7,11 +6,5 @@ export const metadata = {
 };
 
 export default function BlenderWorkspacePage() {
-  return (
-    <div className="h-full w-full overflow-y-auto bg-background p-6 text-foreground md:p-8 rounded-[8px]">
-      <div className="mx-auto max-w-[1400px]">
-        <DesignView data={blenderWorkspaceData} skillKey="blender" />
-      </div>
-    </div>
-  );
+  return <SkillDetailView category="design" skillKey="blender" />;
 }

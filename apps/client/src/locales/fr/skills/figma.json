@@ -3,6 +3,45 @@
   "metaDescription": "Détails de l'espace de travail outil de collaboration UI/UX moderne pour Figma",
   "workspaceTitle": "ESPACE DESIGN -Figma-",
   "workspaceSubtitle": "Systèmes de design UI/UX, art vectoriel, bibliothèque d'actifs visuels et galerie de prototypes",
+  "compact": {
+    "title": "Figma",
+    "summary": "Concevoir des interfaces, des composants réutilisables et des prototypes interactifs.",
+    "navigationTitle": "Design",
+    "navigationHint": "Choisir un outil",
+    "searchLabel": "Rechercher un outil de design",
+    "searchPlaceholder": "Rechercher",
+    "noResults": "Aucun outil correspondant.",
+    "eyebrow": "Design",
+    "tabsLabel": "Détails de la compétence",
+    "focusTitle": "Choisir un sujet",
+    "approachTitle": "Ma méthode",
+    "stackTitle": "Outils et concepts",
+    "tabs": { "focus": "Axes", "approach": "Méthode", "stack": "Outils" },
+    "focus": [
+      {
+        "label": "Maquettes",
+        "description": "Définir la structure des pages et les parcours utilisateur."
+      },
+      {
+        "label": "Composants",
+        "description": "Réutiliser les motifs d'interface avec des composants et variantes."
+      },
+      {
+        "label": "Prototypes",
+        "description": "Relier les écrans pour tester la navigation et les interactions."
+      },
+      {
+        "label": "Transmission",
+        "description": "Organiser les fichiers et rendre les spécifications faciles à consulter."
+      }
+    ],
+    "approach": [
+      "Commencer par la hiérarchie du contenu et les parcours.",
+      "Réutiliser les composants pour garder les écrans cohérents.",
+      "Vérifier les mises en page sur mobile et ordinateur."
+    ],
+    "stack": ["Composants", "Auto Layout", "Variantes", "Prototypage"]
+  },
   "creativeStudio": "STUDIO CRÉATIF",
   "autoLayoutBadge": "Auto Layout Prêt",
   "vectorPrecisionBadge": "Précision Vectorielle",

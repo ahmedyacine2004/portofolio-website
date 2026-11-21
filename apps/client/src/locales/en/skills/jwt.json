@@ -1,0 +1,41 @@
+{
+  "compact": {
+    "title": "JWT",
+    "summary": "Implement token-based authentication for API requests.",
+    "navigationTitle": "Backend",
+    "navigationHint": "Choose a technology",
+    "searchLabel": "Search backend technologies",
+    "searchPlaceholder": "Search",
+    "noResults": "No matching technologies.",
+    "eyebrow": "Backend",
+    "tabsLabel": "Skill details",
+    "focusTitle": "Choose a topic",
+    "approachTitle": "Implementation approach",
+    "stackTitle": "Related tools and concepts",
+    "tabs": { "focus": "Focus", "approach": "Approach", "stack": "Stack" },
+    "focus": [
+      {
+        "label": "Token validation",
+        "description": "Verify signatures and reject invalid or expired tokens."
+      },
+      {
+        "label": "Claims and expiry",
+        "description": "Keep claims minimal and use clear expiration policies."
+      },
+      {
+        "label": "Protected routes",
+        "description": "Check authentication before allowing access to a resource."
+      },
+      {
+        "label": "Authorization",
+        "description": "Apply access rules separately from token verification."
+      }
+    ],
+    "approach": [
+      "Keep signing secrets in environment configuration.",
+      "Validate expiration and expected token properties.",
+      "Return generic authentication errors without exposing sensitive details."
+    ],
+    "stack": ["JWT", "Passport.js", "NestJS Guards", "Environment Variables"]
+  }
+}

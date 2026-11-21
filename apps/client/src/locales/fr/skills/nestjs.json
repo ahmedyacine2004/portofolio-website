@@ -3,6 +3,45 @@
   "metaDescription": "Détails de l'espace de travail framework backend d'entreprise pour NestJS",
   "workspaceTitle": "ESPACE BACKEND -NestJS-",
   "workspaceSubtitle": "Runtime côté serveur, frontières architecturales et bancs d'essai de performance",
+  "compact": {
+    "title": "NestJS",
+    "summary": "Structurer des applications backend TypeScript avec des modules, des contrôleurs et des services.",
+    "navigationTitle": "Backend",
+    "navigationHint": "Choisir une technologie",
+    "searchLabel": "Rechercher une technologie backend",
+    "searchPlaceholder": "Rechercher",
+    "noResults": "Aucune technologie correspondante.",
+    "eyebrow": "Backend",
+    "tabsLabel": "Détails de la compétence",
+    "focusTitle": "Choisir un sujet",
+    "approachTitle": "Ma méthode",
+    "stackTitle": "Outils et concepts",
+    "tabs": { "focus": "Axes", "approach": "Méthode", "stack": "Outils" },
+    "focus": [
+      {
+        "label": "Modules",
+        "description": "Organiser les fonctionnalités liées et leurs providers."
+      },
+      {
+        "label": "Injection de dépendances",
+        "description": "Relier les services par des dépendances explicites."
+      },
+      {
+        "label": "Validation",
+        "description": "Valider les données des requêtes à la frontière de l'application."
+      },
+      {
+        "label": "Guards et pipes",
+        "description": "Appliquer l'authentification et la transformation des requêtes."
+      }
+    ],
+    "approach": [
+      "Organiser le code par fonctionnalité et garder les contrôleurs centrés sur HTTP.",
+      "Placer les règles métier dans les services et valider les entrées.",
+      "Garder les dépendances des modules explicites et testables."
+    ],
+    "stack": ["NestJS", "TypeScript", "Mongoose", "Jest"]
+  },
   "clientRuntime": "RUNTIME EN DIRECT",
   "lighthouseBadge": "Disponibilité 99.99%",
   "fpsBadge": "Latence < 25ms",

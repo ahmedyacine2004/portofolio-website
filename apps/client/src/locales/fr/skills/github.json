@@ -2,6 +2,33 @@
   "metaTitle": "Espace GitHub Actions | Compétences",
   "workspaceTitle": "ESPACE DEVOPS & OUTILS -GitHub Actions-",
   "workspaceSubtitle": "Pipelines CI/CD automatisés, builds matriciels, déploiements continus et sécurité des secrets",
+  "compact": {
+    "title": "GitHub",
+    "summary": "Gérer des dépôts et collaborer sur les changements avec GitHub.",
+    "navigationTitle": "DevOps et outils",
+    "navigationHint": "Choisir un outil",
+    "searchLabel": "Rechercher un outil DevOps",
+    "searchPlaceholder": "Rechercher",
+    "noResults": "Aucun outil correspondant.",
+    "eyebrow": "DevOps et outils",
+    "tabsLabel": "Détails de la compétence",
+    "focusTitle": "Choisir un sujet",
+    "approachTitle": "Ma méthode",
+    "stackTitle": "Outils et concepts",
+    "tabs": { "focus": "Axes", "approach": "Méthode", "stack": "Outils" },
+    "focus": [
+      { "label": "Dépôts", "description": "Organiser le code source et la documentation." },
+      { "label": "Pull requests", "description": "Examiner les changements avant leur fusion." },
+      { "label": "Issues", "description": "Suivre le travail et discuter des changements." },
+      { "label": "Permissions", "description": "Contrôler l'accès aux dépôts et workflows." }
+    ],
+    "approach": [
+      "Utiliser des branches ciblées et un historique clair.",
+      "Garder les pull requests faciles à examiner.",
+      "Documenter l'installation et les contributions au projet."
+    ],
+    "stack": ["Dépôts", "Pull requests", "Issues", "GitHub Actions"]
+  },
   "clusterHealthy": "RUNNER ACTIONS ACTIF",
   "uptimeBadge": "99.9% Uptime",
   "downtimeBadge": "Zéro temps d'arrêt",

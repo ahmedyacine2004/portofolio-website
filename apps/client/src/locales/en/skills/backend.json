@@ -2,6 +2,26 @@
   "pageTitle": "BACKEND WORKSPACE",
   "status": "Production Online",
   "description": "Architecting robust, secure, and scalable backend ecosystems. Engineered with NestJS, Node.js, TypeScript, MongoDB, and Redis.",
+  "explorer": {
+    "title": "Backend skills",
+    "description": "Tools for building APIs and backend services.",
+    "filterLabel": "Filter by category",
+    "searchLabel": "Search skills",
+    "searchPlaceholder": "Search",
+    "noResults": "No skills match that search.",
+    "selectedLabel": "Selected skill",
+    "focusLabel": "What I use it for",
+    "learnMore": "View skill page",
+    "selectPrompt": "Choose a skill to see details.",
+    "categories": {
+      "all": "All",
+      "runtime": "Runtime",
+      "frameworks": "Frameworks",
+      "api": "APIs",
+      "security": "Security",
+      "testing": "Testing"
+    }
+  },
   "runtimeEngine": "Runtime Engine",
   "primaryRegion": "Primary Region",
   "systemUptime": "System Uptime",

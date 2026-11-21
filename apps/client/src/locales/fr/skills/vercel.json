@@ -1,0 +1,38 @@
+{
+  "compact": {
+    "title": "Vercel",
+    "summary": "Déployer des applications web et gérer leurs environnements de publication.",
+    "navigationTitle": "DevOps et outils",
+    "navigationHint": "Choisir un outil",
+    "searchLabel": "Rechercher un outil DevOps",
+    "searchPlaceholder": "Rechercher",
+    "noResults": "Aucun outil correspondant.",
+    "eyebrow": "DevOps et outils",
+    "tabsLabel": "Détails de la compétence",
+    "focusTitle": "Choisir un sujet",
+    "approachTitle": "Ma méthode",
+    "stackTitle": "Outils et concepts",
+    "tabs": { "focus": "Axes", "approach": "Méthode", "stack": "Outils" },
+    "focus": [
+      {
+        "label": "Déploiements",
+        "description": "Publier des aperçus et des versions de production."
+      },
+      {
+        "label": "Environnements",
+        "description": "Adapter la configuration aux contextes de déploiement."
+      },
+      { "label": "Domaines", "description": "Associer les domaines aux déploiements appropriés." },
+      {
+        "label": "Intégration",
+        "description": "Relier le dépôt source au processus de publication."
+      }
+    ],
+    "approach": [
+      "Vérifier les aperçus avant de publier en production.",
+      "Gérer les variables sensibles dans les paramètres du projet.",
+      "Associer les déploiements à des révisions de code claires."
+    ],
+    "stack": ["Aperçus", "Production", "Domaines", "Variables d'environnement"]
+  }
+}

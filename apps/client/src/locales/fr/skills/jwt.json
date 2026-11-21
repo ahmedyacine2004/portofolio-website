@@ -1,0 +1,41 @@
+{
+  "compact": {
+    "title": "JWT",
+    "summary": "Mettre en place l'authentification par jeton pour les requêtes API.",
+    "navigationTitle": "Backend",
+    "navigationHint": "Choisir une technologie",
+    "searchLabel": "Rechercher une technologie backend",
+    "searchPlaceholder": "Rechercher",
+    "noResults": "Aucune technologie correspondante.",
+    "eyebrow": "Backend",
+    "tabsLabel": "Détails de la compétence",
+    "focusTitle": "Choisir un sujet",
+    "approachTitle": "Méthode d'implémentation",
+    "stackTitle": "Outils et concepts",
+    "tabs": { "focus": "Axes", "approach": "Méthode", "stack": "Outils" },
+    "focus": [
+      {
+        "label": "Validation des jetons",
+        "description": "Vérifier les signatures et rejeter les jetons invalides ou expirés."
+      },
+      {
+        "label": "Claims et expiration",
+        "description": "Limiter les claims et définir une expiration claire."
+      },
+      {
+        "label": "Routes protégées",
+        "description": "Vérifier l'authentification avant l'accès à une ressource."
+      },
+      {
+        "label": "Autorisation",
+        "description": "Appliquer les règles d'accès séparément de la validation du jeton."
+      }
+    ],
+    "approach": [
+      "Garder les secrets de signature dans la configuration d'environnement.",
+      "Vérifier l'expiration et les propriétés attendues du jeton.",
+      "Retourner des erreurs génériques sans exposer de détails sensibles."
+    ],
+    "stack": ["JWT", "Passport.js", "Guards NestJS", "Variables d'environnement"]
+  }
+}

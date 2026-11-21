@@ -1,0 +1,38 @@
+{
+  "compact": {
+    "title": "Nginx",
+    "summary": "Configurer un serveur web et un proxy inverse pour les applications.",
+    "navigationTitle": "DevOps et outils",
+    "navigationHint": "Choisir un outil",
+    "searchLabel": "Rechercher un outil DevOps",
+    "searchPlaceholder": "Rechercher",
+    "noResults": "Aucun outil correspondant.",
+    "eyebrow": "DevOps et outils",
+    "tabsLabel": "Détails de la compétence",
+    "focusTitle": "Choisir un sujet",
+    "approachTitle": "Ma méthode",
+    "stackTitle": "Outils et concepts",
+    "tabs": { "focus": "Axes", "approach": "Méthode", "stack": "Outils" },
+    "focus": [
+      {
+        "label": "Proxy inverse",
+        "description": "Acheminer les requêtes vers les services applicatifs."
+      },
+      {
+        "label": "Serveur web",
+        "description": "Servir les ressources statiques avec des types adaptés."
+      },
+      {
+        "label": "Routage",
+        "description": "Associer les hôtes et chemins aux destinations prévues."
+      },
+      { "label": "TLS", "description": "Configurer le trafic HTTPS et les certificats." }
+    ],
+    "approach": [
+      "Garder les règles de routage explicites et faciles à vérifier.",
+      "Transmettre les en-têtes nécessaires aux services en amont.",
+      "Tester la configuration avant de la recharger."
+    ],
+    "stack": ["Proxy inverse", "Hôtes virtuels", "TLS", "Routage HTTP"]
+  }
+}

@@ -2,6 +2,26 @@
   "pageTitle": "DEVOPS & TOOLS WORKSPACE",
   "status": "Cluster Active (3 Nodes)",
   "description": "Architecting robust CI/CD pipelines, container orchestration with Docker & Kubernetes, zero-downtime rolling updates, and cloud infrastructure.",
+  "explorer": {
+    "title": "DevOps & tools",
+    "description": "Tools for shipping, hosting, and maintaining applications.",
+    "filterLabel": "Filter by category",
+    "searchLabel": "Search skills",
+    "searchPlaceholder": "Search",
+    "noResults": "No skills match that search.",
+    "selectedLabel": "Selected skill",
+    "focusLabel": "What I use it for",
+    "learnMore": "View skill page",
+    "selectPrompt": "Choose a skill to see details.",
+    "categories": {
+      "all": "All",
+      "containers": "Containers",
+      "ci-cd": "CI / CD",
+      "hosting": "Hosting",
+      "networking": "Networking",
+      "workflow": "Workflow"
+    }
+  },
   "platformTooling": "Platform Tooling",
   "systemSLAUptime": "System SLA Uptime",
   "p95BuildTime": "P95 Build Time",

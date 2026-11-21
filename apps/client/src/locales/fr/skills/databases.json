@@ -2,6 +2,51 @@
   "pageTitle": "ESPACE BASES DE DONNÉES",
   "status": "Moteurs en ligne",
   "description": "Concevoir des architectures de données normalisées, des stratégies d'indexation performantes, des garanties transactionnelles ACID et des caches distribués.",
+  "explorer": {
+    "title": "Compétences bases de données",
+    "description": "Des bases de données et outils pour stocker et interroger les données.",
+    "filterLabel": "Filtrer par catégorie",
+    "searchLabel": "Rechercher une compétence",
+    "searchPlaceholder": "Rechercher",
+    "noResults": "Aucune compétence ne correspond à cette recherche.",
+    "selectedLabel": "Compétence sélectionnée",
+    "focusLabel": "Utilisations",
+    "learnMore": "Voir la page",
+    "selectPrompt": "Choisissez une compétence pour voir les détails.",
+    "categories": {
+      "all": "Tout",
+      "sql": "SQL",
+      "nosql": "NoSQL",
+      "cache": "Cache",
+      "orm": "Outils de données"
+    },
+    "skills": {
+      "postgresql": {
+        "summary": "Stocker des données relationnelles avec SQL et des transactions.",
+        "focus": ["Schémas et relations", "Index", "Requêtes et migrations"]
+      },
+      "mysql": {
+        "summary": "Utiliser des bases relationnelles et des requêtes SQL.",
+        "focus": ["Conception des tables", "Jointures et requêtes", "Index"]
+      },
+      "mongodb": {
+        "summary": "Modéliser et interroger des données sous forme de documents.",
+        "focus": ["Schémas de documents", "Modèles Mongoose", "Agrégation"]
+      },
+      "firebase": {
+        "summary": "Utiliser des services de données gérés dans des applications web.",
+        "focus": ["Firestore", "Mises à jour en temps réel", "SDK Firebase"]
+      },
+      "redis": {
+        "summary": "Mettre en cache les données fréquemment utilisées.",
+        "focus": ["Données clé-valeur", "Cache", "Expiration"]
+      },
+      "orm": {
+        "summary": "Relier les modèles applicatifs aux bases relationnelles.",
+        "focus": ["Modèles typés", "Requêtes", "Migrations de schéma"]
+      }
+    }
+  },
   "activeEngines": "Moteurs actifs",
   "bufferCacheHit": "Taux de cache tampon",
   "queryTime": "Temps de requête P95",

@@ -2,6 +2,56 @@
   "pageTitle": "ESPACE BACKEND",
   "status": "Production en ligne",
   "description": "Concevoir des écosystèmes backend robustes, sécurisés et évolutifs. Construit avec NestJS, Node.js, TypeScript, MongoDB et Redis.",
+  "explorer": {
+    "title": "Compétences backend",
+    "description": "Des outils pour créer des API et des services backend.",
+    "filterLabel": "Filtrer par catégorie",
+    "searchLabel": "Rechercher une compétence",
+    "searchPlaceholder": "Rechercher",
+    "noResults": "Aucune compétence ne correspond à cette recherche.",
+    "selectedLabel": "Compétence sélectionnée",
+    "focusLabel": "Utilisations",
+    "learnMore": "Voir la page",
+    "selectPrompt": "Choisissez une compétence pour voir les détails.",
+    "categories": {
+      "all": "Tout",
+      "runtime": "Runtime",
+      "frameworks": "Frameworks",
+      "api": "API",
+      "security": "Sécurité",
+      "testing": "Tests"
+    },
+    "skills": {
+      "nodejs": {
+        "summary": "Exécuter des services JavaScript et des applications backend.",
+        "focus": ["Entrées-sorties asynchrones", "Services HTTP", "Écosystème de paquets"]
+      },
+      "nestjs": {
+        "summary": "Structurer des API TypeScript avec des modules et des providers.",
+        "focus": [
+          "Modules et injection de dépendances",
+          "Contrôleurs et services",
+          "Validation des requêtes"
+        ]
+      },
+      "express": {
+        "summary": "Créer des API légères avec des routes et des middlewares.",
+        "focus": ["Gestionnaires de routes", "Middlewares", "Gestion des erreurs"]
+      },
+      "rest": {
+        "summary": "Concevoir des routes HTTP prévisibles pour les données d'une application.",
+        "focus": ["Routes par ressource", "Validation des requêtes", "Réponses cohérentes"]
+      },
+      "jwt": {
+        "summary": "Ajouter l'authentification par jeton aux requêtes API.",
+        "focus": ["Validation des jetons", "Routes protégées", "Contrôle d'accès"]
+      },
+      "testing": {
+        "summary": "Tester les services et le comportement des API.",
+        "focus": ["Tests unitaires", "Tests d'intégration HTTP", "Régressions"]
+      }
+    }
+  },
   "runtimeEngine": "Moteur runtime",
   "primaryRegion": "Région principale",
   "systemUptime": "Disponibilité système",

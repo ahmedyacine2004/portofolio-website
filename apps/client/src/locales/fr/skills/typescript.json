@@ -3,6 +3,45 @@
   "metaDescription": "Détails de l'espace de travail développement sécurisé pour TypeScript",
   "workspaceTitle": "ESPACE SYSTÈME DE TYPES -TypeScript-",
   "workspaceSubtitle": "Analyse statique, métaprogrammation de types génériques, contrats de sécurité à l'exécution et télémétrie du compilateur",
+  "compact": {
+    "title": "TypeScript",
+    "summary": "Ajouter des types clairs aux interfaces, aux données d'API et à la logique partagée.",
+    "navigationTitle": "Frontend",
+    "navigationHint": "Choisir une compétence",
+    "searchLabel": "Rechercher une compétence",
+    "searchPlaceholder": "Rechercher",
+    "noResults": "Aucune compétence correspondante.",
+    "eyebrow": "Frontend",
+    "tabsLabel": "Détails de la compétence",
+    "focusTitle": "Choisir un sujet",
+    "approachTitle": "Ma méthode",
+    "stackTitle": "Outils et concepts",
+    "tabs": { "focus": "Axes", "approach": "Méthode", "stack": "Outils" },
+    "focus": [
+      {
+        "label": "Contrats de composants",
+        "description": "Définir des props et des événements clairement typés."
+      },
+      {
+        "label": "Modèles de données",
+        "description": "Décrire explicitement les réponses d'API et l'état applicatif."
+      },
+      {
+        "label": "Raffinement des types",
+        "description": "Traiter les différents états avec des gardes et des unions."
+      },
+      {
+        "label": "Types réutilisables",
+        "description": "Utiliser les génériques et les types utilitaires quand ils clarifient le code."
+      }
+    ],
+    "approach": [
+      "Préférer des types précis aux valeurs trop générales ou implicites.",
+      "Valider les données non fiables aux frontières de l'application.",
+      "Garder les types près de la fonctionnalité qui les utilise."
+    ],
+    "stack": ["TypeScript strict", "Interfaces", "Génériques", "Zod"]
+  },
   "clientRuntime": "MOTEUR DE COMPILATION",
   "lighthouseBadge": "Mode Strict 100%",
   "fpsBadge": "Politique Zéro Any",

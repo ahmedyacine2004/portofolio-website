@@ -3,6 +3,42 @@
   "metaDescription": "Détails de l'espace de travail framework full-stack pour Next.js",
   "workspaceTitle": "ESPACE FULL-STACK -Next.js-",
   "workspaceSubtitle": "Rendu côté serveur, architecture App Router, pipelines d'API et télémétrie de déploiement en production",
+  "compact": {
+    "title": "Next.js",
+    "summary": "Créer des applications React avec l'App Router, le rendu serveur et les gestionnaires de routes.",
+    "navigationTitle": "Frontend",
+    "navigationHint": "Choisir une compétence",
+    "searchLabel": "Rechercher une compétence",
+    "searchPlaceholder": "Rechercher",
+    "noResults": "Aucune compétence correspondante.",
+    "eyebrow": "Frontend",
+    "tabsLabel": "Détails de la compétence",
+    "focusTitle": "Choisir un sujet",
+    "approachTitle": "Ma méthode",
+    "stackTitle": "Outils et concepts",
+    "tabs": { "focus": "Axes", "approach": "Méthode", "stack": "Outils" },
+    "focus": [
+      {
+        "label": "App Router",
+        "description": "Organiser les routes et les mises en page selon la structure de l'application."
+      },
+      {
+        "label": "Interface serveur et client",
+        "description": "Utiliser les composants serveur par défaut et réserver les composants client aux interactions."
+      },
+      {
+        "label": "Données et routes",
+        "description": "Relier les pages aux données et traiter les requêtes dans les route handlers."
+      },
+      { "label": "Rendu", "description": "Choisir le rendu et le cache adaptés à chaque page." }
+    ],
+    "approach": [
+      "Limiter le JavaScript client aux éléments interactifs.",
+      "Prévoir des états de chargement et d'erreur au niveau des routes.",
+      "Utiliser les métadonnées et une structure sémantique adaptée."
+    ],
+    "stack": ["App Router", "React Server Components", "Route Handlers", "TypeScript"]
+  },
   "clientRuntime": "RUNTIME SERVEUR / CLIENT",
   "lighthouseBadge": "Lighthouse 100/100",
   "fpsBadge": "Optimisé Edge",

@@ -3,6 +3,45 @@
   "metaDescription": "Détails de l'espace de travail compositing numérique, manipulation de photos et retouche pour Photoshop",
   "workspaceTitle": "ESPACE DESIGN -Photoshop-",
   "workspaceSubtitle": "Compositing numérique, retouche photo, séparation de fréquences et conception d'actifs créatifs",
+  "compact": {
+    "title": "Photoshop",
+    "summary": "Retoucher des images et composer des éléments visuels pour des projets numériques.",
+    "navigationTitle": "Design",
+    "navigationHint": "Choisir un outil",
+    "searchLabel": "Rechercher un outil de design",
+    "searchPlaceholder": "Rechercher",
+    "noResults": "Aucun outil correspondant.",
+    "eyebrow": "Design",
+    "tabsLabel": "Détails de la compétence",
+    "focusTitle": "Choisir un sujet",
+    "approachTitle": "Ma méthode",
+    "stackTitle": "Outils et concepts",
+    "tabs": { "focus": "Axes", "approach": "Méthode", "stack": "Outils" },
+    "focus": [
+      {
+        "label": "Retouche d'image",
+        "description": "Recadrer, retoucher et ajuster les images selon leur usage."
+      },
+      {
+        "label": "Calques et masques",
+        "description": "Réaliser des modifications réversibles avec des calques et masques."
+      },
+      {
+        "label": "Composition",
+        "description": "Assembler des éléments visuels en préservant contours et éclairage."
+      },
+      {
+        "label": "Export",
+        "description": "Optimiser le format et les dimensions des images livrées."
+      }
+    ],
+    "approach": [
+      "Conserver les sources et travailler de façon non destructive.",
+      "Utiliser des masques pour modifier une image sans perdre de détails.",
+      "Vérifier la qualité et le poids des fichiers avant la livraison."
+    ],
+    "stack": ["Calques", "Masques", "Composition", "Export d'image"]
+  },
   "creativeStudio": "STUDIO CRÉATIF",
   "autoLayoutBadge": "Prêt pour Raster & RAW",
   "vectorPrecisionBadge": "Perfection du Pixel",

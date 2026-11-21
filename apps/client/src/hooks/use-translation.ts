@@ -17,6 +17,7 @@ import gitSkillEn from '@/locales/en/skills/git.json';
 import githubSkillEn from '@/locales/en/skills/github.json';
 import htmlCssSkillEn from '@/locales/en/skills/html-css.json';
 import illustratorSkillEn from '@/locales/en/skills/illustrator.json';
+import jwtSkillEn from '@/locales/en/skills/jwt.json';
 import mongodbSkillEn from '@/locales/en/skills/mongodb.json';
 import mysqlSkillEn from '@/locales/en/skills/mysql.json';
 import nestjsSkillEn from '@/locales/en/skills/nestjs.json';
@@ -44,11 +45,14 @@ import figmaSkillFr from '@/locales/fr/skills/figma.json';
 import frontendSkillFr from '@/locales/fr/skills/frontend.json';
 import gitSkillFr from '@/locales/fr/skills/git.json';
 import githubSkillFr from '@/locales/fr/skills/github.json';
+import githubActionsSkillFr from '@/locales/fr/skills/github-actions.json';
 import htmlCssSkillFr from '@/locales/fr/skills/html-css.json';
 import illustratorSkillFr from '@/locales/fr/skills/illustrator.json';
+import jwtSkillFr from '@/locales/fr/skills/jwt.json';
 import mongodbSkillFr from '@/locales/fr/skills/mongodb.json';
 import mysqlSkillFr from '@/locales/fr/skills/mysql.json';
 import nestjsSkillFr from '@/locales/fr/skills/nestjs.json';
+import nginxSkillFr from '@/locales/fr/skills/nginx.json';
 import nextjsSkillFr from '@/locales/fr/skills/nextjs.json';
 import nodejsSkillFr from '@/locales/fr/skills/nodejs.json';
 import photoshopSkillFr from '@/locales/fr/skills/photoshop.json';
@@ -58,6 +62,7 @@ import reactSkillFr from '@/locales/fr/skills/react.json';
 import renderSkillFr from '@/locales/fr/skills/render.json';
 import tailwindSkillFr from '@/locales/fr/skills/tailwindcss.json';
 import typescriptSkillFr from '@/locales/fr/skills/typescript.json';
+import vercelSkillFr from '@/locales/fr/skills/vercel.json';
 import { useLanguageStore } from '@/stores/language.store';
 
 const translations = {
@@ -77,6 +82,7 @@ const translations = {
       nodejs: nodejsSkillEn,
       expressjs: expressjsSkillEn,
       express: expressjsSkillEn,
+      jwt: jwtSkillEn,
       mongodb: mongodbSkillEn,
       postgresql: postgresqlSkillEn,
       postgres: postgresqlSkillEn,
@@ -122,6 +128,7 @@ const translations = {
       nodejs: nodejsSkillFr,
       expressjs: expressjsSkillFr,
       express: expressjsSkillFr,
+      jwt: jwtSkillFr,
       mongodb: mongodbSkillFr,
       postgresql: postgresqlSkillFr,
       postgres: postgresqlSkillFr,
@@ -134,13 +141,15 @@ const translations = {
       blender: blenderSkillFr,
       git: gitSkillFr,
       github: githubSkillFr,
-      'github-actions': githubSkillFr,
-      githubactions: githubSkillFr,
+      'github-actions': githubActionsSkillFr,
+      githubactions: githubActionsSkillFr,
+      nginx: nginxSkillFr,
       docker: dockerSkillFr,
       'docker-kubernetes': dockerSkillFr,
       dockerkubernetes: dockerSkillFr,
       postman: postmanSkillFr,
       render: renderSkillFr,
+      vercel: vercelSkillFr,
       databases: databasesSkillFr,
       design: designSkillFr,
       'devops-tools': devopsSkillFr,

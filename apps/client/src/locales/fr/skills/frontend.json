@@ -6,6 +6,69 @@
   "lighthouseScore": "Score Lighthouse",
   "hardwareMotion": "Mouvement matériel",
   "accessibilityGrade": "Niveau d'accessibilité",
+  "description": "Des outils pour créer des applications web accessibles et adaptatives.",
+  "explorer": {
+    "eyebrow": "Frontend",
+    "title": "Compétences frontend",
+    "description": "Les outils que j'utilise pour créer des applications web accessibles et adaptatives.",
+    "filterLabel": "Filtrer par catégorie",
+    "searchLabel": "Rechercher une compétence",
+    "searchPlaceholder": "Rechercher",
+    "noResults": "Aucune compétence ne correspond à cette recherche.",
+    "selectedLabel": "Compétence sélectionnée",
+    "focusLabel": "Utilisations",
+    "learnMore": "Voir la page",
+    "selectPrompt": "Choisissez une compétence pour voir les détails.",
+    "categories": {
+      "all": "Tout",
+      "core": "Fondamentaux",
+      "frameworks": "Frameworks",
+      "ui": "Interface",
+      "tools": "Outils"
+    },
+    "skills": {
+      "react": {
+        "summary": "Créer des interfaces réutilisables avec des composants et des hooks.",
+        "focus": ["Conception de composants", "Hooks et état", "Interactions accessibles"]
+      },
+      "nextjs": {
+        "summary": "Créer des applications React avec l'App Router.",
+        "focus": ["App Router", "Composants serveur et client", "Gestionnaires de routes"]
+      },
+      "typescript": {
+        "summary": "Clarifier le code avec un typage strict et utile.",
+        "focus": ["Props typées", "Interfaces et génériques", "Refactorisations sûres"]
+      },
+      "javascript": {
+        "summary": "Utiliser JavaScript moderne pour créer des fonctionnalités web interactives.",
+        "focus": ["Code asynchrone", "API du navigateur", "Modules ES"]
+      },
+      "html-css": {
+        "summary": "Structurer des pages adaptatives avec du HTML sémantique.",
+        "focus": ["HTML sémantique", "Mises en page adaptatives", "Accessibilité"]
+      },
+      "tailwind": {
+        "summary": "Créer des interfaces cohérentes avec des classes utilitaires.",
+        "focus": ["Styles adaptatifs", "Tokens réutilisables", "Mode sombre"]
+      },
+      "shadcn": {
+        "summary": "Créer des interfaces à partir de composants accessibles et personnalisables.",
+        "focus": ["Primitives réutilisables", "Navigation clavier", "Interface cohérente"]
+      },
+      "state-data": {
+        "summary": "Gérer l'état partagé et les données serveur dans les applications React.",
+        "focus": [
+          "État client",
+          "Chargement et cache des données",
+          "États de chargement et d'erreur"
+        ]
+      },
+      "testing": {
+        "summary": "Repérer les problèmes tôt et tester le comportement de l'interface.",
+        "focus": ["Qualité du code", "Tests de composants", "Changements fiables"]
+      }
+    }
+  },
   "architecture": {
     "title": "Plan d'architecture frontend en 5 couches",
     "description": "Une vue structurée de la façon dont les interactions utilisateur traversent notre système de design, la hiérarchie des composants, les stores d'état, la couche de compilation et la physique du mouvement.",

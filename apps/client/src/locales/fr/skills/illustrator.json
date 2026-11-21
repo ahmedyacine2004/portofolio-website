@@ -3,6 +3,42 @@
   "metaDescription": "Design vectoriel, systèmes d'identité de marque, création d'icônes et détails de l'espace de travail d'illustration pour Adobe Illustrator",
   "workspaceTitle": "ESPACE DESIGN -Illustrator-",
   "workspaceSubtitle": "Design vectoriel pour actifs de marque, icônes, systèmes de conception évolutifs et illustration",
+  "compact": {
+    "title": "Illustrator",
+    "summary": "Créer des illustrations vectorielles évolutives pour les interfaces et l'identité visuelle.",
+    "navigationTitle": "Design",
+    "navigationHint": "Choisir un outil",
+    "searchLabel": "Rechercher un outil de design",
+    "searchPlaceholder": "Rechercher",
+    "noResults": "Aucun outil correspondant.",
+    "eyebrow": "Design",
+    "tabsLabel": "Détails de la compétence",
+    "focusTitle": "Choisir un sujet",
+    "approachTitle": "Ma méthode",
+    "stackTitle": "Outils et concepts",
+    "tabs": { "focus": "Axes", "approach": "Méthode", "stack": "Outils" },
+    "focus": [
+      {
+        "label": "Formes vectorielles",
+        "description": "Créer des visuels modifiables à partir de tracés et de formes."
+      },
+      {
+        "label": "Logos et icônes",
+        "description": "Préparer des éléments vectoriels nets pour le numérique."
+      },
+      {
+        "label": "Typographie",
+        "description": "Organiser le texte avec une hiérarchie et des espacements cohérents."
+      },
+      { "label": "Export", "description": "Préparer les fichiers SVG et raster pour le web." }
+    ],
+    "approach": [
+      "Garder les tracés et les calques organisés pour faciliter les modifications.",
+      "Vérifier la lisibilité à la taille d'utilisation.",
+      "Exporter uniquement les formats et dimensions nécessaires."
+    ],
+    "stack": ["Tracés vectoriels", "SVG", "Calques", "Typographie"]
+  },
   "creativeStudio": "STUDIO CRÉATIF",
   "autoLayoutBadge": "Prêt pour Vector & SVG",
   "vectorPrecisionBadge": "Infiniment Évolutif",

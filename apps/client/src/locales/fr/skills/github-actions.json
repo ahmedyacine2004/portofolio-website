@@ -1,0 +1,41 @@
+{
+  "compact": {
+    "title": "GitHub Actions",
+    "summary": "Automatiser les vérifications, la compilation et les déploiements dans GitHub.",
+    "navigationTitle": "DevOps et outils",
+    "navigationHint": "Choisir un outil",
+    "searchLabel": "Rechercher un outil DevOps",
+    "searchPlaceholder": "Rechercher",
+    "noResults": "Aucun outil correspondant.",
+    "eyebrow": "DevOps et outils",
+    "tabsLabel": "Détails de la compétence",
+    "focusTitle": "Choisir un sujet",
+    "approachTitle": "Ma méthode",
+    "stackTitle": "Outils et concepts",
+    "tabs": { "focus": "Axes", "approach": "Méthode", "stack": "Outils" },
+    "focus": [
+      {
+        "label": "Workflows",
+        "description": "Déclencher des tâches selon les événements du dépôt."
+      },
+      {
+        "label": "Jobs et étapes",
+        "description": "Structurer les vérifications en tâches compréhensibles."
+      },
+      {
+        "label": "Actions réutilisables",
+        "description": "Partager les étapes communes entre workflows."
+      },
+      {
+        "label": "Déploiement",
+        "description": "Automatiser la publication après les contrôles requis."
+      }
+    ],
+    "approach": [
+      "Exécuter les contrôles pertinents avant la fusion.",
+      "Limiter les permissions de chaque workflow.",
+      "Garder les secrets dans les paramètres sécurisés."
+    ],
+    "stack": ["Workflows YAML", "Jobs", "Actions", "Secrets"]
+  }
+}

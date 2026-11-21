@@ -3,6 +3,39 @@
   "metaDescription": "Modélisation 3D, rendu photoréaliste, animation et simulation — détails de l'espace de travail Blender",
   "workspaceTitle": "ESPACE DESIGN -Blender-",
   "workspaceSubtitle": "Modélisation 3D open-source, rendu photoréaliste, rigging et animation",
+  "compact": {
+    "title": "Blender",
+    "summary": "Créer des modèles 3D, des matériaux et des scènes rendues.",
+    "navigationTitle": "Design",
+    "navigationHint": "Choisir un outil",
+    "searchLabel": "Rechercher un outil de design",
+    "searchPlaceholder": "Rechercher",
+    "noResults": "Aucun outil correspondant.",
+    "eyebrow": "Design",
+    "tabsLabel": "Détails de la compétence",
+    "focusTitle": "Choisir un sujet",
+    "approachTitle": "Ma méthode",
+    "stackTitle": "Outils et concepts",
+    "tabs": { "focus": "Axes", "approach": "Méthode", "stack": "Outils" },
+    "focus": [
+      {
+        "label": "Modélisation",
+        "description": "Créer et affiner les maillages d'une scène ou d'un élément."
+      },
+      { "label": "Matériaux", "description": "Définir les surfaces et les détails de texture." },
+      {
+        "label": "Éclairage",
+        "description": "Utiliser les sources lumineuses pour mettre en valeur la scène."
+      },
+      { "label": "Rendu", "description": "Régler la caméra, la résolution et le format de sortie." }
+    ],
+    "approach": [
+      "Nommer et organiser les modèles et objets de la scène.",
+      "Choisir une caméra et un éclairage adaptés au sujet.",
+      "Vérifier la qualité et le poids du rendu selon son utilisation."
+    ],
+    "stack": ["Modélisation", "Matériaux", "Éclairage", "Rendu"]
+  },
   "creativeStudio": "STUDIO CRÉATIF",
   "autoLayoutBadge": "Prêt pour Cycles & EEVEE",
   "vectorPrecisionBadge": "Rendu Photoréaliste",

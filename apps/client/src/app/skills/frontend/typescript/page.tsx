@@ -1,5 +1,4 @@
-import FrontendView from '@/components/skills/FrontendView';
-import { typescriptWorkspaceData } from '@/data/skills/typescript-workspace';
+import SkillDetailView from '@/components/skills/SkillDetailView';
 
 export const metadata = {
   title: 'TypeScript Workspace | Skills',
@@ -7,11 +6,5 @@ export const metadata = {
 };
 
 export default function TypeScriptWorkspacePage() {
-  return (
-    <div className="h-full w-full overflow-y-auto bg-background p-6 text-foreground md:p-8 rounded-[8px]">
-      <div className="mx-auto max-w-[1400px]">
-        <FrontendView data={typescriptWorkspaceData} skillKey="typescript" />
-      </div>
-    </div>
-  );
+  return <SkillDetailView category="frontend" skillKey="typescript" />;
 }

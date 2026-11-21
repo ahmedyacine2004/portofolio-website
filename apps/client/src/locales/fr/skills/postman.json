@@ -2,6 +2,39 @@
   "metaTitle": "Espace Postman | Compétences",
   "workspaceTitle": "ESPACE DEVOPS & OUTILS -Postman-",
   "workspaceSubtitle": "Développement d'API, suites de tests automatisés, serveurs mock et documentation de contrats",
+  "compact": {
+    "title": "Postman",
+    "summary": "Envoyer des requêtes API et organiser des vérifications reproductibles.",
+    "navigationTitle": "DevOps et outils",
+    "navigationHint": "Choisir un outil",
+    "searchLabel": "Rechercher un outil DevOps",
+    "searchPlaceholder": "Rechercher",
+    "noResults": "Aucun outil correspondant.",
+    "eyebrow": "DevOps et outils",
+    "tabsLabel": "Détails de la compétence",
+    "focusTitle": "Choisir un sujet",
+    "approachTitle": "Ma méthode",
+    "stackTitle": "Outils et concepts",
+    "tabs": { "focus": "Axes", "approach": "Méthode", "stack": "Outils" },
+    "focus": [
+      { "label": "Requêtes", "description": "Configurer méthodes, en-têtes, paramètres et corps." },
+      {
+        "label": "Collections",
+        "description": "Regrouper les requêtes liées à un service ou un flux."
+      },
+      {
+        "label": "Environnements",
+        "description": "Réutiliser les variables selon les environnements."
+      },
+      { "label": "Tests", "description": "Vérifier le statut et les données de réponse." }
+    ],
+    "approach": [
+      "Garder les exemples alignés sur le contrat de l'API.",
+      "Ne pas stocker de secrets dans les collections partagées.",
+      "Utiliser des variables pour changer d'environnement."
+    ],
+    "stack": ["Requêtes HTTP", "Collections", "Environnements", "Tests"]
+  },
   "clusterHealthy": "RUNNER D'API ACTIF",
   "uptimeBadge": "100% Contrats validés",
   "downtimeBadge": "QA Automatisée",

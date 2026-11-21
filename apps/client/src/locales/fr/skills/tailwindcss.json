@@ -3,6 +3,45 @@
   "metaDescription": "Détails de l'espace de travail stylisation utility-first pour Tailwind CSS",
   "workspaceTitle": "ESPACE SYSTÈME DE DESIGN -Tailwind CSS-",
   "workspaceSubtitle": "Design tokens utility-first, points de rupture adaptatifs, matrice mode sombre et télémétrie du compilateur JIT",
+  "compact": {
+    "title": "Tailwind CSS",
+    "summary": "Créer des interfaces adaptatives avec des classes utilitaires et des tokens partagés.",
+    "navigationTitle": "Frontend",
+    "navigationHint": "Choisir une compétence",
+    "searchLabel": "Rechercher une compétence",
+    "searchPlaceholder": "Rechercher",
+    "noResults": "Aucune compétence correspondante.",
+    "eyebrow": "Frontend",
+    "tabsLabel": "Détails de la compétence",
+    "focusTitle": "Choisir un sujet",
+    "approachTitle": "Ma méthode",
+    "stackTitle": "Outils et concepts",
+    "tabs": { "focus": "Axes", "approach": "Méthode", "stack": "Outils" },
+    "focus": [
+      {
+        "label": "Mises en page adaptatives",
+        "description": "Adapter l'espacement et la disposition aux différentes tailles d'écran."
+      },
+      {
+        "label": "Tokens de design",
+        "description": "Réutiliser les couleurs, l'espacement et la typographie dans les composants."
+      },
+      {
+        "label": "Styles de composants",
+        "description": "Garder les styles près du balisage qu'ils décrivent."
+      },
+      {
+        "label": "Thèmes",
+        "description": "Prendre en charge le mode sombre et les variantes de thème."
+      }
+    ],
+    "approach": [
+      "Commencer par les petits écrans et ajouter des variantes aux points de rupture.",
+      "Réutiliser les tokens plutôt que répéter des valeurs arbitraires.",
+      "Extraire un composant lorsque des motifs d'interface se répètent."
+    ],
+    "stack": ["Tailwind CSS 4", "Variables CSS", "Variantes responsives", "shadcn/ui"]
+  },
   "clientRuntime": "MOTEUR TAILWIND JIT",
   "lighthouseBadge": "100% Adaptatif",
   "fpsBadge": "Zéro CSS à l'exécution",

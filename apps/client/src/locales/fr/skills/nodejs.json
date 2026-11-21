@@ -3,6 +3,45 @@
   "metaDescription": "Détails de l'espace de travail runtime JavaScript pour Node.js",
   "workspaceTitle": "ESPACE BACKEND -Node.js-",
   "workspaceSubtitle": "Runtime côté serveur, frontières architecturales et bancs d'essai de performance",
+  "compact": {
+    "title": "Node.js",
+    "summary": "Créer des services backend et des API avec le runtime JavaScript.",
+    "navigationTitle": "Backend",
+    "navigationHint": "Choisir une technologie",
+    "searchLabel": "Rechercher une technologie backend",
+    "searchPlaceholder": "Rechercher",
+    "noResults": "Aucune technologie correspondante.",
+    "eyebrow": "Backend",
+    "tabsLabel": "Détails de la compétence",
+    "focusTitle": "Choisir un sujet",
+    "approachTitle": "Ma méthode",
+    "stackTitle": "Outils et concepts",
+    "tabs": { "focus": "Axes", "approach": "Méthode", "stack": "Outils" },
+    "focus": [
+      {
+        "label": "Runtime",
+        "description": "Exécuter JavaScript côté serveur pour les tâches backend."
+      },
+      {
+        "label": "Entrées-sorties asynchrones",
+        "description": "Traiter les appels réseau et fichiers sans bloquer les requêtes."
+      },
+      {
+        "label": "Services HTTP",
+        "description": "Créer des endpoints et relier les services applicatifs."
+      },
+      {
+        "label": "Configuration",
+        "description": "Gérer les paramètres d'environnement et le démarrage."
+      }
+    ],
+    "approach": [
+      "Garder les gestionnaires de requêtes courts et déléguer la logique applicative.",
+      "Traiter explicitement les promesses rejetées et les erreurs.",
+      "Ne pas stocker les secrets ni les paramètres locaux dans le code source."
+    ],
+    "stack": ["Node.js", "TypeScript", "Express.js", "NestJS"]
+  },
   "clientRuntime": "RUNTIME EN DIRECT",
   "lighthouseBadge": "Disponibilité 99.99%",
   "fpsBadge": "Latence < 25ms",

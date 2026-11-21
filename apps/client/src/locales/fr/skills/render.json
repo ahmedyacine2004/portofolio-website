@@ -2,6 +2,39 @@
   "metaTitle": "Espace Render | Compétences",
   "workspaceTitle": "ESPACE DEVOPS & OUTILS -Render-",
   "workspaceSubtitle": "Hébergement cloud d'applications, bases de données managées, workers d'arrière-plan et pipelines de déploiement",
+  "compact": {
+    "title": "Render",
+    "summary": "Déployer des services web et des ressources gérées sur Render.",
+    "navigationTitle": "DevOps et outils",
+    "navigationHint": "Choisir un outil",
+    "searchLabel": "Rechercher un outil DevOps",
+    "searchPlaceholder": "Rechercher",
+    "noResults": "Aucun outil correspondant.",
+    "eyebrow": "DevOps et outils",
+    "tabsLabel": "Détails de la compétence",
+    "focusTitle": "Choisir un sujet",
+    "approachTitle": "Ma méthode",
+    "stackTitle": "Outils et concepts",
+    "tabs": { "focus": "Axes", "approach": "Méthode", "stack": "Outils" },
+    "focus": [
+      { "label": "Services", "description": "Configurer et déployer des services applicatifs." },
+      {
+        "label": "Compilation",
+        "description": "Définir les commandes de build et la configuration du runtime."
+      },
+      { "label": "Environnement", "description": "Gérer les variables en dehors du code source." },
+      {
+        "label": "Bases de données",
+        "description": "Connecter les services aux ressources de données gérées."
+      }
+    ],
+    "approach": [
+      "Définir clairement les commandes de compilation et de démarrage.",
+      "Configurer les secrets dans les paramètres du service.",
+      "Consulter les journaux pour diagnostiquer les déploiements."
+    ],
+    "stack": ["Services web", "Déploiements", "Variables d'environnement", "Bases gérées"]
+  },
   "clusterHealthy": "CLUSTER RENDER ACTIF",
   "uptimeBadge": "99.9% Uptime",
   "downtimeBadge": "Zéro temps d'arrêt",

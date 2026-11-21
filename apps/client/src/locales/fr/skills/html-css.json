@@ -3,6 +3,45 @@
   "metaDescription": "Détails de l'espace de travail balisage sémantique et mise en page responsive pour HTML & CSS",
   "workspaceTitle": "ESPACE BALISAGE & STYLES -HTML & CSS-",
   "workspaceSubtitle": "Hiérarchie de balisage sémantique, mises en page CSS Grid & Flexbox, systèmes de design accessibles et télémétrie de rendu",
+  "compact": {
+    "title": "HTML & CSS",
+    "summary": "Créer une structure sémantique et des mises en page adaptatives accessibles.",
+    "navigationTitle": "Frontend",
+    "navigationHint": "Choisir une compétence",
+    "searchLabel": "Rechercher une compétence",
+    "searchPlaceholder": "Rechercher",
+    "noResults": "Aucune compétence correspondante.",
+    "eyebrow": "Frontend",
+    "tabsLabel": "Détails de la compétence",
+    "focusTitle": "Choisir un sujet",
+    "approachTitle": "Ma méthode",
+    "stackTitle": "Outils et concepts",
+    "tabs": { "focus": "Axes", "approach": "Méthode", "stack": "Outils" },
+    "focus": [
+      {
+        "label": "HTML sémantique",
+        "description": "Choisir des éléments natifs adaptés au contenu et aux contrôles."
+      },
+      {
+        "label": "Mise en page",
+        "description": "Utiliser Grid et Flexbox pour créer des structures adaptatives."
+      },
+      {
+        "label": "CSS adaptatif",
+        "description": "Garder le contenu utilisable sur différentes tailles d'écran."
+      },
+      {
+        "label": "Accessibilité",
+        "description": "Utiliser des libellés, des repères sémantiques et un focus visible."
+      }
+    ],
+    "approach": [
+      "Privilégier les éléments HTML natifs avant d'ajouter un comportement personnalisé.",
+      "Garder les règles de mise en page prévisibles.",
+      "Vérifier la navigation au clavier et les petits écrans."
+    ],
+    "stack": ["HTML5", "CSS3", "Flexbox", "CSS Grid"]
+  },
   "clientRuntime": "DOM SÉMANTIQUE & CSSOM",
   "lighthouseBadge": "100% Sémantique",
   "fpsBadge": "Conforme WCAG AAA",

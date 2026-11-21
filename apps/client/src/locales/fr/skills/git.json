@@ -2,6 +2,39 @@
   "metaTitle": "Espace Git | Compétences",
   "workspaceTitle": "ESPACE DEVOPS & OUTILS -Git-",
   "workspaceSubtitle": "Contrôle de version, flux distribués, stratégies de branches et gouvernance collaborative",
+  "compact": {
+    "title": "Git",
+    "summary": "Suivre les changements du code et collaborer avec le contrôle de version.",
+    "navigationTitle": "DevOps et outils",
+    "navigationHint": "Choisir un outil",
+    "searchLabel": "Rechercher un outil DevOps",
+    "searchPlaceholder": "Rechercher",
+    "noResults": "Aucun outil correspondant.",
+    "eyebrow": "DevOps et outils",
+    "tabsLabel": "Détails de la compétence",
+    "focusTitle": "Choisir un sujet",
+    "approachTitle": "Ma méthode",
+    "stackTitle": "Outils et concepts",
+    "tabs": { "focus": "Axes", "approach": "Méthode", "stack": "Outils" },
+    "focus": [
+      {
+        "label": "Commits",
+        "description": "Enregistrer des changements courts et compréhensibles."
+      },
+      {
+        "label": "Branches",
+        "description": "Développer une fonctionnalité sans modifier la branche principale."
+      },
+      { "label": "Fusions", "description": "Intégrer les changements et résoudre les conflits." },
+      { "label": "Historique", "description": "Consulter et comparer les versions précédentes." }
+    ],
+    "approach": [
+      "Regrouper les changements liés avec des messages clairs.",
+      "Examiner les différences avant un commit ou une fusion.",
+      "Isoler le travail en cours dans des branches."
+    ],
+    "stack": ["Commits", "Branches", "Fusions", "GitHub"]
+  },
   "clusterHealthy": "DÉPÔT VCS ACTIF",
   "uptimeBadge": "100% Intégrité",
   "downtimeBadge": "Sync Distribuée",

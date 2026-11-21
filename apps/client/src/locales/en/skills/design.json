@@ -2,6 +2,25 @@
   "pageTitle": "DESIGN WORKSPACE",
   "status": "Creative Studio Online",
   "description": "UI/UX design systems, vector art, visual asset library, and prototype gallery.",
+  "explorer": {
+    "title": "Design skills",
+    "description": "Tools for interface design, graphics, motion, and 3D work.",
+    "filterLabel": "Filter by category",
+    "searchLabel": "Search skills",
+    "searchPlaceholder": "Search",
+    "noResults": "No skills match that search.",
+    "selectedLabel": "Selected skill",
+    "focusLabel": "What I use it for",
+    "learnMore": "View skill page",
+    "selectPrompt": "Choose a skill to see details.",
+    "categories": {
+      "all": "All",
+      "ui": "UI / UX",
+      "graphics": "Graphics",
+      "motion": "Motion",
+      "3d": "3D"
+    }
+  },
   "creativeSuite": "Creative Suite",
   "assetCount": "Created & Delivered",
   "vectorPrecision": "Vector Precision",

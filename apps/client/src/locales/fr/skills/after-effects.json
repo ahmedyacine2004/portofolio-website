@@ -3,6 +3,42 @@
   "metaDescription": "Montage vidéo, motion design, animation d'images clés et effets visuels pour After Effects et Premiere Pro",
   "workspaceTitle": "ESPACE DESIGN -After Effects & Premiere Pro-",
   "workspaceSubtitle": "Motion design, animation d'images clés, montage vidéo cinématographique et effets visuels",
+  "compact": {
+    "title": "After Effects & Premiere Pro",
+    "summary": "Créer des animations graphiques et monter des vidéos pour le contenu numérique.",
+    "navigationTitle": "Design",
+    "navigationHint": "Choisir un outil",
+    "searchLabel": "Rechercher un outil de design",
+    "searchPlaceholder": "Rechercher",
+    "noResults": "Aucun outil correspondant.",
+    "eyebrow": "Design",
+    "tabsLabel": "Détails de la compétence",
+    "focusTitle": "Choisir un sujet",
+    "approachTitle": "Ma méthode",
+    "stackTitle": "Outils et concepts",
+    "tabs": { "focus": "Axes", "approach": "Méthode", "stack": "Outils" },
+    "focus": [
+      {
+        "label": "Animation par images clés",
+        "description": "Animer la position, l'échelle et d'autres propriétés dans le temps."
+      },
+      { "label": "Composition", "description": "Assembler des séquences, graphismes et effets." },
+      {
+        "label": "Montage vidéo",
+        "description": "Découper et organiser les plans dans une séquence claire."
+      },
+      {
+        "label": "Rendu",
+        "description": "Choisir les paramètres d'export adaptés à la plateforme."
+      }
+    ],
+    "approach": [
+      "Donner un objectif clair au rythme et aux transitions.",
+      "Organiser les compositions et médias sources pour faciliter les retouches.",
+      "Prévisualiser les exports à la résolution et au format cible."
+    ],
+    "stack": ["Images clés", "Compositions", "Premiere Pro", "Export vidéo"]
+  },
   "creativeStudio": "STUDIO CRÉATIF",
   "autoLayoutBadge": "Prêt pour Motion 60 FPS",
   "vectorPrecisionBadge": "Précision des Images Clés",

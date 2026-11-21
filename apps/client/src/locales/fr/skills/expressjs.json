@@ -3,6 +3,45 @@
   "metaDescription": "Détails de l'espace de travail framework web léger pour Express.js",
   "workspaceTitle": "ESPACE BACKEND -Express.js-",
   "workspaceSubtitle": "Runtime côté serveur, frontières architecturales et bancs d'essai de performance",
+  "compact": {
+    "title": "Express.js",
+    "summary": "Créer des services HTTP avec des routes et des middlewares.",
+    "navigationTitle": "Backend",
+    "navigationHint": "Choisir une technologie",
+    "searchLabel": "Rechercher une technologie backend",
+    "searchPlaceholder": "Rechercher",
+    "noResults": "Aucune technologie correspondante.",
+    "eyebrow": "Backend",
+    "tabsLabel": "Détails de la compétence",
+    "focusTitle": "Choisir un sujet",
+    "approachTitle": "Ma méthode",
+    "stackTitle": "Outils et concepts",
+    "tabs": { "focus": "Axes", "approach": "Méthode", "stack": "Outils" },
+    "focus": [
+      {
+        "label": "Routage",
+        "description": "Associer les méthodes et chemins HTTP à des gestionnaires ciblés."
+      },
+      {
+        "label": "Middlewares",
+        "description": "Partager les étapes d'analyse, de validation et d'authentification."
+      },
+      {
+        "label": "Gestion des erreurs",
+        "description": "Retourner des erreurs cohérentes depuis les gestionnaires asynchrones."
+      },
+      {
+        "label": "Validation des requêtes",
+        "description": "Vérifier les entrées client avant la logique applicative."
+      }
+    ],
+    "approach": [
+      "Séparer le routage, la logique métier et la persistance.",
+      "Centraliser la gestion des erreurs pour des réponses cohérentes.",
+      "Valider les requêtes avant de les traiter."
+    ],
+    "stack": ["Express.js", "Node.js", "TypeScript", "Zod"]
+  },
   "clientRuntime": "RUNTIME EN DIRECT",
   "lighthouseBadge": "Disponibilité 99.99%",
   "fpsBadge": "Latence < 25ms",

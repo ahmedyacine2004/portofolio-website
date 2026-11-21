@@ -2,6 +2,47 @@
   "pageTitle": "ESPACE DESIGN",
   "status": "Studio créatif en ligne",
   "description": "Systèmes de design UI/UX, art vectoriel, bibliothèque d'assets visuels et galerie de prototypes.",
+  "explorer": {
+    "title": "Compétences design",
+    "description": "Des outils pour concevoir des interfaces, des visuels, des animations et des objets 3D.",
+    "filterLabel": "Filtrer par catégorie",
+    "searchLabel": "Rechercher une compétence",
+    "searchPlaceholder": "Rechercher",
+    "noResults": "Aucune compétence ne correspond à cette recherche.",
+    "selectedLabel": "Compétence sélectionnée",
+    "focusLabel": "Utilisations",
+    "learnMore": "Voir la page",
+    "selectPrompt": "Choisissez une compétence pour voir les détails.",
+    "categories": {
+      "all": "Tout",
+      "ui": "UI / UX",
+      "graphics": "Graphisme",
+      "motion": "Animation",
+      "3d": "3D"
+    },
+    "skills": {
+      "figma": {
+        "summary": "Concevoir des interfaces et transformer des idées en prototypes.",
+        "focus": ["Maquettes et mises en page", "Composants", "Prototypes interactifs"]
+      },
+      "illustrator": {
+        "summary": "Créer et modifier des illustrations vectorielles.",
+        "focus": ["Logos et icônes", "Formes et tracés", "Illustrations adaptables"]
+      },
+      "photoshop": {
+        "summary": "Retoucher des images et préparer des éléments visuels.",
+        "focus": ["Retouche d'image", "Composition", "Export des éléments"]
+      },
+      "aftereffects": {
+        "summary": "Créer des animations graphiques et monter des vidéos.",
+        "focus": ["Animation", "Composition", "Montage vidéo"]
+      },
+      "blender": {
+        "summary": "Créer et faire le rendu d'éléments 3D.",
+        "focus": ["Modélisation", "Matériaux et éclairage", "Rendu"]
+      }
+    }
+  },
   "creativeSuite": "Suite créative",
   "assetCount": "Créés & livrés",
   "vectorPrecision": "Précision vectorielle",

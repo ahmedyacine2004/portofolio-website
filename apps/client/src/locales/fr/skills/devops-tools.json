@@ -2,6 +2,60 @@
   "pageTitle": "ESPACE DEVOPS & OUTILS",
   "status": "Cluster actif (3 nœuds)",
   "description": "Concevoir des pipelines CI/CD robustes, de l'orchestration de conteneurs avec Docker & Kubernetes, des déploiements progressifs sans temps d'arrêt et l'infrastructure cloud.",
+  "explorer": {
+    "title": "Compétences DevOps et outils",
+    "description": "Des outils pour livrer, héberger et maintenir des applications.",
+    "filterLabel": "Filtrer par catégorie",
+    "searchLabel": "Rechercher une compétence",
+    "searchPlaceholder": "Rechercher",
+    "noResults": "Aucune compétence ne correspond à cette recherche.",
+    "selectedLabel": "Compétence sélectionnée",
+    "focusLabel": "Utilisations",
+    "learnMore": "Voir la page",
+    "selectPrompt": "Choisissez une compétence pour voir les détails.",
+    "categories": {
+      "all": "Tout",
+      "containers": "Conteneurs",
+      "ci-cd": "CI / CD",
+      "hosting": "Hébergement",
+      "networking": "Réseau",
+      "workflow": "Flux de travail"
+    },
+    "skills": {
+      "docker-kubernetes": {
+        "summary": "Empaqueter des applications et gérer les déploiements conteneurisés.",
+        "focus": ["Images Docker", "Orchestration des conteneurs", "Manifestes de déploiement"]
+      },
+      "github-actions": {
+        "summary": "Automatiser les vérifications et les déploiements.",
+        "focus": [
+          "Configuration des workflows",
+          "Compilation et tests",
+          "Automatisation du déploiement"
+        ]
+      },
+      "vercel": {
+        "summary": "Déployer des applications web et prévisualiser les changements.",
+        "focus": ["Déploiements", "Environnements de prévisualisation", "Domaines personnalisés"]
+      },
+      "render": {
+        "summary": "Héberger des services web et des bases de données.",
+        "focus": ["Déploiement de services", "Variables d'environnement", "Hébergement géré"]
+      },
+      "nginx": {
+        "summary": "Configurer des serveurs web et des reverse proxies.",
+        "focus": ["Reverse proxy", "Configuration TLS", "Routage des requêtes"]
+      },
+      "git": {
+        "summary": "Suivre les changements et collaborer avec le contrôle de version.",
+        "focus": ["Branches et commits", "Pull requests", "Résolution des conflits"]
+      },
+      "postman": {
+        "summary": "Envoyer des requêtes et examiner les réponses d'API.",
+        "focus": ["Collections de requêtes", "Variables d'environnement", "Vérifications d'API"]
+      }
+    }
+  },
   "platformTooling": "Outils plateforme",
   "systemSLAUptime": "Disponibilité SLA système",
   "p95BuildTime": "Temps de build P95",

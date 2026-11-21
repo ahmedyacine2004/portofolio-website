@@ -2,6 +2,42 @@
   "metaTitle": "Espace Docker & Kubernetes | Compétences",
   "workspaceTitle": "ESPACE DEVOPS & OUTILS -Docker & Kubernetes-",
   "workspaceSubtitle": "Pipelines CI/CD automatisés, orchestration de conteneurs, déploiements sans interruption et télémétrie",
+  "compact": {
+    "title": "Docker & Kubernetes",
+    "summary": "Empaqueter des applications dans des conteneurs et décrire leur exécution.",
+    "navigationTitle": "DevOps et outils",
+    "navigationHint": "Choisir un outil",
+    "searchLabel": "Rechercher un outil DevOps",
+    "searchPlaceholder": "Rechercher",
+    "noResults": "Aucun outil correspondant.",
+    "eyebrow": "DevOps et outils",
+    "tabsLabel": "Détails de la compétence",
+    "focusTitle": "Choisir un sujet",
+    "approachTitle": "Ma méthode",
+    "stackTitle": "Outils et concepts",
+    "tabs": { "focus": "Axes", "approach": "Méthode", "stack": "Outils" },
+    "focus": [
+      {
+        "label": "Images",
+        "description": "Construire des images reproductibles depuis le code source."
+      },
+      { "label": "Conteneurs", "description": "Configurer et exécuter des services isolés." },
+      {
+        "label": "Compose",
+        "description": "Décrire une configuration locale composée de plusieurs services."
+      },
+      {
+        "label": "Kubernetes",
+        "description": "Définir les workloads, services et paramètres de déploiement."
+      }
+    ],
+    "approach": [
+      "Limiter la taille des images et ne pas y copier de secrets.",
+      "Configurer les services via l'environnement et des paramètres dédiés.",
+      "Définir des vérifications de santé et des ressources explicites."
+    ],
+    "stack": ["Docker", "Docker Compose", "Kubernetes", "Images conteneur"]
+  },
   "clusterHealthy": "MOTEUR DOCKER & K8S PRÊT",
   "uptimeBadge": "99.99% Uptime",
   "downtimeBadge": "Zéro temps d'arrêt",

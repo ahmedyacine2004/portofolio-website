@@ -6,6 +6,27 @@
   "lighthouseScore": "Lighthouse Score",
   "hardwareMotion": "Hardware Motion",
   "accessibilityGrade": "Accessibility Grade",
+  "description": "Tools for building accessible, responsive web apps.",
+  "explorer": {
+    "eyebrow": "Frontend",
+    "title": "Frontend skills",
+    "description": "The tools I use to build accessible, responsive web apps.",
+    "filterLabel": "Filter by category",
+    "searchLabel": "Search skills",
+    "searchPlaceholder": "Search",
+    "noResults": "No skills match that search.",
+    "selectedLabel": "Selected skill",
+    "focusLabel": "What I use it for",
+    "learnMore": "View skill page",
+    "selectPrompt": "Choose a skill to see details.",
+    "categories": {
+      "all": "All",
+      "core": "Core",
+      "frameworks": "Frameworks",
+      "ui": "UI",
+      "tools": "Tools"
+    }
+  },
   "metadata": {
     "clientRuntime": "Client Runtime",
     "uiEventRenderSimulator": "UI Event & Render Simulator",
