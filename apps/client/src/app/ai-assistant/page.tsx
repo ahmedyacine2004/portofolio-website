@@ -2,21 +2,13 @@
 
 import { motion } from 'framer-motion';
 import {
-  Award,
-  Brain,
-  Briefcase,
-  ChevronRight,
   Code2,
-  FileText,
   Globe,
   MessageSquare,
   Paperclip,
-  RefreshCw,
   Send,
-  Sparkles,
   ThumbsDown,
   ThumbsUp,
-  UserCheck,
   X,
   Zap,
 } from 'lucide-react';
@@ -57,7 +49,6 @@ export default function AIAssistantPage() {
 
   const [inputMessage, setInputMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [isRefreshingContext, setIsRefreshingContext] = useState(false);
   const [activeContext, setActiveContext] = useState<'portfolio' | 'web' | 'code'>('portfolio');
   const [isAttachmentModalOpen, setIsAttachmentModalOpen] = useState(false);
   const [pendingPrompt, setPendingPrompt] = useState<string | null>(null);
@@ -93,71 +84,6 @@ export default function AIAssistantPage() {
               title: t('aiAssistantPage.suggestions.generate.title'),
               subtitle: t('aiAssistantPage.suggestions.generate.subtitle'),
               icon: MessageSquare,
-            },
-          ]
-        : [],
-    [autoSuggest, t],
-  );
-
-  const capabilities = useMemo(
-    () => [
-      {
-        title: t('aiAssistantPage.capabilities.portfolioQA.title'),
-        description: t('aiAssistantPage.capabilities.portfolioQA.description'),
-        icon: Brain,
-        prompt: "Tell me about Ahmed Yassine Abbane's portfolio, his projects, and his background.",
-      },
-      {
-        title: t('aiAssistantPage.capabilities.projectExplainer.title'),
-        description: t('aiAssistantPage.capabilities.projectExplainer.description'),
-        icon: Code2,
-        prompt: 'Explain his projects in detail and highlight the value behind each one.',
-      },
-      {
-        title: t('aiAssistantPage.capabilities.skillsAnalyzer.title'),
-        description: t('aiAssistantPage.capabilities.skillsAnalyzer.description'),
-        icon: Sparkles,
-        prompt: 'Analyze his stack and tell me what his strongest technical skills are.',
-      },
-      {
-        title: t('aiAssistantPage.capabilities.resumeReviewer.title'),
-        description: t('aiAssistantPage.capabilities.resumeReviewer.description'),
-        icon: FileText,
-        prompt: 'Review his resume and tell me what stands out most.',
-      },
-      {
-        title: t('aiAssistantPage.capabilities.careerGuidance.title'),
-        description: t('aiAssistantPage.capabilities.careerGuidance.description'),
-        icon: UserCheck,
-        prompt: 'Give me personalized career guidance based on his profile and goals.',
-      },
-    ],
-    [t],
-  );
-
-  const quickActions = useMemo(
-    () =>
-      autoSuggest
-        ? [
-            {
-              label: t('aiAssistantPage.quickActionsList.summarizeBackground'),
-              icon: Briefcase,
-              prompt: 'Summarize his background and experience.',
-            },
-            {
-              label: t('aiAssistantPage.quickActionsList.listSkills'),
-              icon: Code2,
-              prompt: 'What are his main technical skills?',
-            },
-            {
-              label: t('aiAssistantPage.quickActionsList.showAchievements'),
-              icon: Award,
-              prompt: 'What are his biggest achievements?',
-            },
-            {
-              label: t('aiAssistantPage.quickActionsList.generateCoverLetter'),
-              icon: FileText,
-              prompt: 'Can you help draft a cover letter for him?',
             },
           ]
         : [],
@@ -255,17 +181,6 @@ export default function AIAssistantPage() {
   const openAttachmentModal = (promptText?: string) => {
     setPendingPrompt(promptText ?? (inputMessage || null));
     setIsAttachmentModalOpen(true);
-  };
-
-  const handleRefreshContext = async () => {
-    if (isLoading) return;
-
-    setIsRefreshingContext(true);
-    setActiveContext('portfolio');
-    await sendPrompt(
-      "Refresh Ahmed Yassine Abbane's portfolio context and summarize his latest profile, projects, and current focus.",
-    );
-    setIsRefreshingContext(false);
   };
 
   const handleMessageFeedback = (messageId: string, value: MessageFeedback) => {
@@ -636,113 +551,6 @@ export default function AIAssistantPage() {
             </div>
           </motion.div>
         </div>
-
-        {/* ================= RIGHT SIDEBAR ================= */}
-        <motion.div
-          initial={{ opacity: 0, x: 15 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.3, delay: 0.1 }}
-          className="hidden lg:flex w-full lg:w-[280px] shrink-0 flex-col justify-between h-full overflow-y-auto scrollbar-none rounded-sm bg-background p-3.5 shadow-gray-300 dark:shadow-[0_0_5px_rgba(255,255,255,0.015)] space-y-3"
-        >
-          {/* Assistant Capabilities */}
-          <div className="space-y-1.5 p-0.5">
-            <h2 className="font-inter text-[10px] font-bold text-foreground uppercase tracking-wider">
-              {t('aiAssistantPage.assistantCapabilities')}
-            </h2>
-
-            <div className="space-y-1.5">
-              {capabilities.map((cap, idx) => {
-                const Icon = cap.icon;
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => openAttachmentModal(cap.prompt)}
-                    className="w-full flex items-center justify-between p-2 rounded-xs bg-muted/40 shadow-gray-300 dark:shadow-[0_0_5px_rgba(255,255,255,0.015)] hover:shadow-md transition-all group text-left cursor-pointer"
-                  >
-                    <div className="flex items-center gap-2 min-w-0">
-                      <div className="size-7 rounded-xs bg-primary/10 flex items-center justify-center text-primary group-hover:scale-105 transition-transform shrink-0">
-                        <Icon className="size-3.5" />
-                      </div>
-                      <div className="min-w-0">
-                        <h3 className="font-inter text-[11px] font-bold text-foreground leading-tight truncate">
-                          {cap.title}
-                        </h3>
-                        <p className="font-inter text-[9px] text-muted-foreground truncate mt-0.5">
-                          {cap.description}
-                        </p>
-                      </div>
-                    </div>
-                    <ChevronRight className="size-3.5 text-muted-foreground group-hover:text-primary transition-colors shrink-0 ml-1" />
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Quick Actions */}
-          <div className="space-y-1.5 p-0.5">
-            <h2 className="font-inter text-[10px] font-bold text-foreground uppercase tracking-wider">
-              {t('aiAssistantPage.quickActions')}
-            </h2>
-
-            <div className="space-y-1.5">
-              {quickActions.map((action, idx) => {
-                const Icon = action.icon;
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => openAttachmentModal(action.prompt)}
-                    className="w-full flex items-center justify-between p-2 rounded-xs bg-muted/40 shadow-gray-300 dark:shadow-[0_0_5px_rgba(255,255,255,0.015)] hover:shadow-md transition-all group cursor-pointer"
-                  >
-                    <div className="flex items-center gap-2 min-w-0">
-                      <div className="size-7 rounded-xs bg-primary/10 flex items-center justify-center text-primary group-hover:scale-105 transition-transform shrink-0">
-                        <Icon className="size-3.5" />
-                      </div>
-                      <span className="font-inter text-[11px] font-bold text-foreground truncate">
-                        {action.label}
-                      </span>
-                    </div>
-                    <ChevronRight className="size-3.5 text-muted-foreground group-hover:text-primary transition-colors shrink-0 ml-1" />
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Portfolio Context Box */}
-          <div className="rounded-xs bg-primary text-primary-foreground p-3 space-y-2 shadow-xs shrink-0">
-            <div className="flex items-center justify-between">
-              <h3 className="font-inter text-[11px] font-bold tracking-tight">
-                {t('aiAssistantPage.contextBoxTitle')}
-              </h3>
-              <span className="font-inter px-1.5 py-0.5 rounded-xs bg-primary-foreground/20 text-[9px] font-bold tracking-wide uppercase">
-                {t('aiAssistantPage.contextBoxLive')}
-              </span>
-            </div>
-
-            <p className="font-inter text-[10px] opacity-90 leading-relaxed">
-              {t('aiAssistantPage.contextBoxDesc')}
-            </p>
-
-            <button
-              type="button"
-              onClick={() => void handleRefreshContext()}
-              disabled={isLoading || isRefreshingContext}
-              className="w-full py-1.5 px-2.5 rounded-xs bg-background text-foreground hover:bg-muted text-[11px] font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              <RefreshCw
-                className={`size-3 text-primary ${isRefreshingContext ? 'animate-spin' : ''}`}
-              />
-              <span className="font-inter">
-                {isRefreshingContext
-                  ? t('aiAssistantPage.refreshing')
-                  : t('aiAssistantPage.refreshContext')}
-              </span>
-            </button>
-          </div>
-        </motion.div>
       </div>
     </div>
   );

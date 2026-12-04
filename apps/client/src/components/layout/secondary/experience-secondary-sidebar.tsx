@@ -1,7 +1,7 @@
 'use client';
 
 import { AnimatePresence, motion } from 'framer-motion';
-import { Briefcase, ChevronDown, ChevronRight, Clock, LucideIcon, MapPin, Zap } from 'lucide-react';
+import { Briefcase, ChevronDown, ChevronRight, Clock, Zap } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
@@ -18,12 +18,6 @@ interface ActivityItem {
 interface YearGroup {
   year: string;
   items: ActivityItem[];
-}
-
-interface ActionItem {
-  name: string;
-  href: string;
-  icon: LucideIcon;
 }
 
 const ACTIVITY_DATA: YearGroup[] = [
@@ -68,12 +62,6 @@ const ACTIVITY_DATA: YearGroup[] = [
   },
 ];
 
-const ACTIONS: ActionItem[] = [
-  { name: 'Education Timeline', href: '/experience/education', icon: Clock },
-  { name: 'Internships', href: '/experience/internships', icon: Briefcase },
-  { name: 'Achievements', href: '/experience/achievements', icon: MapPin },
-];
-
 export function ExperienceSecondarySidebar() {
   const [openYears, setOpenYears] = useState<string[]>(['2026', '2025', '2024']);
   const pathname = usePathname();
@@ -88,7 +76,6 @@ export function ExperienceSecondarySidebar() {
   const actions = [
     { name: t('experienceSidebar.educationTimeline'), href: '/experience/education', icon: Clock },
     { name: t('experienceSidebar.internships'), href: '/experience/internships', icon: Briefcase },
-    { name: t('experienceSidebar.achievements'), href: '/experience/achievements', icon: MapPin },
   ];
 
   return (

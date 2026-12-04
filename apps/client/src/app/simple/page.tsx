@@ -23,10 +23,7 @@ import bachelorCertificate from '@/assets/images/experience/education/certificat
 import somiphosCertificate from '@/assets/images/experience/internships/somiphos.jpg';
 import algerieTelecomCertificate from '@/assets/images/experience/internships/algerie-telecom.jpg';
 import algerieTelecomLogo from '@/assets/images/experience/internships/Logo_Algérie_Télécom.png';
-import codsoftLogo from '@/assets/images/experience/internships/code-soft.png';
-import devBridgeLogo from '@/assets/images/experience/internships/dev-bridge.png';
 import somiphosLogo from '@/assets/images/experience/internships/somiphos-logo.png';
-import techVerseLogo from '@/assets/images/experience/internships/Tech-verse.png';
 import awsCertificate from '@/assets/images/certificates/aws-certificate.png';
 import googleCertificate from '@/assets/images/certificates/google-it-certificate.png';
 import metaCertificate from '@/assets/images/certificates/meta-certificate.png';
@@ -197,60 +194,6 @@ const experience: {
       'Gained practical exposure to enterprise systems and technical collaboration.',
     ],
     technologies: ['System analysis', 'Technical documentation', 'IT infrastructure'],
-  },
-  {
-    period: 'Jan 2025 — Mar 2025',
-    company: 'CodSoft',
-    logo: codsoftLogo,
-    role: 'Web Development Intern · Remote',
-    summary: 'Built responsive React interfaces, integrated APIs, and improved page performance.',
-    detail:
-      'Built responsive web pages and reusable React components, integrated REST APIs, and contributed to a maintainable user experience. Improved page load performance by 30% and implemented dark mode.',
-    responsibilities: [
-      'Developed and maintained responsive pages with HTML, CSS, and JavaScript.',
-      'Built reusable React components and integrated REST APIs.',
-      'Worked with design requirements to deliver consistent UI/UX.',
-    ],
-    achievements: ['Improved page load performance by 30%.', 'Implemented a dark mode feature.'],
-    technologies: ['React', 'JavaScript', 'HTML/CSS'],
-  },
-  {
-    period: 'Aug 2024 — Oct 2024',
-    company: 'TechVerse Solutions',
-    logo: techVerseLogo,
-    role: 'Frontend Developer Intern · Hybrid',
-    summary: 'Modernized dashboards and built interactive data tables and visualizations.',
-    detail:
-      'Migrated legacy dashboards to Next.js and built interactive data tables and chart visualizations. Converted 12 core views and reduced initial bundle size by 22%.',
-    responsibilities: [
-      'Migrated dashboard pages to the Next.js App Router.',
-      'Created interactive data tables and chart visualizations.',
-      'Improved cross-browser behavior and mobile responsiveness.',
-    ],
-    achievements: [
-      'Converted 12 core dashboard views.',
-      'Reduced initial bundle size by 22% with dynamic imports.',
-    ],
-    technologies: ['Next.js', 'TypeScript', 'Tailwind CSS'],
-  },
-  {
-    period: 'May 2024 — Jul 2024',
-    company: 'DevBridge',
-    logo: devBridgeLogo,
-    role: 'Software Development Intern · On-site',
-    summary: 'Contributed to API design, database schemas, and backend test coverage.',
-    detail:
-      'Worked across API design, database schemas, and testing. Raised backend test coverage from 60% to 85% and optimized database queries for faster response times.',
-    responsibilities: [
-      'Designed and documented REST APIs for application features.',
-      'Wrote unit and integration tests for core endpoints.',
-      'Worked with relational database migrations and query performance.',
-    ],
-    achievements: [
-      'Raised backend test coverage from 60% to 85%.',
-      'Optimized database queries for faster response times.',
-    ],
-    technologies: ['Node.js', 'Express', 'PostgreSQL'],
   },
   {
     period: 'Jul 2024',
@@ -457,7 +400,7 @@ export default function SimplePortfolioPage() {
           <div className="mb-7 flex items-end justify-between gap-4">
             <div>
               <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
-                Five internships · software development and industrial IT
+                {experience.length} internships · industrial IT and telecommunications
               </p>
               <h2 className="font-beni text-4xl uppercase leading-none sm:text-5xl">Experience</h2>
             </div>

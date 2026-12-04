@@ -275,20 +275,10 @@
     "latestAddedValue": "OpenAI API"
   },
   "experience": {
-    "milestones": {
-      "2019": "Education Started",
-      "2020": "First Coding Journey",
-      "2022": "First Internship",
-      "2023": "Key Achievements",
-      "2024": "Building Impact",
-      "2025": "Future Goals"
-    },
     "education": "Education",
     "educationDesc": "Academic background & learning journey",
-    "educationBadge": "2 degrees",
     "internships": "Internships",
-    "internshipsDesc": "Hands-on experience & real-world exposure",
-    "internshipsBadge": "2 Internships"
+    "internshipsDesc": "Internship experience and related details"
   },
   "contact": {
     "email": "Email",
@@ -541,33 +531,17 @@
   },
   "experiencePage": {
     "title": "Experience Workspace",
-    "yourJourney": "Your Journey",
+    "summary": "Education, internships and project details",
+    "overviewTitle": "Explore experience",
+    "overviewDescription": "Browse the available records and project details.",
+    "openSection": "View details",
     "milestones": "Milestones",
-    "educationStarted": "Education Started",
-    "firstCodingJourney": "First Coding Journey",
-    "firstInternship": "First Internship",
-    "keyAchievements": "Key Achievements",
-    "buildingImpact": "Building Impact",
-    "futureGoals": "Future Goals",
     "education": "Education",
-    "educationDesc": "Academic background & learning journey",
+    "educationDesc": "Academic history and study details.",
     "internships": "Internships",
-    "internshipsDesc": "Hands-on experience & real-world exposure",
-    "achievements": "Achievements",
-    "achievementsDesc": "Recognitions & accomplishments",
-    "achievementsBadge": "8 Achievements",
-    "milestonesBadge": "12 Milestones",
-    "futureGoalsDesc": "What's next & my vision",
-    "goalsBadge": "5 Goals",
-    "yearsOfJourney": "Years of Journey",
-    "yearsValue": "5+",
-    "degreesEarned": "Degrees Earned",
-    "degreesValue": "2",
-    "internshipsCompleted": "Internships Completed",
-    "keyAchievementsMetric": "Key Achievements",
-    "achievementsValue": "8",
-    "milestonesReached": "Milestones Reached",
-    "milestonesValue": "12"
+    "internshipsDesc": "Internship entries and related details.",
+    "project": "Consultify project",
+    "projectDesc": "Project overview and available implementation details."
   },
   "consultifyMilestone": {
     "breadcrumb": "Experience / Milestone Details",
@@ -1111,189 +1085,12 @@
   "internshipsPage": {
     "breadcrumb": "Experience / Internships",
     "title": "INTERNSHIPS",
-    "subtitle": "Practical Experience. Real World Exposure",
+    "subtitle": "Internship details",
     "counterBadge": "internships",
-    "timelineTitle": "INTERNSHIP TIMELINE",
-    "overviewTitle": "OVERVIEW",
-    "responsibilitiesTitle": "KEY RESPONSIBILITIES",
-    "achievementsTitle": "KEY ACHIEVEMENTS",
-    "milestoneInfo": "MILESTONE INFO",
-    "technologiesUsed": "TECHNOLOGIES USED",
-    "documentsTitle": "DOCUMENTS",
-    "stats": {
-      "internshipsDone": "Internships Completed",
-      "monthsExperience": "Months of Experience",
-      "skillsApplied": "Technologies Applied",
-      "successRate": "Success Rate"
-    },
-    "tip": "Tip",
-    "tipText": "Select an internship from the timeline panel to explore key responsibilities, achievements and technologies used.",
-    "items": {
-      "codsoft": {
-        "company": "CodSoft",
-        "title": "Web Development Intern",
-        "period": "Jan 2025 - Mar 2025",
-        "locationMode": "Remote",
-        "status": "Completed",
-        "overview": "Worked as a Web Development Intern where I contributed to building responsive web applications and improving user experience. Collaborated with the team to deliver clean, efficient and maintainable code.",
-        "responsibilities": [
-          "Developed and maintained responsive web pages using HTML, CSS, JavaScript",
-          "Built reusable UI components with React.js",
-          "Integrated RESTful APIs and handled data on the frontend",
-          "Collaborated with designers to implement modern UI/UX",
-          "Debugged and optimized existing features"
-        ],
-        "achievements": [
-          "Improved page load performance by 30%",
-          "Implemented dark mode feature",
-          "Received positive feedback for code quality and problem solving"
-        ],
-        "documents": ["Internship Certificate", "Experience Letter", "Completion Certificate"]
-      },
-      "techverse": {
-        "company": "TechVerse Solutions",
-        "title": "Frontend Developer Intern",
-        "period": "Aug 2024 - Oct 2024",
-        "locationMode": "Hybrid",
-        "status": "Completed",
-        "overview": "Focused on crafting pixel-perfect frontend interfaces and integrating complex client-side state logic. Assisted senior engineers in migrating legacy dashboards to Next.js.",
-        "responsibilities": [
-          "Migrated legacy dashboard pages to Next.js App Router",
-          "Created interactive data tables and real-time chart visualizations",
-          "Ensured cross-browser compatibility and mobile responsiveness",
-          "Participated in daily agile standups and code reviews"
-        ],
-        "achievements": [
-          "Successfully converted 12 core dashboard views",
-          "Reduced initial bundle size by 22% through dynamic imports",
-          "Nominated for top intern contributor of the quarter"
-        ],
-        "documents": ["Internship Certificate", "Recommendation Letter"]
-      },
-      "devbridge": {
-        "company": "DevBridge",
-        "title": "Software Development Intern",
-        "period": "May 2024 - Jul 2024",
-        "locationMode": "On-site",
-        "status": "Completed",
-        "overview": "Engaged in full lifecycle software development with a heavy emphasis on backend API design, database schemas, and unit testing practices.",
-        "responsibilities": [
-          "Designed and documented REST APIs for client projects",
-          "Wrote unit and integration tests for core API endpoints",
-          "Managed relational database migrations and queries",
-          "Assisted in setting up CI/CD GitHub Actions pipelines"
-        ],
-        "achievements": [
-          "Increased backend test coverage from 60% to 85%",
-          "Optimized database queries resulting in 40% faster response times"
-        ],
-        "documents": ["Internship Certificate", "Evaluation Form"]
-      }
-    }
-  },
-  "achievementsPage": {
-    "breadcrumb": "Experience / Key Achievements",
-    "title": "KEY ACHIEVEMENTS",
-    "subtitle": "Milestones. Recognized Accomplishments",
-    "counterBadge": "achievements",
-    "listTitle": "ACHIEVEMENTS LIST",
-    "viewAll": "View All Achievements",
-    "selectedTitle": "SELECTED MILESTONE",
-    "tabOverview": "Overview",
-    "tabAchievements": "Key Achievements",
-    "tabImpact": "Impact & Growth",
-    "tabGallery": "Gallery",
-    "aboutTitle": "ABOUT THIS ACHIEVEMENT",
-    "keyHighlightsTitle": "KEY HIGHLIGHTS",
-    "impactTitle": "IMPACT & LEARNINGS",
-    "galleryTitle": "GALLERY & EVIDENCE",
-    "techUsedTitle": "TECHNOLOGIES USED",
-    "skillsGainedTitle": "SKILLS GAINED",
-    "documentsTitle": "DOCUMENTS",
-    "badgeSystemTitle": "BADGE SYSTEM",
-    "badgeSystemSubtitle": "Recognized Competencies & Badges",
-    "noDocuments": "No documents uploaded for this achievement.",
-    "stats": {
-      "total": "Total Achievements",
-      "projects": "Key Projects Launched",
-      "awards": "Awards & Honors",
-      "rate": "Completion Rate"
-    },
-    "tip": "Tip",
-    "tipText": "Click any achievement card from the list to view its breakdown, impact and evidence.",
-    "items": {
-      "consultify": {
-        "title": "CONSULTIFY Founder",
-        "subtitle": "Startup Journey",
-        "date": "Jan 2025 - Mar 2025",
-        "duration": "5 Months",
-        "role": "Founder & Developer",
-        "badgeText": "Key Milestone",
-        "overview": "Founded and built CONSULTIFY, an AI-powered consultation platform connecting users with verified experts. Led the product vision, development, and strategy from scratch.",
-        "achievementsList": [
-          "Built the complete platform from idea to MVP",
-          "Designed and developed scalable architecture",
-          "Integrated AI recommendations and booking system",
-          "Managed product, branding and user experience",
-          "Gained real-world entrepreneurial experience"
-        ],
-        "impactList": [
-          "While the startup didn't reach the expected outcome, it shaped my product thinking, problem-solving skills and resilience",
-          "Every lesson became a building block for my growth."
-        ]
-      },
-      "fullstack-dev": {
-        "title": "Full Stack Developer",
-        "subtitle": "Personal Project",
-        "date": "Dec 2024",
-        "badgeText": "Achievement",
-        "overview": "Architected and deployed a multi-tenant web application incorporating Next.js App Router, Tailwind CSS, and serverless PostgreSQL.",
-        "achievementsList": [
-          "Designed high-performance RESTful APIs",
-          "Implemented robust OAuth authentication flow",
-          "Deployed on Vercel with automated CI/CD pipeline"
-        ],
-        "impactList": [
-          "Expanded hands-on expertise in full-stack architecture and automated deployments."
-        ]
-      },
-      "academic-performer": {
-        "title": "Top Academic Performer",
-        "subtitle": "University Recognition",
-        "date": "2024",
-        "badgeText": "Achievement",
-        "overview": "Awarded top honors for exceptional academic performance and contributions to student tech forums.",
-        "achievementsList": [
-          "Ranked among top percentile of computer science students",
-          "Maintained consistent high marks across major courses"
-        ],
-        "impactList": ["Recognized for academic dedication and problem-solving excellence."]
-      },
-      "hackathon": {
-        "title": "Hackathon Participant",
-        "subtitle": "Innovation Challenge",
-        "date": "Nov 2024",
-        "badgeText": "Completed",
-        "overview": "Participated in an intense 48-hour innovation hackathon building smart accessibility solutions.",
-        "achievementsList": [
-          "Delivered a working prototype within tight time constraints",
-          "Presented live pitch to industry judges"
-        ],
-        "impactList": ["Sharpened rapid prototyping skills under tight deadlines."]
-      },
-      "certification": {
-        "title": "Certification Achiever",
-        "subtitle": "Continuous Learning",
-        "date": "Oct 2024",
-        "badgeText": "Achievement",
-        "overview": "Earned professional cloud and full stack certifications to validate technical mastery.",
-        "achievementsList": [
-          "Completed rigorous specialization courses",
-          "Passed practical hands-on assessments"
-        ],
-        "impactList": ["Strengthened core technical expertise in cloud platforms."]
-      }
-    }
+    "periodLabel": "Period",
+    "durationLabel": "Duration",
+    "viewDetails": "View details",
+    "backToExperience": "Back to experience"
   },
   "contactPage": {
     "heading": "CONTACT ME",
@@ -1930,8 +1727,7 @@
     "title": "Activity History",
     "actions": "Actions",
     "educationTimeline": "Education Timeline",
-    "internships": "Internships",
-    "achievements": "Achievements"
+    "internships": "Internships"
   },
   "aboutSidebar": {
     "title": "About",
@@ -1968,141 +1764,14 @@
   },
   "certificationsPage": {
     "title": "Certifications",
-    "subtitle": "Professional Certifications & Verified Skills",
-    "achievementsCount": "Achievements",
-    "allCertificates": "All Certificates",
-    "byProvider": "By Provider",
-    "bySkill": "By Skill",
-    "searchPlaceholder": "Search certificates...",
-    "loadMore": "Load More Certificates",
-    "verifiedCertificate": "Verified Certificate",
-    "aboutHeading": "About This Certification",
-    "skillsValidated": "Skills Validated",
-    "keyTopics": "Key Topics",
-    "credentialInfo": "Credential Information",
-    "verify": "Verify",
-    "relatedProjects": "Related Projects",
-    "viewAllProjects": "View all projects",
-    "issued": "Issued",
-    "expires": "Expires",
-    "filterTitle": "Filter Certificates",
-    "status": "Status",
-    "level": "Level",
-    "allStatuses": "All Statuses",
-    "verified": "Verified",
-    "completed": "Completed",
-    "allLevels": "All Levels",
-    "associate": "Associate Level",
-    "professional": "Professional Level",
-    "allProviders": "All Providers",
-    "allSkills": "All Skills",
-    "resetFilters": "Reset Filters",
-    "noCertificatesFound": "No certificates found matching your filters.",
-    "active": "Active",
-    "expired": "Expired",
-    "levels": {
-      "associateLevel": "Associate Level",
-      "professionalLevel": "Professional Level",
-      "professionalCertificate": "Professional Certificate"
-    },
-    "credentialTypes": {
-      "certification": "Certification",
-      "professionalCertificate": "Professional Certificate"
-    },
-    "items": {
-      "aws-dev-assoc": {
-        "title": "AWS Certified Developer - Associate",
-        "issuedDate": "May 15, 2024",
-        "expiryDate": "May 15, 2027",
-        "about": "This certification validates my ability to develop, deploy and debug secure and scalable applications on AWS. It demonstrates hands-on experience with AWS core services, SDKs, and best practices.",
-        "keyTopics": {
-          "developing": {
-            "title": "Developing on AWS",
-            "subtitle": "Building and deploying cloud applications"
-          },
-          "security": {
-            "title": "Security Best Practices",
-            "subtitle": "Implementing secure applications on AWS"
-          },
-          "deployment": {
-            "title": "Deployment & Debugging",
-            "subtitle": "Managing, monitoring and debugging applications"
-          },
-          "coreServices": {
-            "title": "AWS Core Services",
-            "subtitle": "Working with compute, storage and databases"
-          }
-        },
-        "projects": {
-          "cloudPlatform": "Cloud Deployment Platform",
-          "serverlessApi": "Serverless API System"
-        }
-      },
-      "oracle-java-17": {
-        "title": "Oracle Certified Professional, Java SE 17 Developer",
-        "issuedDate": "Feb 2024",
-        "expiryDate": "Feb 2027",
-        "about": "Validates deep knowledge of Java object-oriented programming, concurrency, stream APIs, memory management, and modern language features up to Java 17.",
-        "keyTopics": {
-          "coreJava": {
-            "title": "Core Java & Concurrency",
-            "subtitle": "Multithreading and functional programming"
-          },
-          "modular": {
-            "title": "Modular Architecture",
-            "subtitle": "Building modular Java applications"
-          }
-        }
-      },
-      "mongodb-dev-assoc": {
-        "title": "MongoDB Certified Developer Associate",
-        "issuedDate": "Dec 2023",
-        "expiryDate": "Dec 2026",
-        "about": "Demonstrates mastery in data modeling, aggregation pipelines, indexing, transactions, and integration with modern web technologies.",
-        "keyTopics": {
-          "aggregation": {
-            "title": "Aggregation Framework",
-            "subtitle": "Complex data processing pipelines"
-          }
-        },
-        "projects": {
-          "realtimeAnalytics": "Realtime Analytics Platform"
-        }
-      },
-      "meta-frontend": {
-        "title": "Meta Front-End Developer Professional Certificate",
-        "issuedDate": "Oct 2023",
-        "about": "Comprehensive program covering HTML5, CSS3, React, modern JavaScript, UX design principles, and frontend testing practices.",
-        "keyTopics": {
-          "reactArchitecture": {
-            "title": "React Architecture",
-            "subtitle": "State management and reusable component design"
-          }
-        },
-        "projects": {
-          "ecommerce": "E-Commerce Marketplace"
-        }
-      },
-      "google-it-automation": {
-        "title": "Google IT Automation with Python Professional Certificate",
-        "issuedDate": "Aug 2023",
-        "about": "Covers Python programming, Git/GitHub, operating system management, configuration management, and automation in cloud environments.",
-        "keyTopics": {
-          "scripting": {
-            "title": "Scripting & Automation",
-            "subtitle": "Automating system administration tasks"
-          }
-        },
-        "projects": {
-          "cicdPipeline": "Automated CI/CD Pipeline"
-        }
-      }
-    }
+    "subtitle": "Locked",
+    "lockedTitle": "Certifications locked",
+    "workingMessage": "I'm currently working toward earning certifications. This section will be updated when I have real credentials to share."
   },
   "aiAssistantPage": {
     "badge": "AI assistant",
     "title": "WSUP BROSKI",
-    "subtitle": "I'm your AI portfolio assistant. Ask me anything about your skills, experience, projects, or achievements.",
+    "subtitle": "I'm your AI portfolio assistant. Ask me about skills, projects, and experience.",
     "statusOnline": "Online",
     "statusReady": "Ready",
     "attachFileTitle": "Attach file",
@@ -2114,13 +1783,6 @@
     "portfolioContext": "Portfolio Context",
     "webSearch": "Web Search",
     "codeInsights": "Code Insights",
-    "assistantCapabilities": "Assistant Capabilities",
-    "quickActions": "Quick Actions",
-    "contextBoxTitle": "Portfolio Context",
-    "contextBoxLive": "Live",
-    "contextBoxDesc": "I have access to your profile data including projects, skills, experience, and achievements.",
-    "refreshContext": "Refresh Context",
-    "refreshing": "Refreshing...",
     "disabledMessage": "The AI assistant is currently disabled in settings.",
     "unavailableMessage": "The assistant is temporarily unavailable. Please try again in a moment.",
     "noAnswerMessage": "I could not generate an answer right now.",
@@ -2137,34 +1799,6 @@
         "title": "Generate",
         "subtitle": "Cover letter"
       }
-    },
-    "capabilities": {
-      "portfolioQA": {
-        "title": "Portfolio Q&A",
-        "description": "Ask anything about his background"
-      },
-      "projectExplainer": {
-        "title": "Project Explainer",
-        "description": "Detailed insights about his projects"
-      },
-      "skillsAnalyzer": {
-        "title": "Skills Analyzer",
-        "description": "Analyze and showcase his stack"
-      },
-      "resumeReviewer": {
-        "title": "Resume Reviewer",
-        "description": "Get feedback on his resume"
-      },
-      "careerGuidance": {
-        "title": "Career Guidance",
-        "description": "Personalized career advice"
-      }
-    },
-    "quickActionsList": {
-      "summarizeBackground": "Summarize His Background",
-      "listSkills": "List His Technical Skills",
-      "showAchievements": "Show His Achievements",
-      "generateCoverLetter": "Generate Cover Letter"
     },
     "ariaLike": "Like this response",
     "ariaDislike": "Dislike this response"

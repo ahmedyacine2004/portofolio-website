@@ -275,20 +275,10 @@
     "latestAddedValue": "OpenAI API"
   },
   "experience": {
-    "milestones": {
-      "2019": "Début de l'éducation",
-      "2020": "Premier voyage de codage",
-      "2022": "Premier stage",
-      "2023": "Réalisations clés",
-      "2024": "Créer de l'impact",
-      "2025": "Objectifs futurs"
-    },
     "education": "Éducation",
     "educationDesc": "Formation académique et parcours d'apprentissage",
-    "educationBadge": "2 diplômes",
     "internships": "Stages",
-    "internshipsDesc": "Expérience pratique et exposition au monde réel",
-    "internshipsBadge": "2 stages"
+    "internshipsDesc": "Expérience de stage et détails associés"
   },
   "contact": {
     "email": "Email",
@@ -541,33 +531,17 @@
   },
   "experiencePage": {
     "title": "Espace de travail Expérience",
-    "yourJourney": "Votre parcours",
+    "summary": "Formation, stages et détails de projets",
+    "overviewTitle": "Explorer l'expérience",
+    "overviewDescription": "Consultez les informations disponibles sur le parcours et les projets.",
+    "openSection": "Voir les détails",
     "milestones": "Jalons",
-    "educationStarted": "Éducation commencée",
-    "firstCodingJourney": "Premier voyage de codage",
-    "firstInternship": "Premier stage",
-    "keyAchievements": "Réalisations clés",
-    "buildingImpact": "Créer de l'impact",
-    "futureGoals": "Objectifs futurs",
     "education": "Éducation",
-    "educationDesc": "Formation académique et parcours d'apprentissage",
+    "educationDesc": "Parcours académique et détails des études.",
     "internships": "Stages",
-    "internshipsDesc": "Expérience pratique et exposition au monde réel",
-    "achievements": "Réalisations",
-    "achievementsDesc": "Reconnaissances et accomplissements",
-    "achievementsBadge": "8 réalisations",
-    "milestonesBadge": "12 jalons",
-    "futureGoalsDesc": "Prochaines étapes et ma vision",
-    "goalsBadge": "5 objectifs",
-    "yearsOfJourney": "Années de parcours",
-    "yearsValue": "5+",
-    "degreesEarned": "Diplômes obtenus",
-    "degreesValue": "2",
-    "internshipsCompleted": "Stages complétés",
-    "keyAchievementsMetric": "Réalisations clés",
-    "achievementsValue": "8",
-    "milestonesReached": "Jalons atteints",
-    "milestonesValue": "12"
+    "internshipsDesc": "Stages et informations associées.",
+    "project": "Projet Consultify",
+    "projectDesc": "Présentation du projet et détails d'implémentation disponibles."
   },
   "consultifyMilestone": {
     "breadcrumb": "Expérience / Détails du jalon",
@@ -1111,193 +1085,12 @@
   "internshipsPage": {
     "breadcrumb": "Expérience / Stages",
     "title": "STAGES",
-    "subtitle": "Expérience Pratique. Immersion Professionnelle",
+    "subtitle": "Détails des stages",
     "counterBadge": "stages",
-    "timelineTitle": "CHRONOLOGIE DES STAGES",
-    "overviewTitle": "APERÇU",
-    "responsibilitiesTitle": "RESPONSABILITÉS CLÉS",
-    "achievementsTitle": "RÉALISATIONS CLÉS",
-    "milestoneInfo": "INFOS DE L'ÉTAPE",
-    "technologiesUsed": "TECHNOLOGIES UTILISÉES",
-    "documentsTitle": "DOCUMENTS",
-    "stats": {
-      "internshipsDone": "Stages effectués",
-      "monthsExperience": "Mois d'expérience",
-      "skillsApplied": "Technologies appliquées",
-      "successRate": "Taux de réussite"
-    },
-    "tip": "Conseil",
-    "tipText": "Sélectionnez un stage dans la chronologie pour explorer ses responsabilités, réalisations et technologies utilisées.",
-    "items": {
-      "codsoft": {
-        "company": "CodSoft",
-        "title": "Stagiaire Développeur Web",
-        "period": "Jan 2025 - Mar 2025",
-        "locationMode": "À distance",
-        "status": "Terminé",
-        "overview": "Travail en tant que stagiaire en développement web pour la création d'applications réactives et l'amélioration de l'expérience utilisateur.",
-        "responsibilities": [
-          "Développement et maintenance de pages web réactives avec HTML, CSS, JavaScript",
-          "Création de composants UI réutilisables avec React.js",
-          "Intégration d'API RESTful et gestion des données côté front-end",
-          "Collaboration avec les designers pour implémenter une UI/UX moderne",
-          "Débogage et optimisation des fonctionnalités existantes"
-        ],
-        "achievements": [
-          "Amélioration des performances de chargement de 30%",
-          "Implémentation de la fonctionnalité mode sombre",
-          "Retours très positifs sur la qualité du code et la résolution de problèmes"
-        ],
-        "documents": ["Attestation de stage", "Lettre d'expérience", "Certificat de fin de stage"]
-      },
-      "techverse": {
-        "company": "TechVerse Solutions",
-        "title": "Stagiaire Développeur Frontend",
-        "period": "Août 2024 - Oct 2024",
-        "locationMode": "Hybride",
-        "status": "Terminé",
-        "overview": "Focus sur la création d'interfaces frontend soignées et l'intégration d'états complexes côté client. Migration de tableaux de bord vers Next.js.",
-        "responsibilities": [
-          "Migration de tableaux de bord vers Next.js App Router",
-          "Création de tableaux de données interactifs et visualisations graphiques",
-          "Garantie de la compatibilité multi-navigateurs et du responsive",
-          "Participation aux réunions agiles quotidiennes et revues de code"
-        ],
-        "achievements": [
-          "Conversion réussie de 12 vues principales du tableau de bord",
-          "Réduction de 22% de la taille du bundle grâce à l'import dynamique",
-          "Nommé stagiaire le plus méritant du trimestre"
-        ],
-        "documents": ["Attestation de stage", "Lettre de recommandation"]
-      },
-      "devbridge": {
-        "company": "DevBridge",
-        "title": "Stagiaire Développeur Logiciel",
-        "period": "Mai 2024 - Juil 2024",
-        "locationMode": "Sur site",
-        "status": "Terminé",
-        "overview": "Développement logiciel complet avec accent sur la conception d'API backend, schémas de bases de données et tests unitaires.",
-        "responsibilities": [
-          "Conception et documentation d'API REST pour projets clients",
-          "Écriture de tests unitaires et d'intégration pour les API principales",
-          "Gestion des migrations et requêtes de bases de données relationnelles",
-          "Assistance à la mise en place de pipelines CI/CD GitHub Actions"
-        ],
-        "achievements": [
-          "Augmentation de la couverture de tests backend de 60% à 85%",
-          "Optimisation des requêtes SQL réduisant les temps de réponse de 40%"
-        ],
-        "documents": ["Attestation de stage", "Fiche d'évaluation"]
-      }
-    }
-  },
-  "achievementsPage": {
-    "breadcrumb": "Expérience / Principales Réalisations",
-    "title": "PRINCIPALES RÉALISATIONS",
-    "subtitle": "Étapes Importantes. Succès Reconnus",
-    "counterBadge": "réalisations",
-    "listTitle": "LISTE DES RÉALISATIONS",
-    "viewAll": "Voir toutes les réalisations",
-    "selectedTitle": "ÉTAPE SÉLECTIONNÉE",
-    "tabOverview": "Aperçu",
-    "tabAchievements": "Réalisations Clés",
-    "tabImpact": "Impact & Croissance",
-    "tabGallery": "Galerie",
-    "aboutTitle": "À PROPOS DE CETTE RÉALISATION",
-    "keyHighlightsTitle": "POINTS FORTS CLÉS",
-    "impactTitle": "IMPACT & APPRENTISSAGES",
-    "galleryTitle": "GALERIE & PREUVES",
-    "techUsedTitle": "TECHNOLOGIES UTILISÉES",
-    "skillsGainedTitle": "COMPÉTENCES ACQUISES",
-    "documentsTitle": "DOCUMENTS",
-    "badgeSystemTitle": "SYSTÈME DE BADGES",
-    "badgeSystemSubtitle": "Compétences Reconnaissables & Badges",
-    "noDocuments": "Aucun document associé à cette réalisation.",
-    "stats": {
-      "total": "Total Réalisations",
-      "projects": "Projets Majeurs Lancés",
-      "awards": "Prix & Honneurs",
-      "rate": "Taux de Réussite"
-    },
-    "tip": "Conseil",
-    "tipText": "Cliquez sur n'importe quelle carte de réalisation dans la liste pour voir sa description, son impact et ses preuves.",
-    "items": {
-      "consultify": {
-        "title": "Fondateur CONSULTIFY",
-        "subtitle": "Parcours Startup",
-        "date": "Jan 2025 - Mar 2025",
-        "duration": "5 Mois",
-        "role": "Fondateur & Développeur",
-        "badgeText": "Étape Majeure",
-        "overview": "Fondation et création de CONSULTIFY, une plateforme de consultation propulsée par l'IA connectant les utilisateurs à des experts vérifiés.",
-        "achievementsList": [
-          "Conception complète de la plateforme, de l'idée au MVP",
-          "Architecture évolutive et développement d'interfaces modernes",
-          "Intégration d'un système de recommandation par IA et de réservation",
-          "Gestion du produit, du branding et de l'expérience utilisateur",
-          "Acquisition d'une expérience entrepreneuriale concrète"
-        ],
-        "impactList": [
-          "Même si la startup n'a pas atteint tous ses objectifs commerciaux, elle a façonné ma vision produit et ma résilience.",
-          "Chaque leçon apprise est devenue un pilier de ma croissance."
-        ]
-      },
-      "fullstack-dev": {
-        "title": "Développeur Full Stack",
-        "subtitle": "Projet Personnel",
-        "date": "Déc 2024",
-        "badgeText": "Réalisation",
-        "overview": "Architecture et déploiement d'une application web multi-tenant utilisant Next.js App Router, Tailwind CSS et PostgreSQL.",
-        "achievementsList": [
-          "Conception d'API RESTful haute performance",
-          "Implémentation d'un flux d'authentification OAuth robuste",
-          "Déploiement sur Vercel avec pipeline CI/CD automatisé"
-        ],
-        "impactList": [
-          "Enrichissement de l'expertise pratique en architecture full-stack et déploiements automatisés."
-        ]
-      },
-      "academic-performer": {
-        "title": "Excellence Académique",
-        "subtitle": "Reconnaissance Universitaire",
-        "date": "2024",
-        "badgeText": "Réalisation",
-        "overview": "Récompensé pour des performances académiques exceptionnelles et des contributions aux forums technologiques étudiants.",
-        "achievementsList": [
-          "Classé parmi le meilleur percentile des étudiants en informatique",
-          "Maintien de notes élevées constante sur l'ensemble des modules majeurs"
-        ],
-        "impactList": [
-          "Reconnu pour le dévouement académique et la maîtrise de la résolution de problèmes."
-        ]
-      },
-      "hackathon": {
-        "title": "Participant Hackathon",
-        "subtitle": "Défi Innovation",
-        "date": "Nov 2024",
-        "badgeText": "Terminé",
-        "overview": "Participation à un hackathon d'innovation de 48 heures pour créer des solutions intelligentes d'accessibilité.",
-        "achievementsList": [
-          "Livraison d'un prototype fonctionnel dans des délais très courts",
-          "Présentation en direct devant un jury de professionnels"
-        ],
-        "impactList": [
-          "Perfectionnement des compétences de prototypage rapide sous forte contrainte de temps."
-        ]
-      },
-      "certification": {
-        "title": "Certifications Professionnelles",
-        "subtitle": "Apprentissage Continu",
-        "date": "Oct 2024",
-        "badgeText": "Réalisation",
-        "overview": "Obtention de certifications professionnelles cloud et full stack pour valider la maîtrise technique.",
-        "achievementsList": [
-          "Réussite de formations spécialisées rigoureuses",
-          "Validation des évaluations pratiques"
-        ],
-        "impactList": ["Renforcement de l'expertise technique sur les plateformes cloud."]
-      }
-    }
+    "periodLabel": "Période",
+    "durationLabel": "Durée",
+    "viewDetails": "Voir les détails",
+    "backToExperience": "Retour à l'expérience"
   },
   "contactPage": {
     "heading": "ME CONTACTER",
@@ -1938,8 +1731,7 @@
     "title": "Historique d'Activité",
     "actions": "Actions",
     "educationTimeline": "Chronologie de formation",
-    "internships": "Stages",
-    "achievements": "Réalisations"
+    "internships": "Stages"
   },
   "aboutSidebar": {
     "title": "À propos",
@@ -1976,141 +1768,14 @@
   },
   "certificationsPage": {
     "title": "Certifications",
-    "subtitle": "Certifications Professionnelles & Compétences Vérifiées",
-    "achievementsCount": "Réalisations",
-    "allCertificates": "Tous les certificats",
-    "byProvider": "Par organisme",
-    "bySkill": "Par compétence",
-    "searchPlaceholder": "Rechercher des certificats...",
-    "loadMore": "Charger plus de certificats",
-    "verifiedCertificate": "Certificat Vérifié",
-    "aboutHeading": "À propos de cette certification",
-    "skillsValidated": "Compétences validées",
-    "keyTopics": "Sujets clés",
-    "credentialInfo": "Informations sur le diplôme",
-    "verify": "Vérifier",
-    "relatedProjects": "Projets associés",
-    "viewAllProjects": "Voir tous les projets",
-    "issued": "Délivré le",
-    "expires": "Expire le",
-    "filterTitle": "Filtrer les certificats",
-    "status": "Statut",
-    "level": "Niveau",
-    "allStatuses": "Tous les statuts",
-    "verified": "Vérifié",
-    "completed": "Terminé",
-    "allLevels": "Tous les niveaux",
-    "associate": "Niveau Associé",
-    "professional": "Niveau Professionnel",
-    "allProviders": "Tous les organismes",
-    "allSkills": "Toutes les compétences",
-    "resetFilters": "Réinitialiser les filtres",
-    "noCertificatesFound": "Aucun certificat trouvé avec ces filtres.",
-    "active": "Actif",
-    "expired": "Expiré",
-    "levels": {
-      "associateLevel": "Niveau Associé",
-      "professionalLevel": "Niveau Professionnel",
-      "professionalCertificate": "Certificat Professionnel"
-    },
-    "credentialTypes": {
-      "certification": "Certification",
-      "professionalCertificate": "Certificat Professionnel"
-    },
-    "items": {
-      "aws-dev-assoc": {
-        "title": "AWS Certified Developer - Associate",
-        "issuedDate": "15 mai 2024",
-        "expiryDate": "15 mai 2027",
-        "about": "Cette certification valide ma capacité à développer, déployer et déboguer des applications sécurisées et évolutives sur AWS. Elle démontre une expérience pratique avec les services fondamentaux d'AWS, les SDK et les meilleures pratiques.",
-        "keyTopics": {
-          "developing": {
-            "title": "Développement sur AWS",
-            "subtitle": "Création et déploiement d'applications cloud"
-          },
-          "security": {
-            "title": "Meilleures Pratiques de Sécurité",
-            "subtitle": "Mise en œuvre d'applications sécurisées sur AWS"
-          },
-          "deployment": {
-            "title": "Déploiement & Débogage",
-            "subtitle": "Gestion, surveillance et débogage d'applications"
-          },
-          "coreServices": {
-            "title": "Services Fondamentaux AWS",
-            "subtitle": "Utilisation du calcul, du stockage et des bases de données"
-          }
-        },
-        "projects": {
-          "cloudPlatform": "Plateforme de Déploiement Cloud",
-          "serverlessApi": "Système API Serverless"
-        }
-      },
-      "oracle-java-17": {
-        "title": "Oracle Certified Professional, Java SE 17 Developer",
-        "issuedDate": "Fév 2024",
-        "expiryDate": "Fév 2027",
-        "about": "Valide une connaissance approfondie de la programmation orientée objet en Java, de la concurrence, des API Stream, de la gestion de la mémoire et des fonctionnalités modernes jusqu'à Java 17.",
-        "keyTopics": {
-          "coreJava": {
-            "title": "Java Core & Concurrence",
-            "subtitle": "Programmation multithread et fonctionnelle"
-          },
-          "modular": {
-            "title": "Architecture Modulaire",
-            "subtitle": "Création d'applications Java modulaires"
-          }
-        }
-      },
-      "mongodb-dev-assoc": {
-        "title": "MongoDB Certified Developer Associate",
-        "issuedDate": "Déc 2023",
-        "expiryDate": "Déc 2026",
-        "about": "Démontre une maîtrise de la modélisation des données, des pipelines d'agrégation, de l'indexation, des transactions et de l'intégration avec les technologies web modernes.",
-        "keyTopics": {
-          "aggregation": {
-            "title": "Framework d'Agrégation",
-            "subtitle": "Pipelines de traitement de données complexes"
-          }
-        },
-        "projects": {
-          "realtimeAnalytics": "Plateforme d'Analyse en Temps Réel"
-        }
-      },
-      "meta-frontend": {
-        "title": "Meta Front-End Developer Professional Certificate",
-        "issuedDate": "Oct 2023",
-        "about": "Programme complet couvrant HTML5, CSS3, React, le JavaScript moderne, les principes de design UX et les pratiques de test front-end.",
-        "keyTopics": {
-          "reactArchitecture": {
-            "title": "Architecture React",
-            "subtitle": "Gestion d'état et conception de composants réutilisables"
-          }
-        },
-        "projects": {
-          "ecommerce": "Marketplace E-Commerce"
-        }
-      },
-      "google-it-automation": {
-        "title": "Google IT Automation with Python Professional Certificate",
-        "issuedDate": "Août 2023",
-        "about": "Couvre la programmation Python, Git/GitHub, la gestion des systèmes d'exploitation, la gestion de configuration et l'automatisation dans les environnements cloud.",
-        "keyTopics": {
-          "scripting": {
-            "title": "Scripting & Automatisation",
-            "subtitle": "Automatisation des tâches d'administration système"
-          }
-        },
-        "projects": {
-          "cicdPipeline": "Pipeline CI/CD Automatisé"
-        }
-      }
-    }
+    "subtitle": "Verrouillées",
+    "lockedTitle": "Certifications verrouillées",
+    "workingMessage": "Je travaille actuellement à l'obtention de certifications. Cette section sera mise à jour lorsque j'aurai des certifications réelles à partager."
   },
   "aiAssistantPage": {
     "badge": "Assistant IA",
     "title": "WSUP BROSKI",
-    "subtitle": "Je suis votre assistant IA de portfolio. Posez-moi n'importe quelle question sur vos compétences, expériences, projets ou réalisations.",
+    "subtitle": "Je suis votre assistant IA de portfolio. Posez-moi des questions sur les compétences, les projets et l'expérience.",
     "statusOnline": "En ligne",
     "statusReady": "Prêt",
     "attachFileTitle": "Joindre un fichier",
@@ -2122,13 +1787,6 @@
     "portfolioContext": "Contexte Portfolio",
     "webSearch": "Recherche Web",
     "codeInsights": "Analyse Code",
-    "assistantCapabilities": "Capacités de l'assistant",
-    "quickActions": "Actions rapides",
-    "contextBoxTitle": "Contexte Portfolio",
-    "contextBoxLive": "En direct",
-    "contextBoxDesc": "J'ai accès aux données de votre profil incluant projets, compétences, expérience et réalisations.",
-    "refreshContext": "Actualiser le contexte",
-    "refreshing": "Actualisation...",
     "disabledMessage": "L'assistant IA est actuellement désactivé dans les paramètres.",
     "unavailableMessage": "L'assistant est temporairement indisponible. Veuillez réessayer dans un moment.",
     "noAnswerMessage": "Je n'ai pas pu générer une réponse pour le moment.",
@@ -2145,34 +1803,6 @@
         "title": "Générer",
         "subtitle": "Lettre de motivation"
       }
-    },
-    "capabilities": {
-      "portfolioQA": {
-        "title": "Q&R Portfolio",
-        "description": "Posez toute question sur son parcours"
-      },
-      "projectExplainer": {
-        "title": "Explication de projets",
-        "description": "Informations détaillées sur ses projets"
-      },
-      "skillsAnalyzer": {
-        "title": "Analyseur de compétences",
-        "description": "Analyser et présenter sa stack"
-      },
-      "resumeReviewer": {
-        "title": "Examinateur de CV",
-        "description": "Obtenir des retours sur son CV"
-      },
-      "careerGuidance": {
-        "title": "Orientation de carrière",
-        "description": "Conseils de carrière personnalisés"
-      }
-    },
-    "quickActionsList": {
-      "summarizeBackground": "Résumer son parcours",
-      "listSkills": "Lister ses compétences techniques",
-      "showAchievements": "Afficher ses réalisations",
-      "generateCoverLetter": "Générer une lettre de motivation"
     },
     "ariaLike": "J'aime cette réponse",
     "ariaDislike": "Je n'aime pas cette réponse"
