@@ -1,4 +1,5 @@
 import SkillDetailView from '@/components/skills/SkillDetailView';
+import BlenderGallery from '@/components/skills/BlenderGallery';
 
 export const metadata = {
   title: 'Blender Workspace | Skills',
@@ -6,5 +7,10 @@ export const metadata = {
 };
 
 export default function BlenderWorkspacePage() {
-  return <SkillDetailView category="design" skillKey="blender" />;
+  return (
+    <div className="h-full w-full overflow-y-auto">
+      <SkillDetailView category="design" skillKey="blender" />
+      <BlenderGallery />
+    </div>
+  );
 }

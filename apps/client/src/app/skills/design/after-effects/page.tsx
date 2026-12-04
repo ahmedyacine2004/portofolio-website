@@ -1,10 +1,19 @@
+import AfterEffectsGallery from '@/components/skills/AfterEffectsGallery';
 import SkillDetailView from '@/components/skills/SkillDetailView';
+import { getAfterEffectsGalleryProjects } from '@/data/skills/aftereffects-gallery';
 
 export const metadata = {
   title: 'After Effects Workspace | Skills',
   description: 'Video editing and motion graphics workspace details',
 };
 
-export default function AfterEffectsWorkspacePage() {
-  return <SkillDetailView category="design" skillKey="after-effects" />;
+export default async function AfterEffectsWorkspacePage() {
+  const projects = await getAfterEffectsGalleryProjects();
+
+  return (
+    <div className="h-full w-full overflow-y-auto">
+      <SkillDetailView category="design" skillKey="after-effects" />
+      <AfterEffectsGallery projects={projects} />
+    </div>
+  );
 }
