@@ -5,7 +5,7 @@ import { useTranslation } from '@/hooks/use-translation';
 import { useAdminAuthStore } from '@/stores/admin-auth.store';
 import { useTerminalStore } from '@/stores/terminal.store';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Columns2, History, MoreHorizontal, Plus, Sparkles, SquareTerminal, X } from 'lucide-react';
+import { History, Plus, Sparkles, SquareTerminal, Trash2, X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
@@ -20,6 +20,7 @@ interface TerminalLine {
   type: 'command' | 'output' | 'blank' | 'section' | 'item' | 'error' | 'success' | 'info';
   content: string;
   prompt?: boolean;
+  href?: string;
 }
 
 /*
@@ -28,177 +29,184 @@ interface TerminalLine {
 |--------------------------------------------------------------------------
 */
 
-const getCommands = (t: any): Record<string, TerminalLine[]> => ({
+type Translate = ReturnType<typeof useTranslation>['t'];
+
+const getCommands = (t: Translate): Record<string, TerminalLine[]> => ({
   dev: [
-    { id: 1, type: 'output', content: t('terminal.startingPortfolio') },
-    { id: 2, type: 'blank', content: '' },
-    { id: 3, type: 'success', content: t('terminal.initializingVSCode') },
-    { id: 4, type: 'success', content: t('terminal.loadingComponents') },
-    { id: 5, type: 'success', content: t('terminal.connectingAI') },
-    { id: 6, type: 'success', content: t('terminal.workspaceReady') },
-    { id: 7, type: 'blank', content: '' },
-    { id: 8, type: 'info', content: t('terminal.openingHome') },
+    {
+      id: 1,
+      type: 'success',
+      content: t('terminal.workspaceReady', 'Portfolio workspace is ready.'),
+    },
+    { id: 2, type: 'output', content: 'This terminal runs portfolio commands in your browser.' },
   ],
   start: [
     { id: 1, type: 'output', content: t('terminal.portfolioVersion') },
     { id: 2, type: 'blank', content: '' },
-    { id: 3, type: 'info', content: t('terminal.welcomeBack') },
-    { id: 4, type: 'blank', content: '' },
-    { id: 5, type: 'output', content: t('terminal.exploreCommands') },
-  ],
-  about: [
-    { id: 1, type: 'info', content: t('terminal.openingAbout') },
-    { id: 2, type: 'blank', content: '' },
-    { id: 3, type: 'output', content: t('terminal.loaded') },
-    { id: 4, type: 'blank', content: '' },
-    { id: 5, type: 'success', content: t('terminal.developerProfile') },
-    { id: 6, type: 'success', content: t('terminal.metadata') },
-    { id: 7, type: 'success', content: t('terminal.socialLinks') },
-    { id: 8, type: 'blank', content: '' },
-    { id: 9, type: 'output', content: 'Ready.' },
-  ],
-  projects: [
-    { id: 1, type: 'info', content: t('terminal.openingProjects') },
-    { id: 2, type: 'blank', content: '' },
-    { id: 3, type: 'output', content: t('terminal.projectsFound') },
-    { id: 4, type: 'blank', content: '' },
-    { id: 5, type: 'section', content: t('terminal.featured') },
-    { id: 6, type: 'item', content: t('terminal.consultify') },
-    { id: 7, type: 'item', content: t('terminal.portfolio') },
-    { id: 8, type: 'item', content: t('terminal.aiRecommendation') },
-    { id: 9, type: 'blank', content: '' },
-    { id: 10, type: 'output', content: t('terminal.selectProject') },
-  ],
-  skills: [
-    { id: 1, type: 'info', content: t('terminal.openingSkills') },
-    { id: 2, type: 'blank', content: '' },
-    { id: 3, type: 'section', content: t('skillsSidebar.categories', 'Categories') },
-    { id: 4, type: 'blank', content: '' },
-    { id: 5, type: 'item', content: t('skills.frontend', 'Frontend') },
-    { id: 6, type: 'item', content: t('skills.backend', 'Backend') },
-    { id: 7, type: 'item', content: t('skills.databases', 'Databases') },
-    { id: 8, type: 'item', content: t('skills.design', 'Design') },
-    { id: 9, type: 'item', content: t('skills.devops', 'DevOps & Tools') },
-    { id: 10, type: 'blank', content: '' },
-    {
-      id: 11,
-      type: 'output',
-      content: t('commandPalette.indexedTechStack', '32 Technologies Indexed.'),
-    },
-  ],
-  experience: [
-    { id: 1, type: 'info', content: t('terminal.openingExperience') },
-    { id: 2, type: 'blank', content: '' },
-    { id: 3, type: 'output', content: t('experienceSidebar.title', 'Career Timeline Loaded') },
-    { id: 4, type: 'blank', content: '' },
-    { id: 5, type: 'item', content: t('experience.education', 'Education') },
-    { id: 6, type: 'item', content: t('experience.internships', 'Internships') },
-    { id: 7, type: 'item', content: t('experiencePage.milestones', 'Milestones') },
-    { id: 8, type: 'blank', content: '' },
-    { id: 9, type: 'output', content: t('commandPalette.ready', 'Ready.') },
-  ],
-  certifications: [
-    {
-      id: 1,
-      type: 'info',
-      content: t('certificationsPage.title', 'Certifications'),
-    },
-    { id: 2, type: 'blank', content: '' },
-    {
-      id: 3,
-      type: 'output',
-      content: t('certificationsPage.lockedTitle', 'Certifications locked'),
-    },
-    {
-      id: 4,
-      type: 'item',
-      content: t(
-        'certificationsPage.workingMessage',
-        "I'm currently working toward earning certifications.",
-      ),
-    },
-    { id: 5, type: 'blank', content: '' },
-    { id: 6, type: 'output', content: t('commandPalette.ready', 'Ready.') },
-  ],
-  contact: [
-    { id: 1, type: 'info', content: t('contactPage.heading', 'Opening Contact Workspace...') },
-    { id: 2, type: 'blank', content: '' },
-    { id: 3, type: 'section', content: t('contactPage.tagline', 'Communication Channels') },
-    { id: 4, type: 'blank', content: '' },
-    { id: 5, type: 'success', content: `✓ ${t('contact.email', 'Email')}` },
-    { id: 6, type: 'success', content: `✓ ${t('contact.linkedin', 'LinkedIn')}` },
-    { id: 7, type: 'success', content: `✓ ${t('contact.github', 'GitHub')}` },
-    { id: 8, type: 'blank', content: '' },
-    { id: 9, type: 'output', content: t('commandPalette.ready', 'Ready.') },
-  ],
-  chat: [
-    { id: 1, type: 'info', content: t('aiAssistantSidebar.title', 'Initializing AI Assistant...') },
-    { id: 2, type: 'blank', content: '' },
-    { id: 3, type: 'output', content: t('aiAssistantSidebar.subtitle', 'Knowledge Base Loaded') },
-    { id: 4, type: 'blank', content: '' },
-    { id: 5, type: 'item', content: t('aiAssistantSidebar.projects', 'Projects') },
-    { id: 6, type: 'item', content: t('aiAssistantSidebar.technicalSkills', 'Skills') },
-    { id: 7, type: 'item', content: t('navigation.experience', 'Experience') },
-    { id: 8, type: 'item', content: t('navigation.certifications', 'Certifications') },
-    { id: 9, type: 'blank', content: '' },
-    { id: 10, type: 'success', content: t('commandPalette.workspaceReady', 'AI Assistant Ready.') },
-    { id: 11, type: 'blank', content: '' },
-    { id: 12, type: 'output', content: t('aiAssistant.placeholder', 'How can I help?') },
+    { id: 3, type: 'info', content: t('terminal.exploreCommands') },
   ],
   help: [
     { id: 1, type: 'output', content: 'Portfolio CLI v3.0' },
     { id: 2, type: 'blank', content: '' },
-    { id: 3, type: 'section', content: 'Commands' },
+    { id: 3, type: 'section', content: 'Available commands' },
     { id: 4, type: 'blank', content: '' },
-    { id: 5, type: 'item', content: 'dev' },
-    { id: 6, type: 'item', content: 'start' },
-    { id: 7, type: 'item', content: 'about' },
-    { id: 8, type: 'item', content: 'projects' },
-    { id: 9, type: 'item', content: 'skills' },
-    { id: 10, type: 'item', content: 'experience' },
-    { id: 11, type: 'item', content: 'certifications' },
-    { id: 12, type: 'item', content: 'contact' },
-    { id: 13, type: 'item', content: 'search <query>' },
-    { id: 14, type: 'item', content: 'chat' },
-    { id: 15, type: 'item', content: 'login <username> <password>' },
-    { id: 16, type: 'item', content: 'logout' },
-    { id: 17, type: 'item', content: 'dashboard' },
-    { id: 18, type: 'blank', content: '' },
-    { id: 19, type: 'output', content: 'Type a command to continue.' },
+    { id: 5, type: 'item', content: 'start, dev — show workspace status' },
+    { id: 6, type: 'item', content: 'home, about, projects, skills' },
+    { id: 7, type: 'item', content: 'experience, certifications, contact, settings' },
+    { id: 8, type: 'item', content: 'assistant, chat, ai — open the AI assistant' },
+    { id: 9, type: 'item', content: 'search <query> — search pages, projects, and skills' },
+    { id: 10, type: 'item', content: 'theme — toggle light/dark mode' },
+    { id: 11, type: 'item', content: 'history — show recent commands' },
+    { id: 12, type: 'item', content: 'clear — clear terminal output' },
+    { id: 13, type: 'item', content: 'login <username> <password>, logout, dashboard' },
+    { id: 14, type: 'item', content: 'portfolio <command> — optional command prefix' },
+    { id: 15, type: 'blank', content: '' },
+    {
+      id: 16,
+      type: 'output',
+      content: 'This is a portfolio command terminal, not a system shell.',
+    },
   ],
 });
 
 function getSearchResults(query: string): TerminalLine[] {
-  const q = query.toLowerCase();
-  const results: string[] = [];
-
-  if ('react typescript frontend'.includes(q) || q.includes('react')) {
-    results.push('Skills/Frontend/React');
-  }
-  if (q.includes('portfolio') || q.includes('workspace')) {
-    results.push('Projects/Portfolio Workspace');
-  }
-  if (q.includes('consult') || q.includes('ai')) {
-    results.push('Projects/CONSULTIFY');
-  }
-  if (q.includes('next') || q.includes('backend')) {
-    results.push('Skills/Backend/NestJS');
-  }
-  if (results.length === 0) {
-    results.push(`No results found for "${query}"`);
-  }
+  const entries = [
+    { title: 'Home', path: '/studio', keywords: 'workspace portfolio' },
+    { title: 'About', path: '/about', keywords: 'profile' },
+    { title: 'Projects', path: '/projects', keywords: 'work' },
+    { title: 'Experience', path: '/experience', keywords: 'career education internships' },
+    { title: 'Certifications', path: '/certification', keywords: 'certificates' },
+    { title: 'Contact', path: '/contact', keywords: 'email social' },
+    { title: 'AI Assistant', path: '/ai-assistant', keywords: 'assistant chat ai' },
+    { title: 'Settings', path: '/settings', keywords: 'preferences' },
+    {
+      title: 'CONSULTIFY',
+      path: '/projects/web-dev/consultify/project-details',
+      keywords: 'consulting AI project',
+    },
+    {
+      title: 'Portfolio Workspace',
+      path: '/projects/web-dev/portfolio-workspace/project-details',
+      keywords: 'portfolio website project',
+    },
+    { title: 'Skills', path: '/skills', keywords: 'technologies tech stack' },
+    { title: 'Frontend', path: '/skills/frontend', keywords: 'frontend web development' },
+    { title: 'Backend', path: '/skills/backend', keywords: 'backend server' },
+    { title: 'Databases', path: '/skills/databases', keywords: 'database data storage' },
+    { title: 'Design', path: '/skills/design', keywords: 'design creative' },
+    { title: 'DevOps & Tools', path: '/skills/devops-tools', keywords: 'devops tools' },
+    { title: 'APIs & Services', path: '/skills/apis-services', keywords: 'api services' },
+    { title: 'Mobile & Desktop', path: '/skills/mobile-desktop', keywords: 'mobile desktop apps' },
+    { title: 'Others', path: '/skills/others', keywords: 'other tools' },
+    { title: 'React', path: '/skills/frontend/react', keywords: 'frontend javascript library' },
+    { title: 'Next.js', path: '/skills/frontend/nextjs', keywords: 'frontend nextjs framework' },
+    { title: 'TypeScript', path: '/skills/frontend/typescript', keywords: 'frontend javascript' },
+    {
+      title: 'Tailwind CSS',
+      path: '/skills/frontend/tailwind-css',
+      keywords: 'frontend styling css tailwindcss',
+    },
+    { title: 'HTML & CSS', path: '/skills/frontend/html-css', keywords: 'frontend markup styling' },
+    { title: 'Node.js', path: '/skills/backend/nodejs', keywords: 'backend node javascript' },
+    { title: 'NestJS', path: '/skills/backend/nestjs', keywords: 'backend node framework' },
+    {
+      title: 'Express.js',
+      path: '/skills/backend/express',
+      keywords: 'backend node server expressjs',
+    },
+    { title: 'JWT', path: '/skills/backend/jwt', keywords: 'backend authentication' },
+    { title: 'Figma', path: '/skills/design/figma', keywords: 'design interface ui' },
+    { title: 'Illustrator', path: '/skills/design/illustrator', keywords: 'design vector adobe' },
+    { title: 'Photoshop', path: '/skills/design/photoshop', keywords: 'design image adobe' },
+    {
+      title: 'After Effects & Premiere Pro',
+      path: '/skills/design/after-effects',
+      keywords: 'design animation adobe aftereffects premiere',
+    },
+    { title: 'Blender', path: '/skills/design/blender', keywords: 'design 3d animation' },
+    {
+      title: 'Docker & Kubernetes',
+      path: '/skills/devops-tools/docker',
+      keywords: 'devops containers docker-kubernetes',
+    },
+    {
+      title: 'GitHub Actions',
+      path: '/skills/devops-tools/github-actions',
+      keywords: 'devops ci cd',
+    },
+    { title: 'GitHub', path: '/skills/devops-tools/github', keywords: 'devops version control' },
+    { title: 'Git', path: '/skills/devops-tools/git', keywords: 'devops version control' },
+    { title: 'Nginx', path: '/skills/devops-tools/nginx', keywords: 'devops web server' },
+    { title: 'Postman', path: '/skills/devops-tools/postman', keywords: 'devops api testing' },
+    { title: 'Render', path: '/skills/devops-tools/render', keywords: 'devops deployment hosting' },
+    { title: 'Vercel', path: '/skills/devops-tools/vercel', keywords: 'devops deployment hosting' },
+    { title: 'MongoDB', path: '/skills/databases/mongodb', keywords: 'database nosql' },
+    { title: 'PostgreSQL', path: '/skills/databases/postgresql', keywords: 'database sql' },
+    { title: 'MySQL', path: '/skills/databases/mysql', keywords: 'database sql' },
+    { title: 'Firebase', path: '/skills/databases/firebase', keywords: 'database cloud' },
+    { title: 'Redis', path: '/skills/databases/redis', keywords: 'database cache' },
+    { title: 'Cloudinary', path: '/skills/apis-services/cloudinary', keywords: 'api media images' },
+    { title: 'Firebase API', path: '/skills/apis-services/firebase-api', keywords: 'api cloud' },
+    { title: 'GitHub API', path: '/skills/apis-services/github-api', keywords: 'api github' },
+    { title: 'OpenAI', path: '/skills/apis-services/openai', keywords: 'api ai' },
+    { title: 'Resend', path: '/skills/apis-services/resend', keywords: 'api email' },
+    { title: 'Stripe', path: '/skills/apis-services/stripe', keywords: 'api payments' },
+    {
+      title: 'React Native',
+      path: '/skills/mobile-desktop/react-native',
+      keywords: 'mobile app development',
+    },
+    { title: 'Expo', path: '/skills/mobile-desktop/expo', keywords: 'mobile app development' },
+    {
+      title: 'Progressive Web Apps',
+      path: '/skills/mobile-desktop/pwa',
+      keywords: 'mobile web pwa',
+    },
+    {
+      title: 'Capacitor',
+      path: '/skills/mobile-desktop/capacitor',
+      keywords: 'mobile app development',
+    },
+    {
+      title: 'Electron',
+      path: '/skills/mobile-desktop/electron',
+      keywords: 'desktop app development',
+    },
+    { title: 'Tauri', path: '/skills/mobile-desktop/tauri', keywords: 'desktop app development' },
+    { title: 'ESLint', path: '/skills/others/eslint', keywords: 'tools linting' },
+    { title: 'Jest', path: '/skills/others/jest', keywords: 'tools testing' },
+    { title: 'npm', path: '/skills/others/npm', keywords: 'tools package manager' },
+    { title: 'Prettier', path: '/skills/others/prettier', keywords: 'tools formatting' },
+  ];
+  const normalize = (value: string) =>
+    value
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+  const tokens = normalize(query).split(/\s+/).filter(Boolean);
+  const results = entries
+    .filter(({ title, keywords }) =>
+      tokens.every((token) => normalize(`${title} ${keywords}`).includes(token)),
+    )
+    .slice(0, 10);
 
   const lines: TerminalLine[] = [
-    { id: 1, type: 'info', content: 'Searching...' },
-    { id: 2, type: 'blank', content: '' },
-    { id: 3, type: 'section', content: 'Results' },
-    { id: 4, type: 'blank', content: '' },
-    ...results.map((r, i) => ({ id: 5 + i, type: 'item' as const, content: r })),
-    { id: 5 + results.length, type: 'blank', content: '' },
+    { id: 1, type: 'section', content: 'Search results' },
+    ...(results.length > 0
+      ? results.map((result, index) => ({
+          id: index + 2,
+          type: 'item' as const,
+          content: `${result.title} — ${result.path}`,
+          href: result.path,
+        }))
+      : [{ id: 2, type: 'output' as const, content: `No results found for "${query}".` }]),
     {
-      id: 6 + results.length,
+      id: results.length + 2,
       type: 'output',
-      content: `${results.length} Match${results.length !== 1 ? 'es' : ''} Found.`,
+      content:
+        results.length > 0
+          ? `Showing ${results.length} matching result${results.length === 1 ? '' : 's'}. Select a result to open it.`
+          : 'Try a different search term.',
     },
   ];
   return lines;
@@ -210,7 +218,13 @@ function getSearchResults(query: string): TerminalLine[] {
 |--------------------------------------------------------------------------
 */
 
-function LineRenderer({ line }: { line: TerminalLine }) {
+function LineRenderer({
+  line,
+  onNavigate,
+}: {
+  line: TerminalLine;
+  onNavigate: (path: string) => void;
+}) {
   if (line.type === 'blank') return <div className="h-2" />;
 
   const classMap: Record<string, string> = {
@@ -223,6 +237,19 @@ function LineRenderer({ line }: { line: TerminalLine }) {
     error: 'text-error',
   };
 
+  const href = line.href;
+  const content = href ? (
+    <button
+      type="button"
+      onClick={() => onNavigate(href)}
+      className="text-left text-brand underline decoration-brand/40 underline-offset-2 hover:decoration-brand"
+    >
+      {line.content}
+    </button>
+  ) : (
+    line.content
+  );
+
   return (
     <motion.div
       initial={{ opacity: 0, x: -4 }}
@@ -230,7 +257,7 @@ function LineRenderer({ line }: { line: TerminalLine }) {
       transition={{ duration: 0.15 }}
       className={`font-mono text-[11px] leading-relaxed ${classMap[line.type] ?? 'text-foreground'}`}
     >
-      {line.content}
+      {content}
     </motion.div>
   );
 }
@@ -270,13 +297,10 @@ export function TerminalModal() {
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const routeCommand = (path: string, successText: string) => {
+  const routeCommand = (path: string) => {
+    setInput('');
     router.push(path);
     close();
-    return [
-      { id: 1, type: 'success' as const, content: successText },
-      { id: 2, type: 'output' as const, content: `Opening ${path}` },
-    ];
   };
 
   // Focus input when modal opens
@@ -306,8 +330,9 @@ export function TerminalModal() {
     if (!raw) return;
 
     const parts = raw.split(/\s+/);
-    const cmd = parts[0] === 'portfolio' ? (parts[1] ?? '') : parts[0];
-    const arg = parts[0] === 'portfolio' ? parts.slice(2).join(' ') : parts.slice(1).join(' ');
+    const hasPortfolioPrefix = parts[0].toLowerCase() === 'portfolio' && parts.length > 1;
+    const cmd = (hasPortfolioPrefix ? parts[1] : parts[0]).toLowerCase();
+    const arg = hasPortfolioPrefix ? parts.slice(2).join(' ') : parts.slice(1).join(' ');
     const fullCmd = raw;
 
     let outputLines: TerminalLine[] = [];
@@ -317,37 +342,55 @@ export function TerminalModal() {
       setBlockCounter(0);
       setInput('');
       setCmdHistoryIdx(-1);
-      setCmdHistory([]);
+      setCmdHistory((prev) => [raw, ...prev]);
       return;
     }
 
     if (cmd === 'login') {
       const [username, password] = arg.split(/\s+/).filter(Boolean);
-      const success = await login(username ?? '', password ?? '');
-      outputLines = success
-        ? [
-            { id: 1, type: 'success', content: 'Admin access granted by the server.' },
-            { id: 2, type: 'output', content: 'Dashboard is now unlocked for this session.' },
-          ]
-        : [
-            { id: 1, type: 'error', content: 'Authentication failed.' },
-            {
-              id: 2,
-              type: 'output',
-              content: 'Use the admin username and password configured on the server.',
-            },
-          ];
+      if (!username || !password) {
+        outputLines = [
+          { id: 1, type: 'error', content: 'Username and password are required.' },
+          { id: 2, type: 'output', content: 'Usage: login <username> <password>' },
+        ];
+      } else {
+        const success = await login(username, password);
+        outputLines = success
+          ? [
+              { id: 1, type: 'success', content: 'Admin access granted by the server.' },
+              { id: 2, type: 'output', content: 'Dashboard is now unlocked for this session.' },
+            ]
+          : [
+              { id: 1, type: 'error', content: 'Authentication failed.' },
+              {
+                id: 2,
+                type: 'output',
+                content: 'Use the admin username and password configured on the server.',
+              },
+            ];
 
-      if (success) {
-        router.push('/dashboard');
-        close();
+        if (success) {
+          router.push('/dashboard');
+          close();
+        }
       }
     } else if (cmd === 'logout') {
-      await logout();
-      outputLines = [
-        { id: 1, type: 'info', content: 'Admin session closed.' },
-        { id: 2, type: 'output', content: 'Dashboard access has been revoked.' },
-      ];
+      try {
+        await logout();
+        outputLines = [
+          { id: 1, type: 'info', content: 'Admin session closed.' },
+          { id: 2, type: 'output', content: 'Dashboard access has been revoked.' },
+        ];
+      } catch {
+        outputLines = [
+          {
+            id: 1,
+            type: 'error',
+            content: 'Could not contact the server to end the admin session.',
+          },
+          { id: 2, type: 'output', content: 'Your local admin state has been cleared.' },
+        ];
+      }
     } else if (cmd === 'dashboard') {
       if (isAuthenticated) {
         router.push('/dashboard');
@@ -362,24 +405,35 @@ export function TerminalModal() {
           { id: 2, type: 'output', content: 'Run: portfolio login <username> <password>' },
         ];
       }
-    } else if (['home', 'start', 'index', 'landing'].includes(cmd)) {
-      outputLines = routeCommand('/', 'Landing page loaded.');
+    } else if (cmd === 'start' || cmd === 'dev') {
+      outputLines = COMMANDS[cmd];
+    } else if (['home', 'index', 'landing'].includes(cmd)) {
+      routeCommand('/studio');
+      return;
     } else if (cmd === 'about') {
-      outputLines = routeCommand('/about', 'About page opened.');
+      routeCommand('/about');
+      return;
     } else if (cmd === 'projects') {
-      outputLines = routeCommand('/projects', 'Projects workspace opened.');
+      routeCommand('/projects');
+      return;
     } else if (cmd === 'skills') {
-      outputLines = routeCommand('/skills', 'Skills overview opened.');
+      routeCommand('/skills');
+      return;
     } else if (cmd === 'experience') {
-      outputLines = routeCommand('/experience', 'Experience timeline opened.');
+      routeCommand('/experience');
+      return;
     } else if (cmd === 'certifications' || cmd === 'certification') {
-      outputLines = routeCommand('/certification', 'Certification catalog opened.');
+      routeCommand('/certification');
+      return;
     } else if (cmd === 'contact') {
-      outputLines = routeCommand('/contact', 'Contact page opened.');
+      routeCommand('/contact');
+      return;
     } else if (cmd === 'assistant' || cmd === 'chat' || cmd === 'ai') {
-      outputLines = routeCommand('/ai-assistant', 'AI assistant opened.');
+      routeCommand('/ai-assistant');
+      return;
     } else if (cmd === 'settings') {
-      outputLines = routeCommand('/settings', 'Settings panel opened.');
+      routeCommand('/settings');
+      return;
     } else if (cmd === 'theme') {
       toggleTheme();
       outputLines = [
@@ -402,8 +456,13 @@ export function TerminalModal() {
           ? [{ id: 2, type: 'output' as const, content: 'No commands in this session yet.' }]
           : []),
       ];
-    } else if (cmd === 'search' && arg) {
-      outputLines = getSearchResults(arg);
+    } else if (cmd === 'search') {
+      outputLines = arg
+        ? getSearchResults(arg)
+        : [
+            { id: 1, type: 'error', content: 'A search query is required.' },
+            { id: 2, type: 'output', content: 'Usage: search <query>' },
+          ];
     } else if (cmd === 'help' || cmd === 'portfolio') {
       outputLines = COMMANDS.help;
     } else if (COMMANDS[cmd]) {
@@ -417,8 +476,14 @@ export function TerminalModal() {
 
     const nextBlockId = blockCounter + 1;
     setBlockCounter(nextBlockId);
-    setHistory((prev) => [...prev, { id: nextBlockId, command: fullCmd, lines: outputLines }]);
-    setCmdHistory((prev) => [raw, ...prev]);
+    const commandLabel =
+      cmd === 'login'
+        ? `${hasPortfolioPrefix ? 'portfolio ' : ''}login [credentials hidden]`
+        : fullCmd;
+    setHistory((prev) => [...prev, { id: nextBlockId, command: commandLabel, lines: outputLines }]);
+    if (cmd !== 'login') {
+      setCmdHistory((prev) => [raw, ...prev]);
+    }
     setCmdHistoryIdx(-1);
     setInput('');
   }
@@ -482,7 +547,7 @@ export function TerminalModal() {
                 </span>
                 <span className="flex items-center gap-1 rounded-full bg-success/15 px-2 py-0.5 text-[10px] font-medium text-success">
                   <span className="size-1.5 rounded-full bg-success" />
-                  Connected
+                  Ready
                 </span>
               </div>
 
@@ -505,28 +570,17 @@ export function TerminalModal() {
                 </button>
                 <button
                   type="button"
-                  title="Split"
+                  title="Clear output"
                   onClick={() => {
-                    setHistory((prev) => [
-                      ...prev,
-                      {
-                        id: Date.now(),
-                        command: 'split',
-                        lines: [
-                          { id: 1, type: 'info', content: 'Single-pane terminal mode is active.' },
-                          {
-                            id: 2,
-                            type: 'output',
-                            content: 'Use other commands to navigate the portfolio.',
-                          },
-                        ],
-                      },
-                    ]);
+                    setHistory([]);
+                    setBlockCounter(0);
+                    setInput('');
+                    setCmdHistoryIdx(-1);
                   }}
                   className="flex items-center gap-1 rounded-sm px-2 py-1 transition-colors hover:bg-muted hover:text-foreground"
                 >
-                  <Columns2 className="size-3.5" strokeWidth={1.8} />
-                  <span>Split</span>
+                  <Trash2 className="size-3.5" strokeWidth={1.8} />
+                  <span>Clear</span>
                 </button>
                 <button
                   type="button"
@@ -568,14 +622,6 @@ export function TerminalModal() {
                   <Sparkles className="size-3.5" strokeWidth={1.8} />
                   <span>AI</span>
                 </button>
-                <button
-                  type="button"
-                  title="More"
-                  className="flex items-center rounded-sm p-1 transition-colors hover:bg-muted hover:text-foreground"
-                >
-                  <MoreHorizontal className="size-4" strokeWidth={1.8} />
-                </button>
-
                 {/* Divider */}
                 <div className="mx-1 h-4 w-px bg-border" />
 
@@ -625,7 +671,11 @@ export function TerminalModal() {
                   {/* Output */}
                   <div className="mt-1.5 pl-4 border-l border-border/40 ml-1">
                     {block.lines.map((line, idx) => (
-                      <LineRenderer key={`${block.id}-${idx}`} line={line} />
+                      <LineRenderer
+                        key={`${block.id}-${idx}`}
+                        line={line}
+                        onNavigate={routeCommand}
+                      />
                     ))}
                   </div>
                 </div>

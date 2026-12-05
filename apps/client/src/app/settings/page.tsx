@@ -11,6 +11,7 @@ import {
   Palette,
   RotateCcw,
   Search,
+  Settings,
   Smartphone,
   Sparkles,
   Tablet,
@@ -437,15 +438,22 @@ export default function SettingsPage() {
 
   return (
     <div className="font-inter flex h-full w-full flex-col overflow-y-auto select-none rounded-sm bg-background p-2.5 text-foreground shadow-gray-300 dark:shadow-[0_0_5px_rgba(255,255,255,0.015)] lg:overflow-hidden scrollbar-none sm:p-3.5">
-      {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0 pb-3 border-b border-border/40">
-        <div>
-          <h1 className="font-inter text-xl sm:text-2xl font-black text-foreground tracking-tight uppercase leading-none">
-            {t('settingsPage.title')}
-          </h1>
-          <p className="font-inter text-[11px] font-normal text-muted-foreground mt-1">
-            {t('settingsPage.subtitle')}
-          </p>
+      <header className="flex shrink-0 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-2.5">
+          <div className="flex size-8 items-center justify-center rounded-[6px] bg-blue-500 text-white shadow-sm shadow-blue-500/20 lg:size-9">
+            <Settings className="size-4 lg:size-5" />
+          </div>
+          <div className="space-y-0.5">
+            <h1
+              className="font-inter text-[25px] font-bold leading-tight text-[var(--color-text-primary)] max-md:text-[20px] max-md:leading-none"
+              style={{ fontFamily: 'var(--font-inter), sans-serif' }}
+            >
+              {t('settingsPage.title')}
+            </h1>
+            <p className="text-[9px] leading-tight text-[var(--color-text-secondary)]">
+              {t('settingsPage.subtitle')}
+            </p>
+          </div>
         </div>
 
         <div className="flex items-center gap-2">
@@ -472,7 +480,7 @@ export default function SettingsPage() {
             <span>{t('settingsPage.resetToDefault')}</span>
           </button>
         </div>
-      </div>
+      </header>
 
       {/* Main Workspace Layout */}
       <div className="font-inter flex flex-col lg:flex-row gap-3.5 w-full h-full p-1 pt-2 overflow-hidden">

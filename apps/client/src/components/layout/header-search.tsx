@@ -21,15 +21,16 @@ import { useTerminalStore } from '@/stores/terminal.store';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
+type SearchTab = 'Projects' | 'Files' | 'Code' | 'Folders' | 'Tags' | 'Commands' | 'Skills';
+
 interface SearchResultItem {
   id: string;
   title: string;
   subtitle: string;
   Icon: LucideIcon;
   typeLabel: string;
-  shortcut: string;
   category: 'Top Results' | 'Commands' | 'Searchable';
-  tab: string; // Belongs to which tab ('Projects', 'Files', 'Code', 'Folders', 'Tags', 'Commands')
+  tab: SearchTab;
   action: (router: ReturnType<typeof useRouter>, openTerminal: () => void) => void;
 }
 
@@ -85,11 +86,20 @@ function matchesSearchQuery(item: SearchResultItem, rawQuery: string): boolean {
 
 // ─── Filter Tabs ──────────────────────────────────────────────────────────────
 
-const TABS = ['All', 'Projects', 'Files', 'Code', 'Folders', 'Tags', 'Commands'];
+const TABS: Array<'All' | SearchTab> = [
+  'All',
+  'Projects',
+  'Skills',
+  'Files',
+  'Code',
+  'Folders',
+  'Tags',
+  'Commands',
+];
 
 // ─── Search Items Data & Actions ──────────────────────────────────────────────
 
-const ABOUT_SEARCH_ITEMS: SearchResultItem[] = ABOUT_FILES_REGISTRY.map((file, index) => ({
+const ABOUT_SEARCH_ITEMS: SearchResultItem[] = ABOUT_FILES_REGISTRY.map((file) => ({
   id: `about-${file.id}`,
   title: file.label,
   subtitle: file.href,
@@ -104,7 +114,6 @@ const ABOUT_SEARCH_ITEMS: SearchResultItem[] = ABOUT_FILES_REGISTRY.map((file, i
         ? FileText
         : Folder,
   typeLabel: file.label.includes('.') ? 'File' : 'Page',
-  shortcut: `⌘${index + 1}`,
   category: 'Searchable',
   tab: file.label.includes('.') ? 'Files' : 'Folders',
   action: (router) => router.push(file.href),
@@ -117,7 +126,6 @@ const SECONDARY_PAGE_ITEMS: SearchResultItem[] = [
     subtitle: '/dashboard',
     Icon: LayoutDashboard,
     typeLabel: 'System',
-    shortcut: '⌘0',
     category: 'Searchable',
     tab: 'Commands',
     action: (router) => router.push('/dashboard'),
@@ -128,7 +136,6 @@ const SECONDARY_PAGE_ITEMS: SearchResultItem[] = [
     subtitle: '/projects',
     Icon: InfinityIcon,
     typeLabel: 'Project',
-    shortcut: '⌘1',
     category: 'Searchable',
     tab: 'Projects',
     action: (router) => router.push('/projects'),
@@ -139,7 +146,6 @@ const SECONDARY_PAGE_ITEMS: SearchResultItem[] = [
     subtitle: '/skills',
     Icon: FileText,
     typeLabel: 'Skill',
-    shortcut: '⌘2',
     category: 'Searchable',
     tab: 'Files',
     action: (router) => router.push('/skills'),
@@ -150,7 +156,6 @@ const SECONDARY_PAGE_ITEMS: SearchResultItem[] = [
     subtitle: '/experience',
     Icon: Code2,
     typeLabel: 'Career',
-    shortcut: '⌘3',
     category: 'Searchable',
     tab: 'Code',
     action: (router) => router.push('/experience'),
@@ -161,7 +166,6 @@ const SECONDARY_PAGE_ITEMS: SearchResultItem[] = [
     subtitle: '/about',
     Icon: Folder,
     typeLabel: 'Profile',
-    shortcut: '⌘4',
     category: 'Searchable',
     tab: 'Folders',
     action: (router) => router.push('/about'),
@@ -172,7 +176,6 @@ const SECONDARY_PAGE_ITEMS: SearchResultItem[] = [
     subtitle: '/ai-assistant',
     Icon: Tag,
     typeLabel: 'Tool',
-    shortcut: '⌘5',
     category: 'Searchable',
     tab: 'Tags',
     action: (router) => router.push('/ai-assistant'),
@@ -183,7 +186,6 @@ const SECONDARY_PAGE_ITEMS: SearchResultItem[] = [
     subtitle: '/contact',
     Icon: Tag,
     typeLabel: 'Connect',
-    shortcut: '⌘6',
     category: 'Searchable',
     tab: 'Commands',
     action: (router) => router.push('/contact'),
@@ -194,7 +196,6 @@ const SECONDARY_PAGE_ITEMS: SearchResultItem[] = [
     subtitle: '/certification',
     Icon: FileText,
     typeLabel: 'Badge',
-    shortcut: '⌘7',
     category: 'Searchable',
     tab: 'Files',
     action: (router) => router.push('/certification'),
@@ -205,7 +206,6 @@ const SECONDARY_PAGE_ITEMS: SearchResultItem[] = [
     subtitle: '/settings',
     Icon: Terminal,
     typeLabel: 'System',
-    shortcut: '⌘S',
     category: 'Commands',
     tab: 'Commands',
     action: (router) => router.push('/settings'),
@@ -216,7 +216,6 @@ const SECONDARY_PAGE_ITEMS: SearchResultItem[] = [
     subtitle: 'Toggle terminal',
     Icon: Terminal,
     typeLabel: 'Command',
-    shortcut: '⌘T',
     category: 'Commands',
     tab: 'Commands',
     action: (_, openTerminal) => openTerminal(),
@@ -227,7 +226,6 @@ const SECONDARY_PAGE_ITEMS: SearchResultItem[] = [
     subtitle: '/',
     Icon: Terminal,
     typeLabel: 'Home',
-    shortcut: '⌘H',
     category: 'Commands',
     tab: 'Commands',
     action: (router) => router.push('/studio'),
@@ -238,7 +236,6 @@ const SECONDARY_PAGE_ITEMS: SearchResultItem[] = [
     subtitle: '/experience/education',
     Icon: FileText,
     typeLabel: 'Page',
-    shortcut: '⌘E',
     category: 'Searchable',
     tab: 'Files',
     action: (router) => router.push('/experience/education'),
@@ -249,7 +246,6 @@ const SECONDARY_PAGE_ITEMS: SearchResultItem[] = [
     subtitle: '/experience/internships',
     Icon: FileText,
     typeLabel: 'Page',
-    shortcut: '⌘I',
     category: 'Searchable',
     tab: 'Files',
     action: (router) => router.push('/experience/internships'),
@@ -260,7 +256,6 @@ const SECONDARY_PAGE_ITEMS: SearchResultItem[] = [
     subtitle: '/skills/frontend',
     Icon: Code2,
     typeLabel: 'Page',
-    shortcut: '⌘F',
     category: 'Searchable',
     tab: 'Files',
     action: (router) => router.push('/skills/frontend'),
@@ -271,25 +266,109 @@ const SECONDARY_PAGE_ITEMS: SearchResultItem[] = [
     subtitle: '/skills/backend',
     Icon: Code2,
     typeLabel: 'Page',
-    shortcut: '⌘B',
     category: 'Searchable',
     tab: 'Files',
     action: (router) => router.push('/skills/backend'),
   },
 ];
 
-const ALL_SEARCH_ITEMS: SearchResultItem[] = [...ABOUT_SEARCH_ITEMS, ...SECONDARY_PAGE_ITEMS];
+const PROJECT_SEARCH_ITEMS: SearchResultItem[] = [
+  {
+    id: 'project-consultify',
+    title: 'CONSULTIFY',
+    subtitle: '/projects/web-dev/consultify/project-details',
+    Icon: InfinityIcon,
+    typeLabel: 'Project',
+    category: 'Searchable',
+    tab: 'Projects',
+    action: (router) => router.push('/projects/web-dev/consultify/project-details'),
+  },
+  {
+    id: 'project-portfolio-workspace',
+    title: 'Portfolio Workspace',
+    subtitle: '/projects/web-dev/portfolio-workspace/project-details',
+    Icon: Code2,
+    typeLabel: 'Project',
+    category: 'Searchable',
+    tab: 'Projects',
+    action: (router) => router.push('/projects/web-dev/portfolio-workspace/project-details'),
+  },
+];
+
+const SKILL_SEARCH_ITEMS: SearchResultItem[] = [
+  ['react', 'React', '/skills/frontend/react'],
+  ['nextjs', 'Next.js', '/skills/frontend/nextjs'],
+  ['typescript', 'TypeScript', '/skills/frontend/typescript'],
+  ['tailwindcss', 'Tailwind CSS', '/skills/frontend/tailwind-css'],
+  ['html-css', 'HTML & CSS', '/skills/frontend/html-css'],
+  ['nodejs', 'Node.js', '/skills/backend/nodejs'],
+  ['nestjs', 'NestJS', '/skills/backend/nestjs'],
+  ['expressjs', 'Express.js', '/skills/backend/express'],
+  ['jwt', 'JWT', '/skills/backend/jwt'],
+  ['figma', 'Figma', '/skills/design/figma'],
+  ['illustrator', 'Illustrator', '/skills/design/illustrator'],
+  ['photoshop', 'Photoshop', '/skills/design/photoshop'],
+  ['after-effects', 'After Effects & Premiere Pro', '/skills/design/after-effects'],
+  ['blender', 'Blender', '/skills/design/blender'],
+  ['docker', 'Docker & Kubernetes', '/skills/devops-tools/docker'],
+  ['github-actions', 'GitHub Actions', '/skills/devops-tools/github-actions'],
+  ['github', 'GitHub', '/skills/devops-tools/github'],
+  ['git', 'Git', '/skills/devops-tools/git'],
+  ['nginx', 'Nginx', '/skills/devops-tools/nginx'],
+  ['postman', 'Postman', '/skills/devops-tools/postman'],
+  ['render', 'Render', '/skills/devops-tools/render'],
+  ['vercel', 'Vercel', '/skills/devops-tools/vercel'],
+  ['mongodb', 'MongoDB', '/skills/databases/mongodb'],
+  ['postgresql', 'PostgreSQL', '/skills/databases/postgresql'],
+  ['mysql', 'MySQL', '/skills/databases/mysql'],
+  ['firebase', 'Firebase', '/skills/databases/firebase'],
+  ['redis', 'Redis', '/skills/databases/redis'],
+  ['cloudinary', 'Cloudinary', '/skills/apis-services/cloudinary'],
+  ['firebase-api', 'Firebase API', '/skills/apis-services/firebase-api'],
+  ['github-api', 'GitHub API', '/skills/apis-services/github-api'],
+  ['openai', 'OpenAI', '/skills/apis-services/openai'],
+  ['resend', 'Resend', '/skills/apis-services/resend'],
+  ['stripe', 'Stripe', '/skills/apis-services/stripe'],
+  ['react-native', 'React Native', '/skills/mobile-desktop/react-native'],
+  ['expo', 'Expo', '/skills/mobile-desktop/expo'],
+  ['pwa', 'Progressive Web Apps', '/skills/mobile-desktop/pwa'],
+  ['capacitor', 'Capacitor', '/skills/mobile-desktop/capacitor'],
+  ['electron', 'Electron', '/skills/mobile-desktop/electron'],
+  ['tauri', 'Tauri', '/skills/mobile-desktop/tauri'],
+  ['eslint', 'ESLint', '/skills/others/eslint'],
+  ['jest', 'Jest', '/skills/others/jest'],
+  ['npm', 'npm', '/skills/others/npm'],
+  ['prettier', 'Prettier', '/skills/others/prettier'],
+].map(([id, title, href]) => ({
+  id: `skill-${id}`,
+  title,
+  subtitle: href,
+  Icon: Code2,
+  typeLabel: 'Skill',
+  category: 'Searchable',
+  tab: 'Skills',
+  action: (router) => router.push(href),
+}));
+
+const ALL_SEARCH_ITEMS: SearchResultItem[] = [
+  ...PROJECT_SEARCH_ITEMS,
+  ...SKILL_SEARCH_ITEMS,
+  ...ABOUT_SEARCH_ITEMS,
+  ...SECONDARY_PAGE_ITEMS,
+];
 
 // ─── Result Row Component ─────────────────────────────────────────────────────
 
 function ResultRow({
   item,
   isSelected,
+  optionId,
   onSelect,
   onHover,
 }: {
   item: SearchResultItem;
   isSelected: boolean;
+  optionId: string;
   onSelect: () => void;
   onHover: () => void;
 }) {
@@ -297,6 +376,9 @@ function ResultRow({
   return (
     <button
       type="button"
+      id={optionId}
+      role="option"
+      aria-selected={isSelected}
       onClick={onSelect}
       onMouseEnter={onHover}
       className={`flex w-full items-center gap-2.5 rounded-[6px] px-2.5 py-2 text-left transition-colors ${
@@ -318,12 +400,9 @@ function ResultRow({
         </span>
       </span>
 
-      {/* Right: type label + shortcut chip */}
+      {/* Right: type label */}
       <span className="flex shrink-0 items-center gap-1.5">
         <span className="text-[9.5px] text-foreground-disabled">{item.typeLabel}</span>
-        <span className="flex items-center justify-center rounded-[6px] border border-border bg-card px-1.5 py-0.5 text-[8.5px] font-medium text-foreground-secondary">
-          {item.shortcut}
-        </span>
       </span>
     </button>
   );
@@ -337,11 +416,12 @@ export function HeaderSearch() {
 
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState('All');
+  const [activeTab, setActiveTab] = useState<'All' | SearchTab>('All');
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const containerRef = useRef<HTMLDivElement>(null);
   const tabsRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   // Filter items based on activeTab and query
   const filteredItems = useMemo(() => {
@@ -369,11 +449,10 @@ export function HeaderSearch() {
     () => filteredItems.filter((i) => i.category === 'Searchable'),
     [filteredItems],
   );
-
-  // Reset selected index when filtered list changes
-  useEffect(() => {
-    setSelectedIndex(0);
-  }, [filteredItems]);
+  const navigableItems = useMemo(
+    () => [...topResults, ...commandResults, ...searchableResults],
+    [topResults, commandResults, searchableResults],
+  );
 
   // Close on outside click
   useEffect(() => {
@@ -407,9 +486,10 @@ export function HeaderSearch() {
   };
 
   // Keyboard navigation
-  const handleKeyDown = (e: React.KeyboardEvent) => {
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (!open) {
       if (e.key === 'ArrowDown' || e.key === 'Enter') {
+        e.preventDefault();
         setOpen(true);
       }
       return;
@@ -417,30 +497,30 @@ export function HeaderSearch() {
 
     if (e.key === 'Escape') {
       setOpen(false);
-      (e.target as HTMLInputElement).blur();
+      e.currentTarget.blur();
       return;
     }
 
     if (e.key === 'ArrowDown') {
       e.preventDefault();
-      if (filteredItems.length > 0) {
-        setSelectedIndex((prev) => (prev + 1) % filteredItems.length);
+      if (navigableItems.length > 0) {
+        setSelectedIndex((prev) => (prev + 1) % navigableItems.length);
       }
       return;
     }
 
     if (e.key === 'ArrowUp') {
       e.preventDefault();
-      if (filteredItems.length > 0) {
-        setSelectedIndex((prev) => (prev - 1 + filteredItems.length) % filteredItems.length);
+      if (navigableItems.length > 0) {
+        setSelectedIndex((prev) => (prev - 1 + navigableItems.length) % navigableItems.length);
       }
       return;
     }
 
     if (e.key === 'Enter') {
       e.preventDefault();
-      if (filteredItems.length > 0 && filteredItems[selectedIndex]) {
-        handleSelectItem(filteredItems[selectedIndex]);
+      if (navigableItems[selectedIndex]) {
+        handleSelectItem(navigableItems[selectedIndex]);
       }
       return;
     }
@@ -456,20 +536,31 @@ export function HeaderSearch() {
         }`}
       >
         <input
+          ref={searchInputRef}
           id="header-search-input"
           type="search"
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
+            setSelectedIndex(0);
             if (!open) setOpen(true);
           }}
           onFocus={() => setOpen(true)}
+          onClick={() => setOpen(true)}
           onKeyDown={handleKeyDown}
           placeholder="Search projects, skills or commands ..."
           className="min-w-0 flex-1 bg-transparent text-[10px] text-foreground outline-none placeholder:text-foreground-disabled"
           aria-label="Search"
+          role="combobox"
           aria-expanded={open}
           aria-haspopup="listbox"
+          aria-controls="header-search-results"
+          aria-activedescendant={
+            open && navigableItems[selectedIndex]
+              ? `header-search-option-${navigableItems[selectedIndex].id}`
+              : undefined
+          }
+          aria-autocomplete="list"
           autoComplete="off"
         />
         <Search className="size-[15px] shrink-0 text-foreground-secondary" strokeWidth={2} />
@@ -480,8 +571,6 @@ export function HeaderSearch() {
         {open && (
           <motion.div
             id="header-search-dropdown"
-            role="listbox"
-            aria-label="Search results"
             initial={{ opacity: 0, y: -6, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
@@ -498,7 +587,12 @@ export function HeaderSearch() {
                   <button
                     key={tab}
                     type="button"
-                    onClick={() => setActiveTab(tab)}
+                    onClick={() => {
+                      setActiveTab(tab);
+                      setSelectedIndex(0);
+                      searchInputRef.current?.focus();
+                    }}
+                    aria-pressed={activeTab === tab}
                     className={`shrink-0 rounded-[6px] px-2 py-[3px] text-[10px] font-medium transition-colors ${
                       activeTab === tab
                         ? 'bg-accent text-foreground'
@@ -512,27 +606,38 @@ export function HeaderSearch() {
             </div>
 
             {/* ── Results ── */}
-            <div className="max-h-[360px] overflow-y-auto px-1.5 py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div
+              id="header-search-results"
+              role="listbox"
+              aria-label="Search results"
+              className="max-h-[360px] overflow-y-auto px-1.5 py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
               {filteredItems.length === 0 ? (
-                <div className="py-8 text-center text-[10px] text-foreground-disabled">
+                <div
+                  role="option"
+                  aria-selected={false}
+                  aria-disabled="true"
+                  className="py-8 text-center text-[10px] text-foreground-disabled"
+                >
                   No results found for &quot;{query}&quot;
                 </div>
               ) : (
                 <>
                   {/* Top Results */}
                   {topResults.length > 0 && (
-                    <div className="mb-2">
+                    <div className="mb-2" role="group" aria-label="Top Results">
                       <p className="mb-1 px-1.5 text-[9.5px] font-semibold text-foreground">
                         Top Results
                       </p>
                       <div className="space-y-0.5">
                         {topResults.map((item) => {
-                          const globalIdx = filteredItems.findIndex((i) => i.id === item.id);
+                          const globalIdx = navigableItems.findIndex((i) => i.id === item.id);
                           return (
                             <ResultRow
                               key={item.id}
                               item={item}
                               isSelected={globalIdx === selectedIndex}
+                              optionId={`header-search-option-${item.id}`}
                               onSelect={() => handleSelectItem(item)}
                               onHover={() => setSelectedIndex(globalIdx)}
                             />
@@ -542,24 +647,25 @@ export function HeaderSearch() {
                     </div>
                   )}
 
-                  {topResults.length > 0 && commandResults.length > 0 && (
-                    <div className="my-1.5 border-t border-border" />
-                  )}
-
                   {/* Commands */}
                   {commandResults.length > 0 && (
-                    <div>
+                    <div
+                      className={searchableResults.length > 0 ? 'mb-2' : undefined}
+                      role="group"
+                      aria-label="Commands"
+                    >
                       <p className="mb-1 px-1.5 text-[9.5px] font-semibold text-foreground">
                         Commands
                       </p>
                       <div className="space-y-0.5">
                         {commandResults.map((item) => {
-                          const globalIdx = filteredItems.findIndex((i) => i.id === item.id);
+                          const globalIdx = navigableItems.findIndex((i) => i.id === item.id);
                           return (
                             <ResultRow
                               key={item.id}
                               item={item}
                               isSelected={globalIdx === selectedIndex}
+                              optionId={`header-search-option-${item.id}`}
                               onSelect={() => handleSelectItem(item)}
                               onHover={() => setSelectedIndex(globalIdx)}
                             />
@@ -569,25 +675,21 @@ export function HeaderSearch() {
                     </div>
                   )}
 
-                  {(commandResults.length > 0 || topResults.length > 0) &&
-                    searchableResults.length > 0 && (
-                      <div className="my-1.5 border-t border-border" />
-                    )}
-
                   {/* Searchable */}
                   {searchableResults.length > 0 && (
-                    <div>
+                    <div role="group" aria-label="Searchable">
                       <p className="mb-1 px-1.5 text-[9.5px] font-semibold text-foreground">
                         Searchable
                       </p>
                       <div className="space-y-0.5">
                         {searchableResults.map((item) => {
-                          const globalIdx = filteredItems.findIndex((i) => i.id === item.id);
+                          const globalIdx = navigableItems.findIndex((i) => i.id === item.id);
                           return (
                             <ResultRow
                               key={item.id}
                               item={item}
                               isSelected={globalIdx === selectedIndex}
+                              optionId={`header-search-option-${item.id}`}
                               onSelect={() => handleSelectItem(item)}
                               onHover={() => setSelectedIndex(globalIdx)}
                             />
@@ -609,7 +711,9 @@ export function HeaderSearch() {
                 <span>·</span>
                 <span>ESC exit</span>
               </div>
-              <span className="truncate pl-1 text-[8px] opacity-75">Search title / command</span>
+              <span className="truncate pl-1 text-[8px] opacity-75">
+                Find pages, projects, skills
+              </span>
             </div>
           </motion.div>
         )}

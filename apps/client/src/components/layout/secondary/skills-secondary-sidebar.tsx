@@ -2,21 +2,16 @@
 'use client';
 
 import { AnimatePresence, motion } from 'framer-motion';
+import Image from 'next/image';
+import type { StaticImageData } from 'next/image';
 import {
-  Boxes,
   ChevronDown,
   Code2,
-  Cpu,
   Database,
-  FileCode2,
-  Globe,
-  Layers,
-  Layout,
   LucideIcon,
   Palette,
   Search,
   Server,
-  Terminal,
   Wrench,
 } from 'lucide-react';
 import Link from 'next/link';
@@ -24,11 +19,35 @@ import { usePathname } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
 
 import { useTranslation } from '@/hooks/use-translation';
+import { useTheme } from '@/hooks/use-theme';
+import afterEffectsIcon from '@/assets/icons/aftereffects.svg';
+import blenderIcon from '@/assets/icons/blender.svg';
+import dockerIcon from '@/assets/icons/docker.svg';
+import expressIcon from '@/assets/icons/express.svg';
+import figmaIcon from '@/assets/icons/figma.svg';
+import gitIcon from '@/assets/icons/git.svg';
+import githubIcon from '@/assets/icons/github.svg';
+import htmlCssIcon from '@/assets/icons/html-css.svg';
+import illustratorIcon from '@/assets/icons/illustrator.svg';
+import mongodbIcon from '@/assets/icons/mongodb.svg';
+import mysqlIcon from '@/assets/icons/mysql.svg';
+import nestjsIcon from '@/assets/icons/nestjs.svg';
+import nextjsIcon from '@/assets/icons/nextjs.svg';
+import nodejsIcon from '@/assets/icons/nodejs.svg';
+import postgresqlIcon from '@/assets/icons/postgresql.svg';
+import postmanIcon from '@/assets/icons/postman.svg';
+import photoshopIcon from '@/assets/icons/photoshop.svg';
+import reactIcon from '@/assets/icons/react.svg';
+import renderIcon from '@/assets/icons/render.svg';
+import tailwindIcon from '@/assets/icons/tailwindcss.svg';
+import typescriptIcon from '@/assets/icons/typescript.svg';
 
 interface SkillItem {
   name: string;
   level: 'Expert' | 'Advanced' | 'Intermediate' | 'Beginner';
   icon?: LucideIcon;
+  logo?: StaticImageData;
+  invertLogoInDarkMode?: boolean;
 }
 
 interface SkillCategory {
@@ -44,11 +63,11 @@ const SKILL_CATEGORIES: SkillCategory[] = [
     title: 'Frontend',
     icon: Code2,
     skills: [
-      { name: 'React', level: 'Expert', icon: Code2 },
-      { name: 'Next.js', level: 'Advanced', icon: Globe },
-      { name: 'TypeScript', level: 'Expert', icon: FileCode2 },
-      { name: 'Tailwind CSS', level: 'Expert', icon: Layout },
-      { name: 'HTML & CSS', level: 'Expert', icon: Layers },
+      { name: 'React', level: 'Expert', logo: reactIcon },
+      { name: 'Next.js', level: 'Advanced', logo: nextjsIcon },
+      { name: 'TypeScript', level: 'Expert', logo: typescriptIcon },
+      { name: 'Tailwind CSS', level: 'Expert', logo: tailwindIcon },
+      { name: 'HTML & CSS', level: 'Expert', logo: htmlCssIcon },
     ],
   },
   {
@@ -56,9 +75,14 @@ const SKILL_CATEGORIES: SkillCategory[] = [
     title: 'Backend',
     icon: Server,
     skills: [
-      { name: 'NestJS', level: 'Expert', icon: Server },
-      { name: 'Node.js', level: 'Expert', icon: Cpu },
-      { name: 'Express.js', level: 'Advanced', icon: Terminal },
+      { name: 'NestJS', level: 'Expert', logo: nestjsIcon },
+      { name: 'Node.js', level: 'Expert', logo: nodejsIcon },
+      {
+        name: 'Express.js',
+        level: 'Advanced',
+        logo: expressIcon,
+        invertLogoInDarkMode: true,
+      },
     ],
   },
   {
@@ -66,9 +90,9 @@ const SKILL_CATEGORIES: SkillCategory[] = [
     title: 'Databases',
     icon: Database,
     skills: [
-      { name: 'MongoDB', level: 'Expert', icon: Database },
-      { name: 'PostgreSQL', level: 'Advanced', icon: Database },
-      { name: 'MySQL', level: 'Expert', icon: Database },
+      { name: 'MongoDB', level: 'Expert', logo: mongodbIcon },
+      { name: 'PostgreSQL', level: 'Advanced', logo: postgresqlIcon },
+      { name: 'MySQL', level: 'Expert', logo: mysqlIcon },
     ],
   },
   {
@@ -76,11 +100,11 @@ const SKILL_CATEGORIES: SkillCategory[] = [
     title: 'Design',
     icon: Palette,
     skills: [
-      { name: 'Figma', level: 'Expert', icon: Palette },
-      { name: 'Photoshop', level: 'Advanced', icon: Palette },
-      { name: 'Illustrator', level: 'Expert', icon: Palette },
-      { name: 'After Effects', level: 'Intermediate', icon: Palette },
-      { name: 'Blender', level: 'Intermediate', icon: Boxes },
+      { name: 'Figma', level: 'Expert', logo: figmaIcon },
+      { name: 'Photoshop', level: 'Advanced', logo: photoshopIcon },
+      { name: 'Illustrator', level: 'Expert', logo: illustratorIcon },
+      { name: 'After Effects', level: 'Intermediate', logo: afterEffectsIcon },
+      { name: 'Blender', level: 'Intermediate', logo: blenderIcon },
     ],
   },
   {
@@ -88,11 +112,16 @@ const SKILL_CATEGORIES: SkillCategory[] = [
     title: 'DevOps & Tools',
     icon: Wrench,
     skills: [
-      { name: 'Git', level: 'Expert', icon: Wrench },
-      { name: 'GitHub', level: 'Advanced', icon: Globe },
-      { name: 'Docker & Kubernetes', level: 'Beginner', icon: Boxes },
-      { name: 'Postman', level: 'Intermediate', icon: Terminal },
-      { name: 'Render', level: 'Intermediate', icon: Server },
+      { name: 'Git', level: 'Expert', logo: gitIcon },
+      {
+        name: 'GitHub',
+        level: 'Advanced',
+        logo: githubIcon,
+        invertLogoInDarkMode: true,
+      },
+      { name: 'Docker & Kubernetes', level: 'Beginner', logo: dockerIcon },
+      { name: 'Postman', level: 'Intermediate', logo: postmanIcon },
+      { name: 'Render', level: 'Intermediate', logo: renderIcon },
     ],
   },
 ];
@@ -125,31 +154,10 @@ function slugify(text: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
-function FileCodeIcon(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      {...props}
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-      <path d="M14 2v4a1 1 0 0 0 1 1h4" />
-      <path d="m10 13-2 2 2 2" />
-      <path d="m14 17 2-2-2-2" />
-    </svg>
-  );
-}
-
 export function SkillsSecondarySidebar() {
   const pathname = usePathname();
   const { t } = useTranslation();
+  const { theme } = useTheme();
   const [searchQuery, setSearchQuery] = useState('');
   const [openSection, setOpenSection] = useState<string | null>('frontend');
 
@@ -280,11 +288,24 @@ export function SkillsSecondarySidebar() {
                             }`}
                           >
                             <div className="flex min-w-0 items-center gap-1.5">
-                              <ItemIcon
-                                className={`size-2.5 shrink-0 ${
-                                  isSkillActive ? 'text-white' : 'text-[var(--color-brand)]'
-                                }`}
-                              />
+                              {skill.logo ? (
+                                <Image
+                                  src={skill.logo}
+                                  alt=""
+                                  aria-hidden="true"
+                                  width={14}
+                                  height={14}
+                                  className={`h-2.5 w-auto shrink-0 object-contain ${
+                                    theme === 'dark' && skill.invertLogoInDarkMode ? 'invert' : ''
+                                  }`}
+                                />
+                              ) : (
+                                <ItemIcon
+                                  className={`size-2.5 shrink-0 ${
+                                    isSkillActive ? 'text-white' : 'text-[var(--color-brand)]'
+                                  }`}
+                                />
+                              )}
                               <span
                                 className={`truncate text-[8px] font-medium ${
                                   isSkillActive
