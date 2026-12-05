@@ -20,15 +20,11 @@ import { SimpleAvatarCard } from '@/components/home/simple-avatar-card';
 import { SimpleSelectedWork } from '@/components/home/simple-selected-work';
 import { DetailsDialog, ParallaxSection } from '@/components/home/simple-portfolio-motion';
 import bachelorCertificate from '@/assets/images/experience/education/certificate.png';
+import { certifications } from '@/data/certifications';
 import somiphosCertificate from '@/assets/images/experience/internships/somiphos.jpg';
 import algerieTelecomCertificate from '@/assets/images/experience/internships/algerie-telecom.jpg';
 import algerieTelecomLogo from '@/assets/images/experience/internships/Logo_Algérie_Télécom.png';
 import somiphosLogo from '@/assets/images/experience/internships/somiphos-logo.png';
-import awsCertificate from '@/assets/images/certificates/aws-certificate.png';
-import googleCertificate from '@/assets/images/certificates/google-it-certificate.png';
-import metaCertificate from '@/assets/images/certificates/meta-certificate.png';
-import mongoCertificate from '@/assets/images/certificates/mongodb-certificate.png';
-import oracleCertificate from '@/assets/images/certificates/oracle-certificate.png';
 
 export const metadata: Metadata = {
   title: 'Portfolio',
@@ -62,101 +58,97 @@ const education: {
   image?: StaticImageData;
 }[] = [
   {
-    period: '2025 — Present',
-    title: 'Engineering Preparatory Cycle · Year 2',
-    institution: 'ESTIN · Bejaia, Algeria',
+    period: '2026/27 · Current',
+    title: 'ESTIN — Preparatory Cycle, Year 2',
+    institution:
+      'Higher School of Computer Science and Digitalization Technologies (ESTIN) · Béjaïa, Algeria',
     detail:
-      "Currently in the second year of ESTIN's preparatory cycle, studying advanced mathematics, physics, and computer science as a foundation for the engineering cycle.",
-    summary:
-      'An intensive preparatory curriculum building theoretical foundations for engineering studies.',
-    status: 'In progress',
-    focus: 'Advanced mathematics · Physics · Computer science fundamentals',
+      "Enrolled in the second year of ESTIN's preparatory cycle for the 2026/27 academic year.",
+    summary: "The enrollment record confirms the second year of ESTIN's preparatory cycle.",
+    status: 'Current',
+    focus: 'Preparatory cycle · Second year',
     highlights: [
-      'Currently completing the second year of the preparatory cycle.',
-      'Building theoretical foundations for future engineering specialization.',
+      'Registered for the 2026/27 academic year.',
+      'Building foundations for the engineering cycle.',
     ],
-    skills: ['Mathematics', 'Physics', 'Algorithms', 'CS fundamentals'],
+    skills: ['Mathematics', 'Physics', 'Algorithms', 'Computer science fundamentals'],
   },
   {
-    period: '2021 — 2025 · Graduated 2025',
-    title: "Bachelor's Degree in Computer Science",
-    institution: 'M’Hamed Bougara University · Boumerdes, Algeria',
-    detail:
-      "Completed a four-year Bachelor's degree in Computer Science, specializing in Web Development and Computer Graphics. Graduated with a GPA of 14.31/20 and Good Honours.",
-    summary:
-      'Four years of computer science study, from core theory through a full-stack engineering specialization.',
+    period: '2025/26 · Completed',
+    title: 'ESTIN — Preparatory Cycle, Year 1',
+    institution:
+      'Higher School of Computer Science and Digitalization Technologies (ESTIN) · Béjaïa, Algeria',
+    detail: 'Completed the first year of the preparatory cycle with an annual average of 12.32/20.',
+    summary: 'First-year preparatory-cycle transcript for the 2025/26 academic year.',
     status: 'Completed',
-    focus: 'Computer Science · Web Development · Computer Graphics',
+    focus: 'Preparatory cycle · Mathematics · Physics · Computer science',
     highlights: [
-      'Graduated with a GPA of 14.31/20 and Good Honours.',
-      'Completed practical projects across web development and computer graphics.',
+      'Completed the 2025/26 first-year preparatory program.',
+      'Annual average: 12.32/20.',
     ],
-    skills: ['Software engineering', 'Web development', 'Computer graphics', 'System design'],
+    skills: ['Mathematics', 'Physics', 'Computer science'],
+  },
+  {
+    period: '2024/25 · Completed',
+    title: 'Professional Licence in Computer Science — Year 3',
+    institution: 'University M’Hamed Bougara of Boumerdès · Algeria',
+    detail:
+      'Completed the third-year professional Licence with an annual average of 15.14/20. The record lists 180 cumulative credits.',
+    summary: 'Third-year transcript for Informatics — Web Development and Infographics.',
+    status: 'Completed',
+    focus: 'Informatics · Web development · Infographics',
+    highlights: [
+      'Completed the third year with an average of 15.14/20.',
+      'Recorded 180 cumulative ECTS credits.',
+    ],
+    skills: ['Informatics', 'Web development', 'Infographics'],
     image: bachelorCertificate,
   },
   {
-    period: 'Sep 2024 — Jun 2025',
-    title: 'Full-Stack Engineering Specialization · Year 4',
-    institution: 'M’Hamed Bougara University · Boumerdes, Algeria',
-    detail:
-      'Focused on end-to-end application development with React, Next.js, Node.js, NestJS, and databases, applying the coursework to complete projects and internship work.',
-    summary:
-      'Applied modern frontend and backend technologies to complete applications and practical work.',
+    period: '2024 · Completed',
+    title: 'Second Baccalaureate',
+    institution: 'Algerian Baccalaureate',
+    detail: 'Completed the 2024 Baccalaureate examination with a result of 17.80/20.',
+    summary: '2024 Algerian Baccalaureate certificate.',
     status: 'Completed',
-    focus: 'React · Next.js · NestJS · TypeScript',
-    highlights: [
-      'Built and shipped complete web applications end to end.',
-      'Applied REST APIs, databases, and clean architecture in practical projects.',
-    ],
-    skills: ['React', 'Next.js', 'NestJS', 'TypeScript', 'MongoDB', 'PostgreSQL'],
+    focus: 'Baccalaureate examination',
+    highlights: ['Baccalaureate result: 17.80/20.'],
+    skills: ['General studies'],
   },
   {
-    period: 'Sep 2023 — Jun 2024',
-    title: 'Software Engineering Major · Year 3',
-    institution: 'M’Hamed Bougara University · Boumerdes, Algeria',
+    period: '2023/24 · Completed',
+    title: 'Professional Licence in Computer Science — Year 2',
+    institution: 'University M’Hamed Bougara of Boumerdès · Algeria',
     detail:
-      'Studied design patterns, software architecture, advanced algorithms, and formal methods, shifting focus toward designing scalable, maintainable systems.',
-    summary:
-      'Moved from programming fundamentals toward architecture, design, and maintainable software.',
+      'Completed the second-year transcript for Informatics — Web Development and Infographics with an annual average of 13.65/20.',
+    summary: 'Second-year university transcript for the 2023/24 academic year.',
     status: 'Completed',
-    focus: 'Software architecture · Design patterns · Advanced algorithms',
-    highlights: [
-      'Studied classical design patterns and UML modeling.',
-      'Applied agile principles in a full team software project.',
-    ],
-    skills: ['Java', 'C++', 'Python', 'UML', 'Algorithms', 'Agile'],
+    focus: 'Informatics · Web development · Infographics',
+    highlights: ['Completed the 2023/24 academic year.', 'Annual average: 13.65/20.'],
+    skills: ['Informatics', 'Web development', 'Infographics'],
   },
   {
-    period: 'Sep 2022 — Jun 2023',
-    title: 'Computer Science Core · Year 2',
-    institution: 'M’Hamed Bougara University · Boumerdes, Algeria',
+    period: '2022/23 · Completed',
+    title: 'Professional Licence in Computer Science — Year 1',
+    institution: 'University M’Hamed Bougara of Boumerdès · Algeria',
     detail:
-      'Deepened computer science theory through operating systems, computer networks, database systems, and advanced C programming.',
-    summary:
-      'Explored how computer systems work, from processes and memory to networks and databases.',
+      'Completed the first-year transcript for Informatics — Web Development and Infographics with an annual average of 13.20/20.',
+    summary: 'First-year university transcript for the 2022/23 academic year.',
     status: 'Completed',
-    focus: 'Operating systems · Networks · Databases',
-    highlights: [
-      'Studied processes, threads, memory management, and scheduling.',
-      'Learned TCP/IP, network protocols, relational databases, and SQL.',
-    ],
-    skills: ['C', 'C++', 'SQL', 'TCP/IP', 'Operating systems', 'PostgreSQL'],
+    focus: 'Informatics · Web development · Infographics',
+    highlights: ['Completed the 2022/23 academic year.', 'Annual average: 13.20/20.'],
+    skills: ['Informatics', 'Web development', 'Infographics'],
   },
   {
-    period: 'Sep 2021 — Jun 2022',
-    title: 'Computer Science Foundations · Year 1',
-    institution: 'M’Hamed Bougara University · Boumerdes, Algeria',
-    detail:
-      'Started the Computer Science degree with programming in C, discrete mathematics, logic, and computer architecture.',
-    summary:
-      'Built the foundational programming, mathematical, and computer architecture knowledge for the degree.',
+    period: '2022 · Completed',
+    title: 'First Baccalaureate',
+    institution: 'Algerian Baccalaureate',
+    detail: 'Completed the 2022 Baccalaureate examination with a result of 16.00/20.',
+    summary: '2022 Algerian Baccalaureate certificate.',
     status: 'Completed',
-    focus: 'Programming in C · Discrete mathematics · Computer architecture',
-    highlights: [
-      'Learned programming fundamentals including loops, functions, pointers, and arrays.',
-      'Built a foundation in logic, discrete mathematics, and computer architecture.',
-    ],
-    skills: ['C programming', 'Discrete mathematics', 'Logic', 'Algorithms'],
+    focus: 'Baccalaureate examination',
+    highlights: ['Baccalaureate result: 16.00/20.'],
+    skills: ['General studies'],
   },
 ];
 
@@ -216,44 +208,6 @@ const experience: {
       'Gained a first professional perspective on technical work in a structured organization.',
     ],
     technologies: ['Network fundamentals', 'Technical observation', 'Documentation'],
-  },
-];
-
-const certifications: {
-  provider: string;
-  title: string;
-  issued: string;
-  image: StaticImageData;
-}[] = [
-  {
-    provider: 'Amazon Web Services',
-    title: 'AWS Certified Developer — Associate',
-    issued: 'Issued May 15, 2024 · Expires May 15, 2027',
-    image: awsCertificate,
-  },
-  {
-    provider: 'Oracle',
-    title: 'Oracle Certified Professional, Java SE 17 Developer',
-    issued: 'Issued Feb 2024 · Expires Feb 2027',
-    image: oracleCertificate,
-  },
-  {
-    provider: 'MongoDB University',
-    title: 'MongoDB Certified Developer Associate',
-    issued: 'Issued Dec 2023 · Expires Dec 2026',
-    image: mongoCertificate,
-  },
-  {
-    provider: 'Meta',
-    title: 'Meta Front-End Developer Professional Certificate',
-    issued: 'Issued Oct 2023',
-    image: metaCertificate,
-  },
-  {
-    provider: 'Google',
-    title: 'Google IT Automation with Python Professional Certificate',
-    issued: 'Issued Aug 2023',
-    image: googleCertificate,
   },
 ];
 
@@ -553,7 +507,7 @@ export default function SimplePortfolioPage() {
             <div className="mb-7 flex items-end justify-between gap-4">
               <div>
                 <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
-                  Six milestones · from computer science foundations to engineering studies
+                  Seven academic records · from baccalaureate to engineering studies
                 </p>
                 <h2 className="font-beni text-4xl uppercase leading-none sm:text-5xl">Education</h2>
               </div>
