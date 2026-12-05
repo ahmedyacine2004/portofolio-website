@@ -1,5 +1,6 @@
 'use client';
 
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   Award,
   BookOpen,
@@ -17,20 +18,30 @@ import {
   Flag,
   GraduationCap,
   Layers,
+  Maximize2,
   MapPin,
   Quote,
   ShieldCheck,
   Sparkles,
   Star,
+  X,
   Zap,
 } from 'lucide-react';
 import type { StaticImageData } from 'next/image';
 import Image from 'next/image';
 import Link from 'next/link';
+import { createPortal } from 'react-dom';
 import type { ElementType } from 'react';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import certificateImage from '@/assets/images/experience/education/certificate.png';
+import bac2022Image from '@/assets/images/timeline/01.png';
+import university2022Image from '@/assets/images/timeline/02.png';
+import university2023Image from '@/assets/images/timeline/03.png';
+import bac2024Image from '@/assets/images/timeline/04.jpg';
+import university2024Image from '@/assets/images/timeline/05.png';
+import estin2025Image from '@/assets/images/timeline/06.jpg';
+import estin2026Image from '@/assets/images/timeline/07.jpg';
 import { useTranslation } from '@/hooks/use-translation';
 
 /* ─────────────────────────────────────────────
@@ -62,7 +73,7 @@ interface MilestoneDetail {
   metrics: MetricCard[];
   highlights: string[];
   info: InfoRow[];
-  documents: { name: string; type: string }[];
+  documents: { name: string; type: string; image?: StaticImageData }[];
   skills: string[];
   skillDotColor: string;
   status: 'current' | 'completed' | 'past';
@@ -487,57 +498,181 @@ const MILESTONE_DETAILS: Record<string, MilestoneDetail> = {
 ───────────────────────────────────────────── */
 interface TimelineItem {
   id: string;
+  recordId: string;
   year: string;
-  title: string;
-  subtitle?: string;
+  image: StaticImageData;
+  skills: string[];
   isCurrent?: boolean;
-  isCompleted?: boolean;
 }
 
 const TIMELINE_ITEMS: TimelineItem[] = [
   {
     id: 'estin',
-    year: 'Currently',
-    title: 'Student at ESTIN',
-    subtitle: 'Second Year preparatory class',
+    recordId: 'estin-2026-2027',
+    year: '2026/27',
+    image: estin2026Image,
+    skills: ['Mathematics', 'Computer Science'],
     isCurrent: true,
   },
   {
-    id: 'bachelor',
-    year: '2025',
-    title: "Bachelor's Degree",
-    subtitle: 'Completed',
-    isCompleted: true,
+    id: 'estin-first-year',
+    recordId: 'estin-2025-2026',
+    year: '2025/26',
+    image: estin2025Image,
+    skills: ['Mathematics', 'Computer Science'],
   },
-  { id: 'fullstack-2024', year: '2024', title: 'Full Stack Engineering Specialization' },
-  { id: 'major-2023', year: '2023', title: 'Software Engineering Major Courses' },
-  { id: 'year2-2022', year: '2022', title: 'University Journey Second Year' },
-  { id: 'year1-2021', year: '2021', title: 'Started University First Year' },
+  {
+    id: 'bachelor',
+    recordId: 'university-2024-2025',
+    year: '2024/25',
+    image: university2024Image,
+    skills: ['Informatics', 'Web Development', 'Infographics'],
+  },
+  {
+    id: 'fullstack-2024',
+    recordId: 'baccalaureate-2024',
+    year: '2024',
+    image: bac2024Image,
+    skills: [],
+  },
+  {
+    id: 'major-2023',
+    recordId: 'university-2023-2024',
+    year: '2023/24',
+    image: university2023Image,
+    skills: ['Informatics', 'Web Development', 'Infographics'],
+  },
+  {
+    id: 'year2-2022',
+    recordId: 'university-2022-2023',
+    year: '2022/23',
+    image: university2022Image,
+    skills: ['Informatics', 'Web Development', 'Infographics'],
+  },
+  {
+    id: 'year1-2021',
+    recordId: 'baccalaureate-2022',
+    year: '2022',
+    image: bac2022Image,
+    skills: [],
+  },
 ];
 
 /* ─────────────────────────────────────────────
    PAGE COMPONENT
 ───────────────────────────────────────────── */
 export default function EducationTimelinePage() {
-  const { t, tArray } = useTranslation();
+  const { t } = useTranslation();
   const [selectedId, setSelectedId] = useState<string>('estin');
   const [activeTab, setActiveTab] = useState<string>('Overview');
+  const [isImagePreviewOpen, setIsImagePreviewOpen] = useState(false);
 
-  const milestone = MILESTONE_DETAILS[selectedId] ?? MILESTONE_DETAILS['estin'];
+  const selectedItem = TIMELINE_ITEMS.find((item) => item.id === selectedId) ?? TIMELINE_ITEMS[0];
+  const recordKey = `educationPage.records.${selectedItem.recordId}`;
+  const recordText = (field: string, fallback: string) => t(`${recordKey}.${field}`, fallback);
+  const institution = recordText('institution', 'Education record');
+  const institutionShort = recordText('institutionShort', institution);
+  const program = recordText('program', 'Studies');
+  const programShort = recordText('programShort', program);
+  const resultLabel = recordText('resultLabel', 'Academic record');
+  const result = recordText('result', 'See supporting document');
+  const statusLabel = recordText('status', selectedItem.isCurrent ? 'Current' : 'Completed');
+  const template = MILESTONE_DETAILS[selectedId] ?? MILESTONE_DETAILS.estin;
+  const milestone: MilestoneDetail = {
+    ...template,
+    bannerTitle: recordText('title', template.bannerTitle),
+    bannerBadge: `${selectedItem.year} · ${statusLabel}`,
+    bannerQuote: t(
+      'educationPage.recordQuote',
+      'Details shown here come from the original academic record.',
+    ),
+    bannerImage: selectedItem.image,
+    about: recordText('description', ''),
+    metrics: [
+      {
+        icon: Building2,
+        iconColor: template.metrics[0].iconColor,
+        label: t('educationPage.institutionLabel', 'Institution'),
+        value: institutionShort,
+        sub: selectedItem.year,
+      },
+      {
+        icon: Calendar,
+        iconColor: template.metrics[1].iconColor,
+        label: t('educationPage.periodLabel', 'Academic year'),
+        value: selectedItem.year,
+        sub: statusLabel,
+      },
+      {
+        icon: BookOpen,
+        iconColor: template.metrics[2].iconColor,
+        label: t('educationPage.programLabel', 'Program'),
+        value: programShort,
+        sub: selectedItem.year,
+      },
+      {
+        icon: Award,
+        iconColor: template.metrics[3].iconColor,
+        label: resultLabel,
+        value: result,
+        sub: statusLabel,
+      },
+    ],
+    highlights: [institution, program, `${resultLabel}: ${result}`],
+    info: [
+      {
+        icon: Building2,
+        label: t('educationPage.institutionLabel', 'Institution'),
+        value: institution,
+      },
+      {
+        icon: Calendar,
+        label: t('educationPage.periodLabel', 'Academic year'),
+        value: selectedItem.year,
+      },
+      { icon: BookOpen, label: t('educationPage.programLabel', 'Program'), value: program },
+      { icon: Award, label: resultLabel, value: result },
+      { icon: ShieldCheck, label: t('educationPage.statusLabel', 'Status'), value: statusLabel },
+    ],
+    documents: [
+      {
+        name: recordText('documentName', recordText('title', 'Academic record')),
+        type: selectedItem.image.src.split('.').pop()?.toUpperCase() ?? 'IMAGE',
+        image: selectedItem.image,
+      },
+    ],
+    skills: selectedItem.skills,
+    skillDotColor: template.skillDotColor,
+    status: selectedItem.isCurrent ? 'current' : 'completed',
+  };
   const BannerIcon = milestone.bannerIcon as React.ElementType<{ className?: string }>;
 
-  const itemKey = `educationPage.items.${selectedId}`;
-  const bannerTitle = t(`${itemKey}.bannerTitle`, milestone.bannerTitle);
-  const bannerBadge = t(`${itemKey}.bannerBadge`, milestone.bannerBadge);
-  const bannerQuote = t(`${itemKey}.bannerQuote`, milestone.bannerQuote);
-  const aboutText = t(`${itemKey}.about`, milestone.about);
-  const translatedHighlights = tArray<string>(`${itemKey}.highlights`);
-  const highlights = translatedHighlights.length > 0 ? translatedHighlights : milestone.highlights;
+  const itemKey = recordKey;
+  const bannerTitle = milestone.bannerTitle;
+  const bannerBadge = milestone.bannerBadge;
+  const bannerQuote = milestone.bannerQuote;
+  const aboutText = milestone.about;
+  const highlights = milestone.highlights;
 
   const handleSelect = (id: string) => {
     setSelectedId(id);
     setActiveTab('Overview');
   };
+
+  const handleImagePreview = () => {
+    setIsImagePreviewOpen(true);
+  };
+
+  useEffect(() => {
+    if (!isImagePreviewOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsImagePreviewOpen(false);
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isImagePreviewOpen]);
 
   const getTabLabel = (tab: string) => {
     switch (tab) {
@@ -599,20 +734,20 @@ export default function EducationTimelinePage() {
             <div className="space-y-1.5">
               {TIMELINE_ITEMS.map((item) => {
                 const isSelected = selectedId === item.id;
-                const ik = `educationPage.items.${item.id}`;
-                const itemYear = t(`${ik}.timelineYear`, item.year);
-                const itemTitle = t(`${ik}.timelineTitle`, item.title);
-                const itemSubtitle = item.subtitle
-                  ? t(`${ik}.timelineSubtitle`, item.subtitle)
-                  : undefined;
+                const itemKey = `educationPage.records.${item.recordId}`;
+                const itemYear = item.year;
+                const itemTitle = t(`${itemKey}.title`, item.recordId);
+                const itemSubtitle = t(`${itemKey}.result`, '');
 
                 if (isSelected) {
                   if (item.isCurrent) {
                     return (
-                      <button
+                      <motion.button
                         key={item.id}
+                        layout
+                        transition={{ layout: { duration: 0.24, ease: 'easeInOut' } }}
                         onClick={() => handleSelect(item.id)}
-                        className="w-full text-left rounded-[6px] bg-purple-800 border border-purple-600 p-2 text-white shadow-xs transition-all"
+                        className="w-full text-left rounded-[6px] bg-purple-800 border border-purple-600 p-2 text-white shadow-xs transition-colors duration-200"
                       >
                         <div className="flex items-center justify-between mb-1">
                           <span className="text-[8px] font-bold uppercase tracking-wider text-purple-200">
@@ -635,17 +770,19 @@ export default function EducationTimelinePage() {
                             )}
                           </div>
                         </div>
-                      </button>
+                      </motion.button>
                     );
                   }
 
                   const ItemIcon = (MILESTONE_DETAILS[item.id]?.bannerIcon ??
                     BookOpen) as React.ElementType<{ className?: string }>;
                   return (
-                    <button
+                    <motion.button
                       key={item.id}
+                      layout
+                      transition={{ layout: { duration: 0.24, ease: 'easeInOut' } }}
                       onClick={() => handleSelect(item.id)}
-                      className="w-full text-left rounded-[6px] bg-blue-900 border border-blue-600 p-2 text-white shadow-xs transition-all"
+                      className="w-full text-left rounded-[6px] bg-blue-900 border border-blue-600 p-2 text-white shadow-xs transition-colors duration-200"
                     >
                       <div className="flex items-center justify-between mb-1">
                         <span className="text-[8px] font-bold uppercase tracking-wider text-blue-300">
@@ -668,13 +805,15 @@ export default function EducationTimelinePage() {
                           )}
                         </div>
                       </div>
-                    </button>
+                    </motion.button>
                   );
                 }
 
                 return (
-                  <button
+                  <motion.button
                     key={item.id}
+                    layout
+                    transition={{ layout: { duration: 0.24, ease: 'easeInOut' } }}
                     onClick={() => handleSelect(item.id)}
                     className="w-full text-left rounded-[5px] p-1.5 transition-colors flex items-start gap-2 border border-transparent hover:bg-[var(--color-bg-tertiary)]"
                   >
@@ -698,7 +837,7 @@ export default function EducationTimelinePage() {
                         </p>
                       )}
                     </div>
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>
@@ -714,7 +853,18 @@ export default function EducationTimelinePage() {
         </div>
 
         {/* ── MIDDLE: MILESTONE DETAIL ── */}
-        <div className="lg:col-span-6 rounded-[8px] border border-border/60 bg-[var(--color-bg-secondary)] p-3.5 shadow-2xs space-y-3">
+        <motion.div
+          key={selectedId}
+          layout
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: 0.22,
+            ease: 'easeOut',
+            layout: { duration: 0.28, ease: 'easeInOut' },
+          }}
+          className="lg:col-span-6 rounded-[8px] border border-border/60 bg-[var(--color-bg-secondary)] p-3.5 shadow-2xs space-y-3"
+        >
           <h2 className="text-[11px] font-bold uppercase tracking-wider text-foreground font-inter">
             {t('educationPage.selectedMilestone', 'SELECTED MILESTONE')}
           </h2>
@@ -743,21 +893,37 @@ export default function EducationTimelinePage() {
             </div>
 
             {milestone.bannerImage && (
-              <div className="relative h-28 w-44 sm:h-32 sm:w-52 shrink-0 overflow-hidden rounded-[6px] border border-border/80 shadow-xs bg-stone-100 dark:bg-stone-900">
+              <button
+                type="button"
+                onClick={handleImagePreview}
+                aria-label={`${t('educationPage.previewImage', 'Preview image')}: ${recordText('documentName', bannerTitle)}`}
+                className="group relative h-28 w-44 shrink-0 cursor-zoom-in overflow-hidden rounded-[6px] border border-border/80 bg-stone-100 p-0 shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:bg-stone-900 sm:h-32 sm:w-52"
+              >
                 <Image
                   src={milestone.bannerImage}
-                  alt="Milestone Certificate"
+                  alt={recordText('imageAlt', `${bannerTitle} document`)}
                   fill
-                  className="object-cover transition-transform duration-300 hover:scale-105"
-                  priority
+                  sizes="(min-width: 640px) 13rem, 11rem"
+                  className="object-contain transition-transform duration-300 hover:scale-105"
                 />
-              </div>
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-200 group-hover:bg-black/20 group-focus-visible:bg-black/20"
+                >
+                  <Maximize2 className="size-5 text-white opacity-0 drop-shadow transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
+                </span>
+              </button>
             )}
           </div>
 
           {/* Tabs */}
           <div className="flex items-center gap-1 border-b border-border/40 pb-1 text-[9px] font-bold">
-            {['Overview', 'Highlights', 'Skills', 'Documents'].map((tab) => (
+            {[
+              'Overview',
+              'Highlights',
+              ...(milestone.skills.length > 0 ? ['Skills'] : []),
+              'Documents',
+            ].map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
@@ -795,7 +961,7 @@ export default function EducationTimelinePage() {
 
                   const label = t(`${itemKey}.metrics.${mKey}`, metric.label);
                   const val = t(`${itemKey}.metrics.${mKey}Value`, metric.value);
-                  const sub = t(`${itemKey}.metrics.${mKey}Sub`, metric.sub);
+                  const sub = metric.sub ? t(`${itemKey}.metrics.${mKey}Sub`, metric.sub) : '';
 
                   return (
                     <div
@@ -877,12 +1043,16 @@ export default function EducationTimelinePage() {
                           {doc.type}
                         </span>
                       </div>
-                      <button
-                        aria-label={`Download ${doc.name}`}
-                        className="text-muted-foreground hover:text-foreground transition-colors p-0.5"
-                      >
-                        <Download className="size-2.5" />
-                      </button>
+                      {doc.image && (
+                        <a
+                          href={doc.image.src}
+                          download={`${selectedItem.recordId}.${doc.type.toLowerCase()}`}
+                          aria-label={`${t('educationPage.downloadDocument', 'Download document')}: ${doc.name}`}
+                          className="text-muted-foreground hover:text-foreground transition-colors p-0.5"
+                        >
+                          <Download className="size-2.5" />
+                        </a>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -893,7 +1063,7 @@ export default function EducationTimelinePage() {
               )}
             </div>
           )}
-        </div>
+        </motion.div>
 
         {/* ── RIGHT: INFO + SKILLS + DOCUMENTS ── */}
         <div className="lg:col-span-3 space-y-3">
@@ -967,12 +1137,16 @@ export default function EducationTimelinePage() {
                         {doc.type}
                       </span>
                     </div>
-                    <button
-                      aria-label={`Download ${doc.name}`}
-                      className="text-muted-foreground hover:text-foreground transition-colors p-0.5"
-                    >
-                      <Download className="size-2.5" />
-                    </button>
+                    {doc.image && (
+                      <a
+                        href={doc.image.src}
+                        download={`${selectedItem.recordId}.${doc.type.toLowerCase()}`}
+                        aria-label={`${t('educationPage.downloadDocument', 'Download document')}: ${doc.name}`}
+                        className="text-muted-foreground hover:text-foreground transition-colors p-0.5"
+                      >
+                        <Download className="size-2.5" />
+                      </a>
+                    )}
                   </div>
                 ))
               ) : (
@@ -984,22 +1158,24 @@ export default function EducationTimelinePage() {
           </div>
 
           {/* Skills */}
-          <div className="rounded-[8px] border border-border/60 bg-[var(--color-bg-secondary)] p-3 shadow-2xs space-y-2">
-            <h2 className="text-[11px] font-bold uppercase tracking-wider text-foreground font-inter">
-              {t('educationPage.skillsGainedTitle', 'SKILLS GAINED')}
-            </h2>
-            <div className="flex flex-wrap gap-1">
-              {milestone.skills.map((skill) => (
-                <span
-                  key={skill}
-                  className="flex items-center gap-1 rounded-full bg-[var(--color-bg-primary)] px-2 py-0.5 text-[7.5px] font-bold text-foreground border border-border/50"
-                >
-                  <span className={`size-1 rounded-full ${milestone.skillDotColor}`} />
-                  {skill}
-                </span>
-              ))}
+          {milestone.skills.length > 0 && (
+            <div className="rounded-[8px] border border-border/60 bg-[var(--color-bg-secondary)] p-3 shadow-2xs space-y-2">
+              <h2 className="text-[11px] font-bold uppercase tracking-wider text-foreground font-inter">
+                {t('educationPage.skillsGainedTitle', 'SKILLS GAINED')}
+              </h2>
+              <div className="flex flex-wrap gap-1">
+                {milestone.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="flex items-center gap-1 rounded-full bg-[var(--color-bg-primary)] px-2 py-0.5 text-[7.5px] font-bold text-foreground border border-border/50"
+                  >
+                    <span className={`size-1 rounded-full ${milestone.skillDotColor}`} />
+                    {skill}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
 
@@ -1015,30 +1191,30 @@ export default function EducationTimelinePage() {
         const stats: StatItem[] = [
           {
             icon: Award,
-            value: '2',
+            value: '3',
             labelKey: 'educationPage.stats.degreesEarned',
-            defaultLabel: 'Degrees Earned',
+            defaultLabel: 'Credentials Earned',
             color: 'bg-purple-500/10 text-purple-600 dark:text-purple-400',
           },
           {
             icon: Clock,
-            value: '5+',
+            value: '5',
             labelKey: 'educationPage.stats.yearsJourney',
-            defaultLabel: 'Years of Academic Journey',
+            defaultLabel: 'Academic Years',
             color: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
           },
           {
             icon: Layers,
-            value: '15+',
+            value: '7',
             labelKey: 'educationPage.stats.projectsCompleted',
-            defaultLabel: 'Projects Completed',
+            defaultLabel: 'Verified Study Records',
             color: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
           },
           {
             icon: Check,
-            value: '100%',
+            value: '6',
             labelKey: 'educationPage.stats.milestonesCompleted',
-            defaultLabel: 'Milestones Completed',
+            defaultLabel: 'Completed Milestones',
             color: 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
           },
         ];
@@ -1084,6 +1260,62 @@ export default function EducationTimelinePage() {
           )}
         </p>
       </footer>
+
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {isImagePreviewOpen && milestone.bannerImage && (
+              <motion.div
+                className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm sm:p-6"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                role="presentation"
+                onClick={() => setIsImagePreviewOpen(false)}
+              >
+                <motion.div
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="education-image-preview-title"
+                  className="relative flex h-[88vh] w-full max-w-6xl flex-col overflow-hidden rounded-lg border border-white/10 bg-[#1e1e1e] shadow-2xl"
+                  initial={{ opacity: 0, scale: 0.96, y: 12 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96, y: 12 }}
+                  transition={{ type: 'spring', damping: 26, stiffness: 280 }}
+                  onClick={(event) => event.stopPropagation()}
+                >
+                  <div className="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 px-4 py-2.5">
+                    <h2
+                      id="education-image-preview-title"
+                      className="truncate text-sm font-semibold text-white"
+                    >
+                      {recordText('documentName', bannerTitle)}
+                    </h2>
+                    <button
+                      type="button"
+                      onClick={() => setIsImagePreviewOpen(false)}
+                      aria-label={t('educationPage.closePreview', 'Close image preview')}
+                      className="flex size-8 shrink-0 items-center justify-center rounded text-white/70 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    >
+                      <X className="size-4" />
+                    </button>
+                  </div>
+                  <div className="relative min-h-0 flex-1 bg-black/40">
+                    <Image
+                      src={milestone.bannerImage}
+                      alt={recordText('imageAlt', `${bannerTitle} document`)}
+                      fill
+                      loading="eager"
+                      sizes="(min-width: 1280px) 1152px, 100vw"
+                      className="object-contain p-2 sm:p-4"
+                    />
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body,
+        )}
     </div>
   );
 }
