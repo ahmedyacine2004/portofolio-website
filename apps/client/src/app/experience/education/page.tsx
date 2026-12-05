@@ -27,21 +27,12 @@ import {
   X,
   Zap,
 } from 'lucide-react';
-import type { StaticImageData } from 'next/image';
 import Image from 'next/image';
 import Link from 'next/link';
 import { createPortal } from 'react-dom';
 import type { ElementType } from 'react';
 import React, { useEffect, useState } from 'react';
 
-import certificateImage from '@/assets/images/experience/education/certificate.png';
-import bac2022Image from '@/assets/images/timeline/01.png';
-import university2022Image from '@/assets/images/timeline/02.png';
-import university2023Image from '@/assets/images/timeline/03.png';
-import bac2024Image from '@/assets/images/timeline/04.jpg';
-import university2024Image from '@/assets/images/timeline/05.png';
-import estin2025Image from '@/assets/images/timeline/06.jpg';
-import estin2026Image from '@/assets/images/timeline/07.jpg';
 import { useTranslation } from '@/hooks/use-translation';
 
 /* ─────────────────────────────────────────────
@@ -68,12 +59,12 @@ interface MilestoneDetail {
   bannerQuote: string;
   bannerIcon: ElementType;
   bannerIconColor: string;
-  bannerImage?: StaticImageData;
+  bannerImage?: string;
   about: string;
   metrics: MetricCard[];
   highlights: string[];
   info: InfoRow[];
-  documents: { name: string; type: string; image?: StaticImageData }[];
+  documents: { name: string; type: string; image?: string }[];
   skills: string[];
   skillDotColor: string;
   status: 'current' | 'completed' | 'past';
@@ -150,7 +141,6 @@ const MILESTONE_DETAILS: Record<string, MilestoneDetail> = {
     bannerQuote: '"The end of one journey, the beginning of infinite possibilities."',
     bannerIcon: BookOpen,
     bannerIconColor: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20',
-    bannerImage: certificateImage,
     about:
       "Completed my Bachelor's degree in Computer Science at M'Hamed Bougara University with a specialization in Web Development and Computer Graphics. This 4-year journey built a strong foundation in software engineering, problem solving and system design, and shaped my passion for building impactful digital solutions.",
     metrics: [
@@ -500,7 +490,7 @@ interface TimelineItem {
   id: string;
   recordId: string;
   year: string;
-  image: StaticImageData;
+  image: string;
   skills: string[];
   isCurrent?: boolean;
 }
@@ -510,7 +500,7 @@ const TIMELINE_ITEMS: TimelineItem[] = [
     id: 'estin',
     recordId: 'estin-2026-2027',
     year: '2026/27',
-    image: estin2026Image,
+    image: '/timeline/07.jpg',
     skills: ['Mathematics', 'Computer Science'],
     isCurrent: true,
   },
@@ -518,42 +508,42 @@ const TIMELINE_ITEMS: TimelineItem[] = [
     id: 'estin-first-year',
     recordId: 'estin-2025-2026',
     year: '2025/26',
-    image: estin2025Image,
+    image: '/timeline/06.jpg',
     skills: ['Mathematics', 'Computer Science'],
   },
   {
     id: 'bachelor',
     recordId: 'university-2024-2025',
     year: '2024/25',
-    image: university2024Image,
+    image: '/timeline/05.png',
     skills: ['Informatics', 'Web Development', 'Infographics'],
   },
   {
     id: 'fullstack-2024',
     recordId: 'baccalaureate-2024',
     year: '2024',
-    image: bac2024Image,
+    image: '/timeline/04.jpg',
     skills: [],
   },
   {
     id: 'major-2023',
     recordId: 'university-2023-2024',
     year: '2023/24',
-    image: university2023Image,
+    image: '/timeline/03.png',
     skills: ['Informatics', 'Web Development', 'Infographics'],
   },
   {
     id: 'year2-2022',
     recordId: 'university-2022-2023',
     year: '2022/23',
-    image: university2022Image,
+    image: '/timeline/02.png',
     skills: ['Informatics', 'Web Development', 'Infographics'],
   },
   {
     id: 'year1-2021',
     recordId: 'baccalaureate-2022',
     year: '2022',
-    image: bac2022Image,
+    image: '/timeline/01.png',
     skills: [],
   },
 ];
@@ -637,7 +627,7 @@ export default function EducationTimelinePage() {
     documents: [
       {
         name: recordText('documentName', recordText('title', 'Academic record')),
-        type: selectedItem.image.src.split('.').pop()?.toUpperCase() ?? 'IMAGE',
+        type: selectedItem.image.split('.').pop()?.toUpperCase() ?? 'IMAGE',
         image: selectedItem.image,
       },
     ],
@@ -1045,7 +1035,7 @@ export default function EducationTimelinePage() {
                       </div>
                       {doc.image && (
                         <a
-                          href={doc.image.src}
+                          href={doc.image}
                           download={`${selectedItem.recordId}.${doc.type.toLowerCase()}`}
                           aria-label={`${t('educationPage.downloadDocument', 'Download document')}: ${doc.name}`}
                           className="text-muted-foreground hover:text-foreground transition-colors p-0.5"
@@ -1139,7 +1129,7 @@ export default function EducationTimelinePage() {
                     </div>
                     {doc.image && (
                       <a
-                        href={doc.image.src}
+                        href={doc.image}
                         download={`${selectedItem.recordId}.${doc.type.toLowerCase()}`}
                         aria-label={`${t('educationPage.downloadDocument', 'Download document')}: ${doc.name}`}
                         className="text-muted-foreground hover:text-foreground transition-colors p-0.5"
