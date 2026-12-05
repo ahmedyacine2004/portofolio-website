@@ -17,30 +17,15 @@ export async function GET(request: NextRequest) {
     const cleanName = path.basename(rawFilename).replace(/\.docx$/i, '');
     const targetFileName = `${cleanName}.docx`;
 
-    // Candidate lookup paths across monorepo and standalone layouts
-    const possiblePaths = [
-      path.join(process.cwd(), 'apps', 'client', 'public', 'documents', targetFileName),
-      path.join(process.cwd(), 'public', 'documents', targetFileName),
-      path.join(process.cwd(), '..', 'public', 'documents', targetFileName),
-    ];
+    const filePath = path.join(process.cwd(), 'public', 'documents', targetFileName);
 
-    let matchedPath: string | null = null;
-
-    for (const p of possiblePaths) {
-      if (fs.existsSync(p)) {
-        matchedPath = p;
-        break;
-      }
+    if (!fs.existsSync(filePath)) {
+      return new NextResponse(`File "${targetFileName}" not found in public/documents.`, {
+        status: 404,
+      });
     }
 
-    if (!matchedPath) {
-      return new NextResponse(
-        `File "${targetFileName}" not found. Checked paths:\n${possiblePaths.join('\n')}`,
-        { status: 404 },
-      );
-    }
-
-    const fileBuffer = fs.readFileSync(matchedPath);
+    const fileBuffer = fs.readFileSync(filePath);
 
     return new NextResponse(fileBuffer, {
       status: 200,
