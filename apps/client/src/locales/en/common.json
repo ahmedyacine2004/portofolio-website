@@ -14,46 +14,27 @@
   },
   "dashboard": {
     "title": "System Dashboard",
-    "badge": "Portfolio Hub & Metrics",
-    "overview": "Overview",
-    "activity": "Activity",
-    "progress": "Progress & Goals",
     "statistics": "Statistics",
     "quickActions": "Quick Actions",
     "systemHealth": "System Health",
-    "liveStatus": "Operational",
     "lastUpdated": "Updated",
     "refresh": "Refresh",
-    "refreshData": "Refresh Data",
     "refreshing": "Refreshing…",
-    "errorTitle": "Unable to connect to live telemetry",
-    "errorDesc": "Backend server is currently unreachable. Displaying fallback cached workspace metrics.",
     "cachedWarning": "Backend server is currently unreachable. Displaying cached fallback data. Live telemetry is unavailable.",
-    "retry": "Retry Connection",
     "filterAll": "All",
     "filterProjects": "Projects",
     "filterCode": "Code",
     "filterSystem": "System",
     "filterMilestones": "Milestones",
     "emptyActivity": "No recent activity matching the selected filter.",
-    "activeSprint": "Active Sprint & Availability",
-    "viewAllProjects": "Explore Projects",
-    "viewAllSkills": "Explore Skills",
-    "viewCertifications": "Certifications",
-    "launchAI": "AI Assistant",
-    "openTerminal": "Open Terminal",
-    "contactMe": "Get In Touch",
-    "downloadResume": "Download CV",
     "techBreakdown": "Technology Stack Distribution",
     "skillRadar": "Domain Mastery",
-    "systemTelemetry": "Backend Diagnostics (NestJS)",
     "nodeVersion": "Node Engine",
     "uptime": "Uptime",
     "latency": "API Latency",
     "memory": "Heap Memory",
     "dbStatus": "Database",
     "environment": "Environment",
-    "operational": "Healthy",
     "restrictedAccess": "Restricted Access",
     "adminDashboard": "Admin Dashboard",
     "restrictedDesc": "This dashboard is visible only to the administrator. Sign in from the terminal using the credentials set in your environment file.",
@@ -81,7 +62,6 @@
     "noVisitors": "No visitors recorded yet. Visit the portfolio to generate data.",
     "device": "Device",
     "from": "from",
-    "homePage": "/ (Home)",
     "requestLog": "API Request Log",
     "liveEntries": "entries · live",
     "noRequests": "No requests logged yet. Visit any page to generate data.",
@@ -124,25 +104,14 @@
       "technologies": "Technologies",
       "codeVolume": "Code Volume",
       "systemUptime": "System Uptime",
-      "linesOfCode": "Lines of Code",
-      "uniqueIps": "unique IPs",
-      "thisWeek": "this week",
-      "noErrors": "No errors",
-      "avgLatency": "avg latency",
-      "thisQuarter": "this quarter",
-      "production": "Production",
-      "prototypes": "Prototypes",
-      "coreFrameworks": "Core Frameworks",
       "acrossRepos": "Across 16 Repositories",
       "backendOffline": "Backend offline",
-      "unavailable": "Unavailable",
-      "degraded": "Degraded"
+      "unavailable": "Unavailable"
     }
   },
   "homepage": {
     "salutations": "Salutations",
     "workspaceInitialized": "Workspace Initialized",
-    "name": "AHMED YASSINE\nABBANE",
     "tagline": "Full Stack Web Developer & Graphic Designer",
     "subtitle": "Building digital experiences through code & design.",
     "welcomeTitle": "Welcome to the Developer Environment"
@@ -251,21 +220,11 @@
   },
   "skills": {
     "frontend": "Frontend",
-    "frontendList": "React, Next.js, TypeScript, Tailwind CSS",
     "backend": "Backend",
-    "backendList": "NestJS, Node.js, Express, JWT",
     "databases": "Databases",
-    "databasesList": "MongoDB, PostgreSQL, MySQL, Redis, Firebase",
     "design": "Design",
-    "designList": "Figma, Illustrator & Photoshop, After Effects & Premiere Pro, Blender",
     "devops": "DevOps & Tools",
-    "devopsList": "Docker & Kubernetes, GitHub Actions, Nginx, Vercel",
-    "apis": "APIs & Services",
-    "apisList": "OpenAI API, Cloudinary, Stripe, Resend",
-    "mobile": "Mobile & Desktop",
-    "mobileList": "React Native, Electron, PWA, Capacitor",
     "others": "Others",
-    "othersList": "Git, npm, Postman, Jest",
     "totalTechnologies": "Total Technologies",
     "primaryStack": "Primary Stack",
     "primaryStackValue": "MERN + TypeScript",
@@ -273,26 +232,6 @@
     "currentFavoriteValue": "React",
     "latestAdded": "Latest Added",
     "latestAddedValue": "OpenAI API"
-  },
-  "experience": {
-    "education": "Education",
-    "educationDesc": "Academic background & learning journey",
-    "internships": "Internships",
-    "internshipsDesc": "Internship experience and related details"
-  },
-  "contact": {
-    "email": "Email",
-    "emailValue": "ahmedyassine.dev@gmail.com",
-    "linkedin": "Linkedin",
-    "linkedinValue": "linkedin.com/in/abbane-ahmed-yassine",
-    "github": "GitHub",
-    "githubValue": "github.com/ahmedyacine2004",
-    "facebook": "Facebook",
-    "facebookValue": "facebook.com/ahmedyassineabbane",
-    "instagram": "Instagram",
-    "instagramValue": "instagram.com/ahmedyassine2004",
-    "tiktok": "TikTok",
-    "tiktokValue": "tiktok.com/@ahmedyassine2004"
   },
   "contactForm": {
     "name": "Name",
@@ -304,16 +243,7 @@
     "message": "Message",
     "messagePlaceholder": "Tell me about your project...",
     "sendButton": "Send Message",
-    "sendingButton": "Sending...",
-    "successMessage": "Message sent successfully!",
-    "errorMessage": "Failed to send message. Please try again.",
-    "validationErrors": {
-      "nameRequired": "Name is required",
-      "emailRequired": "Email is required",
-      "emailInvalid": "Please enter a valid email",
-      "subjectRequired": "Subject is required",
-      "messageRequired": "Message is required"
-    }
+    "sendingButton": "Sending..."
   },
   "notFound": {
     "badge": "OOPS! SOMETHING WENT WRONG",
@@ -329,8 +259,6 @@
   },
   "statusBar": {
     "openToOpportunities": "Open to opportunities.",
-    "english": "English",
-    "french": "Français",
     "light": "Light",
     "dark": "Dark",
     "sound": "Sound",
@@ -370,32 +298,6 @@
     "updates": "Updates",
     "noUpdates": "No updates in this category."
   },
-  "notificationsData": [
-    {
-      "title": "New project added",
-      "message": "A new project has been added to the portfolio showcase."
-    },
-    {
-      "title": "AI Assistant available",
-      "message": "The portfolio AI assistant is now live for portfolio Q&A and project insights."
-    },
-    {
-      "title": "Resume updated",
-      "message": "My latest experience, certifications, and skills have been refreshed."
-    },
-    {
-      "title": "Skills updated",
-      "message": "New frontend, backend, and AI-related skills were added to the skills section."
-    },
-    {
-      "title": "Freelance availability",
-      "message": "Open to selected freelance, consulting, and product collaboration opportunities."
-    },
-    {
-      "title": "Portfolio update",
-      "message": "The portfolio has been refreshed with improved project details and navigation."
-    }
-  ],
   "commandPalette": {
     "goToHome": "Go to Home / Portfolio",
     "goToHomeDesc": "Navigate to main portfolio landing workspace",
@@ -475,46 +377,13 @@
     "developerWisdom": "Developer Wisdom"
   },
   "terminal": {
-    "startingPortfolio": "Starting Portfolio Workspace...",
-    "initializingVSCode": "✔ Initializing VS Code Environment",
-    "loadingComponents": "✔ Loading Components",
-    "connectingAI": "✔ Connecting AI Assistant",
     "workspaceReady": "✔ Workspace Ready",
-    "openingHome": "Opening Home Page...",
     "portfolioVersion": "Portfolio Workspace v3.0",
-    "welcomeBack": "Welcome back.",
     "exploreCommands": "Type \"portfolio help\" to explore available commands.",
-    "openingAbout": "Opening About Workspace...",
-    "loaded": "Loaded",
-    "developerProfile": "✓ Developer Profile",
-    "metadata": "✓ Metadata",
-    "socialLinks": "✓ Social Links",
-    "openingProjects": "Opening Projects Workspace...",
-    "projectsFound": "Projects Found: 18",
-    "featured": "Featured",
-    "consultify": "• CONSULTIFY",
-    "portfolio": "• Portfolio Workspace",
-    "aiRecommendation": "• AI Recommendation Engine",
-    "selectProject": "Select a project to continue.",
-    "openingSkills": "Opening Skills Workspace...",
-    "indexedTechStack": "Indexed Tech Stack:",
-    "skillsFrontend": "Frontend: React, Next.js, TypeScript, Tailwind CSS, Motion",
-    "skillsBackend": "Backend: NestJS, Node.js, Express, REST APIs"
-  },
-  "aiAssistant": {
-    "title": "AI Assistant",
-    "placeholder": "Ask me anything about the portfolio...",
-    "welcome": "Welcome to the AI Assistant! Ask me anything about my projects, skills, or experience.",
-    "summarize": "Summarize",
-    "summarizeDesc": "My experience",
-    "tellMe": "Tell me about",
-    "tellMeDesc": "My projects",
-    "generate": "Generate",
-    "generateDesc": "A quick summary"
+    "portfolio": "• Portfolio Workspace"
   },
   "skillsPage": {
     "title": "Technology Workspace",
-    "subtitle": "Development Environments",
     "description": "Select an environment to inspect its workspace.",
     "workspaceSummary": "Workspace Summary",
     "techDistribution": "Tech Distribution",
@@ -528,7 +397,6 @@
     "overviewTitle": "Explore experience",
     "overviewDescription": "Browse the available records and project details.",
     "openSection": "View details",
-    "milestones": "Milestones",
     "education": "Education",
     "educationDesc": "Academic history and study details.",
     "internships": "Internships",
@@ -806,10 +674,7 @@
       "projectsCompleted": "Verified Study Records",
       "milestonesCompleted": "Completed Milestones"
     },
-    "backToExperience": "Back to experience",
     "programLabel": "Program",
-    "documentCaption": "Supporting document",
-    "openDocument": "Open full-size document",
     "previewImage": "Preview image",
     "closePreview": "Close image preview",
     "downloadDocument": "Download document",
@@ -904,278 +769,6 @@
         "description": "The 2022 Baccalaureate certificate records a result of 16.00 out of 20.",
         "imageAlt": "2022 Algerian Baccalaureate certificate",
         "documentName": "First Baccalaureate certificate"
-      }
-    },
-    "items": {
-      "estin": {
-        "timelineYear": "Currently",
-        "timelineTitle": "Student at ESTIN",
-        "timelineSubtitle": "Second Year preparatory class",
-        "bannerTitle": "Student at ESTIN",
-        "bannerBadge": "In Progress — 2025 →",
-        "bannerQuote": "\"Engineering begins where comfort ends.\"",
-        "about": "Currently enrolled in the second year of the preparatory cycle at ESTIN (École Supérieure en Technologies de l'Information et du Numérique), one of Algeria's premier engineering schools. The curriculum is intensive, covering advanced mathematics, physics, and computer science fundamentals as a foundation for the engineering cycle.",
-        "metrics": {
-          "institution": "Institution",
-          "institutionValue": "ESTIN",
-          "institutionSub": "Engineering School",
-          "cycle": "Cycle",
-          "cycleValue": "2nd Year",
-          "cycleSub": "Preparatory",
-          "started": "Started",
-          "startedValue": "2025",
-          "startedSub": "Ongoing",
-          "goal": "Goal",
-          "goalValue": "Engineer",
-          "goalSub": "Diploma"
-        },
-        "highlights": [
-          "Admitted to one of Algeria's top engineering schools after competitive selection",
-          "Intensive curriculum in advanced mathematics, physics and CS fundamentals",
-          "Building deep theoretical foundations for engineering specialization",
-          "Adapting to a highly demanding academic environment with strong performance"
-        ],
-        "info": {
-          "levelLabel": "Level",
-          "levelValue": "Preparatory Cycle",
-          "schoolLabel": "School",
-          "schoolValue": "ESTIN Bejaia",
-          "locationLabel": "Location",
-          "locationValue": "Bejaia, Algeria",
-          "focusLabel": "Focus",
-          "focusValue": "Maths · Physics · CS",
-          "statusLabel": "Status",
-          "statusValue": "In Progress",
-          "yearLabel": "Year",
-          "yearValue": "2nd Year Prep",
-          "sinceLabel": "Since",
-          "sinceValue": "2025"
-        },
-        "docs": ["Enrollment Certificate"]
-      },
-      "bachelor": {
-        "timelineYear": "2025",
-        "timelineTitle": "Bachelor's Degree",
-        "timelineSubtitle": "Completed",
-        "bannerTitle": "Bachelor's Degree",
-        "bannerBadge": "Completed in 2025",
-        "bannerQuote": "\"The end of one journey, the beginning of infinite possibilities.\"",
-        "about": "Completed my Bachelor's degree in Computer Science at M'Hamed Bougara University with a specialization in Web Development and Computer Graphics. This 4-year journey built a strong foundation in software engineering, problem solving and system design, and shaped my passion for building impactful digital solutions.",
-        "metrics": {
-          "institution": "University",
-          "institutionValue": "M'Hamed Bougara",
-          "institutionSub": "Boumerdes",
-          "cycle": "Field",
-          "cycleValue": "Computer",
-          "cycleSub": "Science",
-          "started": "Duration",
-          "startedValue": "2021–2025",
-          "startedSub": "4 Years",
-          "goal": "GPA",
-          "goalValue": "14.31 / 20",
-          "goalSub": "Good Honours"
-        },
-        "highlights": [
-          "Strong academic performance across core computer science subjects",
-          "Completed multiple practical projects and real-world applications",
-          "Specialized in Web Development and Computer Graphics",
-          "Built a solid foundation in full-stack development and system design"
-        ],
-        "info": {
-          "levelLabel": "Degree",
-          "levelValue": "Bachelor's",
-          "focusLabel": "Field",
-          "focusValue": "Computer Science",
-          "specializationLabel": "Specialization",
-          "specializationValue": "Web Dev & Graphics",
-          "schoolLabel": "Institution",
-          "schoolValue": "M'Hamed Bougara",
-          "locationLabel": "Location",
-          "locationValue": "Boumerdes, Algeria",
-          "statusLabel": "Status",
-          "statusValue": "Completed",
-          "creditsLabel": "Credits",
-          "creditsValue": "180 ECTS",
-          "graduatedLabel": "Graduated",
-          "graduatedValue": "2025"
-        },
-        "docs": ["Degree Certificate.pdf", "Academic Transcript.pdf", "Completion Letter.pdf"]
-      },
-      "fullstack-2024": {
-        "timelineYear": "2024",
-        "timelineTitle": "Full Stack Engineering Specialization",
-        "timelineSubtitle": "4th Year Final",
-        "bannerTitle": "Full Stack Engineering",
-        "bannerBadge": "Specialization — 2024",
-        "bannerQuote": "\"Ship fast, learn faster.\"",
-        "about": "The final year of university focused on full-stack engineering specialization. I dived deep into modern web technologies, building complete end-to-end applications using React, Next.js, Node.js, NestJS and databases. This was the year I transitioned from academic learner to practitioner — shipping real projects and internship work.",
-        "metrics": {
-          "institution": "Stack",
-          "institutionValue": "Full Stack",
-          "institutionSub": "Web Dev",
-          "cycle": "Projects",
-          "cycleValue": "8+",
-          "cycleSub": "Built",
-          "started": "Year",
-          "startedValue": "2024",
-          "startedSub": "4th Year",
-          "goal": "Focus",
-          "goalValue": "React + NestJS",
-          "goalSub": "TypeScript"
-        },
-        "highlights": [
-          "Mastered the full-stack ecosystem: React, Next.js, NestJS, MongoDB, PostgreSQL",
-          "Built and shipped multiple complete web applications end-to-end",
-          "First internship experience applying skills in a real company context",
-          "Developed deep understanding of TypeScript, REST APIs and clean architecture"
-        ],
-        "info": {
-          "levelLabel": "Year",
-          "levelValue": "4th Year (Final)",
-          "focusLabel": "Specialization",
-          "focusValue": "Full Stack Web",
-          "stackLabel": "Primary Stack",
-          "stackValue": "React · NestJS",
-          "schoolLabel": "Institution",
-          "schoolValue": "M'Hamed Bougara",
-          "statusLabel": "Status",
-          "statusValue": "Completed",
-          "periodLabel": "Period",
-          "periodValue": "Sep 2024 – Jun 2025"
-        },
-        "docs": ["Year 4 Transcript.pdf", "Project Reports.pdf"]
-      },
-      "major-2023": {
-        "timelineYear": "2023",
-        "timelineTitle": "Software Engineering Major Courses",
-        "timelineSubtitle": "3rd Year",
-        "bannerTitle": "Software Engineering Major",
-        "bannerBadge": "Major Courses — 2023",
-        "bannerQuote": "\"Design before you code. Think before you type.\"",
-        "about": "The third year introduced the core software engineering major curriculum — Design Patterns, Software Architecture, Advanced Algorithms, and formal methods. This was when I truly began thinking like a software engineer rather than just a programmer, learning to design scalable and maintainable systems.",
-        "metrics": {
-          "institution": "Focus",
-          "institutionValue": "Architecture",
-          "institutionSub": "Design Patterns",
-          "cycle": "Languages",
-          "cycleValue": "Java · C++",
-          "cycleSub": "Python",
-          "started": "Year",
-          "startedValue": "2023",
-          "startedSub": "3rd Year",
-          "goal": "Modules",
-          "goalValue": "12+",
-          "goalSub": "Core Units"
-        },
-        "highlights": [
-          "Studied classical design patterns: Factory, Observer, Strategy, Singleton and more",
-          "Learned software architecture principles and UML modeling",
-          "Advanced algorithms and complexity analysis (dynamic programming, graphs)",
-          "Completed a full team software project applying agile principles"
-        ],
-        "info": {
-          "levelLabel": "Year",
-          "levelValue": "3rd Year",
-          "focusLabel": "Focus",
-          "focusValue": "Software Engineering",
-          "languagesLabel": "Languages",
-          "languagesValue": "Java · C++ · Python",
-          "schoolLabel": "Institution",
-          "schoolValue": "M'Hamed Bougara",
-          "statusLabel": "Status",
-          "statusValue": "Completed",
-          "periodLabel": "Period",
-          "periodValue": "Sep 2023 – Jun 2024"
-        },
-        "docs": ["Year 3 Transcript.pdf", "Software Project Report.pdf"]
-      },
-      "year2-2022": {
-        "timelineYear": "2022",
-        "timelineTitle": "University Journey Second Year",
-        "timelineSubtitle": "2nd Year",
-        "bannerTitle": "University Second Year",
-        "bannerBadge": "Core Modules — 2022",
-        "bannerQuote": "\"Every system you study adds a new lens to see the world.\"",
-        "about": "The second year deepened core computer science theory — Operating Systems, Computer Networks, Database Systems, and advanced C programming. This was a pivotal year for understanding how computers truly work at a systems level, from memory management to network protocols and relational database design.",
-        "metrics": {
-          "institution": "Focus",
-          "institutionValue": "Systems",
-          "institutionSub": "CS Theory",
-          "cycle": "Language",
-          "cycleValue": "C / C++",
-          "cycleSub": "SQL",
-          "started": "Year",
-          "startedValue": "2022",
-          "startedSub": "2nd Year",
-          "goal": "Modules",
-          "goalValue": "10+",
-          "goalSub": "Core Units"
-        },
-        "highlights": [
-          "Mastered operating system concepts: processes, threads, memory, scheduling",
-          "Studied computer networks from the ground up (TCP/IP, OSI model, routing)",
-          "Learned relational databases and SQL fundamentals with PostgreSQL",
-          "Built foundational systems-level thinking in C and C++"
-        ],
-        "info": {
-          "levelLabel": "Year",
-          "levelValue": "2nd Year",
-          "focusLabel": "Focus",
-          "focusValue": "OS · Networks · DB",
-          "languagesLabel": "Languages",
-          "languagesValue": "C · C++ · SQL",
-          "schoolLabel": "Institution",
-          "schoolValue": "M'Hamed Bougara",
-          "statusLabel": "Status",
-          "statusValue": "Completed",
-          "periodLabel": "Period",
-          "periodValue": "Sep 2022 – Jun 2023"
-        },
-        "docs": ["Year 2 Transcript.pdf"]
-      },
-      "year1-2021": {
-        "timelineYear": "2021",
-        "timelineTitle": "Started University First Year",
-        "timelineSubtitle": "1st Year",
-        "bannerTitle": "University First Year",
-        "bannerBadge": "Foundations — 2021",
-        "bannerQuote": "\"Every expert was once a beginner.\"",
-        "about": "The first year at M'Hamed Bougara University marked the true beginning of my Computer Science journey. Starting from the fundamentals — Introduction to Programming in C, Discrete Mathematics, Logic, and Computer Architecture — this year laid the building blocks that everything else would rest on.",
-        "metrics": {
-          "institution": "Stage",
-          "institutionValue": "1st Year",
-          "institutionSub": "Foundation",
-          "cycle": "First Language",
-          "cycleValue": "C",
-          "cycleSub": "Programming",
-          "started": "Year",
-          "startedValue": "2021",
-          "startedSub": "1st Year",
-          "goal": "Modules",
-          "goalValue": "8+",
-          "goalSub": "Core Units"
-        },
-        "highlights": [
-          "Took my first steps into programming with C — loops, functions, pointers and arrays",
-          "Built a strong mathematical base in discrete math and propositional logic",
-          "Understood how computers work at the hardware level through architecture",
-          "Finished first year with passing grades and confirmed my passion for CS"
-        ],
-        "info": {
-          "levelLabel": "Year",
-          "levelValue": "1st Year",
-          "focusLabel": "Focus",
-          "focusValue": "Intro to CS",
-          "languagesLabel": "Language",
-          "languagesValue": "C Programming",
-          "schoolLabel": "Institution",
-          "schoolValue": "M'Hamed Bougara",
-          "statusLabel": "Status",
-          "statusValue": "Completed",
-          "periodLabel": "Period",
-          "periodValue": "Sep 2021 – Jun 2022"
-        },
-        "docs": ["Year 1 Transcript.pdf"]
       }
     }
   },
@@ -1793,7 +1386,6 @@
   },
   "projectsSidebar": {
     "projectHub": "Project Hub",
-    "projectWorkspace": "Project Workspace",
     "projectOverview": "Project Overview",
     "overviewInsights": "Select a project to inspect its details",
     "openCaseStudy": "Open Case Study",
@@ -1805,7 +1397,6 @@
     "toolkitTitle": "Developer Toolkit",
     "searchPlaceholder": "Search technologies ...",
     "recentlyUsed": "Recently Used",
-    "categories": "Categories",
     "categoryNames": {
       "frontend": "Frontend",
       "backend": "Backend",
@@ -1856,8 +1447,7 @@
     "browser": "Browser",
     "screen": "Screen",
     "language": "Language",
-    "timezone": "Timezone",
-    "unavailable": "Unavailable"
+    "timezone": "Timezone"
   },
   "certificationsPage": {
     "title": "Certifications",

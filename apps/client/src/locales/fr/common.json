@@ -14,46 +14,27 @@
   },
   "dashboard": {
     "title": "Tableau de bord système",
-    "badge": "Centre de contrôle & Métriques",
-    "overview": "Aperçu",
-    "activity": "Activité",
-    "progress": "Progression & Objectifs",
     "statistics": "Statistiques",
     "quickActions": "Actions rapides",
     "systemHealth": "Santé du système",
-    "liveStatus": "Opérationnel",
     "lastUpdated": "Mis à jour",
     "refresh": "Actualiser",
-    "refreshData": "Actualiser les données",
     "refreshing": "Actualisation…",
-    "errorTitle": "Connexion télémétrique impossible",
-    "errorDesc": "Le serveur backend est temporairement injoignable. Affichage des métriques locales en cache.",
     "cachedWarning": "Le serveur backend est actuellement inaccessible. Affichage des données de secours en cache. La télémétrie en direct est indisponible.",
-    "retry": "Réessayer la connexion",
     "filterAll": "Tous",
     "filterProjects": "Projets",
     "filterCode": "Code",
     "filterSystem": "Système",
     "filterMilestones": "Jalons",
     "emptyActivity": "Aucune activité récente correspondant au filtre sélectionné.",
-    "activeSprint": "Sprint actif & Disponibilité",
-    "viewAllProjects": "Explorer les projets",
-    "viewAllSkills": "Explorer les compétences",
-    "viewCertifications": "Certifications",
-    "launchAI": "Assistant IA",
-    "openTerminal": "Ouvrir le terminal",
-    "contactMe": "Prendre contact",
-    "downloadResume": "Télécharger le CV",
     "techBreakdown": "Répartition de la pile technologique",
     "skillRadar": "Maîtrise par domaine",
-    "systemTelemetry": "Diagnostics Backend (NestJS)",
     "nodeVersion": "Moteur Node",
     "uptime": "Disponibilité",
     "latency": "Latence API",
     "memory": "Mémoire Heap",
     "dbStatus": "Base de données",
     "environment": "Environnement",
-    "operational": "Sain",
     "restrictedAccess": "Accès restreint",
     "adminDashboard": "Tableau de bord administrateur",
     "restrictedDesc": "Ce tableau de bord est accessible uniquement à l'administrateur. Connectez-vous depuis le terminal avec les identifiants configurés dans vos variables d'environnement.",
@@ -81,7 +62,6 @@
     "noVisitors": "Aucun visiteur enregistré pour le moment. Visitez le portfolio pour générer des données.",
     "device": "Appareil",
     "from": "depuis",
-    "homePage": "/ (Accueil)",
     "requestLog": "Journal des requêtes API",
     "liveEntries": "entrées · en direct",
     "noRequests": "Aucune requête enregistrée pour le moment. Visitez une page pour générer des données.",
@@ -124,25 +104,14 @@
       "technologies": "Technologies",
       "codeVolume": "Volume de code",
       "systemUptime": "Disponibilité système",
-      "linesOfCode": "Lignes de code",
-      "uniqueIps": "IPs uniques",
-      "thisWeek": "cette semaine",
-      "noErrors": "Aucune erreur",
-      "avgLatency": "latence moy.",
-      "thisQuarter": "ce trimestre",
-      "production": "Production",
-      "prototypes": "Prototypes",
-      "coreFrameworks": "Frameworks principaux",
       "acrossRepos": "Sur 16 dépôts",
       "backendOffline": "Backend hors-ligne",
-      "unavailable": "Indisponible",
-      "degraded": "Dégradé"
+      "unavailable": "Indisponible"
     }
   },
   "homepage": {
     "salutations": "Salutations",
     "workspaceInitialized": "Espace de travail initialisé",
-    "name": "AHMED YASSINE\nABBANE",
     "tagline": "Développeur Full Stack & Concepteur Graphique",
     "subtitle": "Créer des expériences numériques par le code et le design.",
     "welcomeTitle": "Bienvenue dans l'environnement de développement"
@@ -251,21 +220,11 @@
   },
   "skills": {
     "frontend": "Frontend",
-    "frontendList": "React, Next.js, TypeScript, Tailwind CSS",
     "backend": "Backend",
-    "backendList": "NestJS, Node.js, Express, JWT",
     "databases": "Bases de données",
-    "databasesList": "MongoDB, PostgreSQL, MySQL, Redis, Firebase",
     "design": "Design",
-    "designList": "Figma, Illustrator & Photoshop, After Effects & Premiere Pro, Blender",
     "devops": "DevOps & Outils",
-    "devopsList": "Docker & Kubernetes, GitHub Actions, Nginx, Vercel",
-    "apis": "APIs & Services",
-    "apisList": "OpenAI API, Cloudinary, Stripe, Resend",
-    "mobile": "Mobile & Bureau",
-    "mobileList": "React Native, Electron, PWA, Capacitor",
     "others": "Autres",
-    "othersList": "Git, npm, Postman, Jest",
     "totalTechnologies": "Nombre total de technologies",
     "primaryStack": "Stack principal",
     "primaryStackValue": "MERN + TypeScript",
@@ -273,26 +232,6 @@
     "currentFavoriteValue": "React",
     "latestAdded": "Récemment ajouté",
     "latestAddedValue": "OpenAI API"
-  },
-  "experience": {
-    "education": "Éducation",
-    "educationDesc": "Formation académique et parcours d'apprentissage",
-    "internships": "Stages",
-    "internshipsDesc": "Expérience de stage et détails associés"
-  },
-  "contact": {
-    "email": "Email",
-    "emailValue": "ahmedyassine.dev@gmail.com",
-    "linkedin": "LinkedIn",
-    "linkedinValue": "linkedin.com/in/abbane-ahmed-yassine",
-    "github": "GitHub",
-    "githubValue": "github.com/ahmedyacine2004",
-    "facebook": "Facebook",
-    "facebookValue": "facebook.com/ahmedyassineabbane",
-    "instagram": "Instagram",
-    "instagramValue": "instagram.com/ahmedyassine2004",
-    "tiktok": "TikTok",
-    "tiktokValue": "tiktok.com/@ahmedyassine2004"
   },
   "contactForm": {
     "name": "Nom",
@@ -304,16 +243,7 @@
     "message": "Message",
     "messagePlaceholder": "Parlez-moi de votre projet...",
     "sendButton": "Envoyer le message",
-    "sendingButton": "Envoi en cours...",
-    "successMessage": "Message envoyé avec succès !",
-    "errorMessage": "Échec de l'envoi du message. Veuillez réessayer.",
-    "validationErrors": {
-      "nameRequired": "Le nom est requis",
-      "emailRequired": "L'email est requis",
-      "emailInvalid": "Veuillez entrer une adresse email valide",
-      "subjectRequired": "Le sujet est requis",
-      "messageRequired": "Le message est requis"
-    }
+    "sendingButton": "Envoi en cours..."
   },
   "notFound": {
     "badge": "OUP ! QUELQUE CHOSE S'EST MAL PASSÉ",
@@ -329,8 +259,6 @@
   },
   "statusBar": {
     "openToOpportunities": "Ouvert aux opportunités.",
-    "english": "English",
-    "french": "Français",
     "light": "Clair",
     "dark": "Sombre",
     "sound": "Son",
@@ -370,32 +298,6 @@
     "updates": "Mises à jour",
     "noUpdates": "Aucune mise à jour dans cette catégorie."
   },
-  "notificationsData": [
-    {
-      "title": "Nouveau projet ajouté",
-      "message": "Un nouveau projet a été ajouté à la vitrine du portfolio."
-    },
-    {
-      "title": "Assistant IA disponible",
-      "message": "L'assistant IA du portfolio est maintenant disponible pour les questions et les informations sur les projets."
-    },
-    {
-      "title": "CV mis à jour",
-      "message": "Mon expérience, mes certifications et mes compétences les plus récentes ont été actualisées."
-    },
-    {
-      "title": "Compétences mises à jour",
-      "message": "De nouvelles compétences en frontend, backend et IA ont été ajoutées à la section des compétences."
-    },
-    {
-      "title": "Disponibilité freelance",
-      "message": "Ouvert aux opportunités freelance, conseil et collaboration de produits sélectionnées."
-    },
-    {
-      "title": "Mise à jour du portfolio",
-      "message": "Le portfolio a été actualisé avec des détails de projet améliorés et une navigation optimisée."
-    }
-  ],
   "commandPalette": {
     "goToHome": "Aller à Accueil / Portfolio",
     "goToHomeDesc": "Accédez à l'espace de travail principal du portfolio",
@@ -475,46 +377,13 @@
     "developerWisdom": "Sagesse du développeur"
   },
   "terminal": {
-    "startingPortfolio": "Démarrage de l'espace de travail du portfolio...",
-    "initializingVSCode": "✔ Initialisation de l'environnement VS Code",
-    "loadingComponents": "✔ Chargement des composants",
-    "connectingAI": "✔ Connexion de l'assistant IA",
     "workspaceReady": "✔ Espace de travail prêt",
-    "openingHome": "Ouverture de la page d'accueil...",
     "portfolioVersion": "Portfolio Workspace v3.0",
-    "welcomeBack": "Bon retour.",
     "exploreCommands": "Tapez \"portfolio help\" pour explorer les commandes disponibles.",
-    "openingAbout": "Ouverture de l'espace de travail À propos...",
-    "loaded": "Chargé",
-    "developerProfile": "✓ Profil développeur",
-    "metadata": "✓ Métadonnées",
-    "socialLinks": "✓ Liens sociaux",
-    "openingProjects": "Ouverture de l'espace de travail Projets...",
-    "projectsFound": "Projets trouvés : 18",
-    "featured": "En vedette",
-    "consultify": "• CONSULTIFY",
-    "portfolio": "• Portfolio Workspace",
-    "aiRecommendation": "• Moteur de recommandation IA",
-    "selectProject": "Sélectionnez un projet pour continuer.",
-    "openingSkills": "Ouverture de l'espace de travail Compétences...",
-    "indexedTechStack": "Pile technologique indexée :",
-    "skillsFrontend": "Frontend : React, Next.js, TypeScript, Tailwind CSS, Motion",
-    "skillsBackend": "Backend : NestJS, Node.js, Express, API REST"
-  },
-  "aiAssistant": {
-    "title": "Assistant IA",
-    "placeholder": "Posez-moi une question sur le portfolio...",
-    "welcome": "Bienvenue dans l'Assistant IA ! Posez-moi une question sur mes projets, mes compétences ou mon expérience.",
-    "summarize": "Résumer",
-    "summarizeDesc": "Mon expérience",
-    "tellMe": "Parlez-moi de",
-    "tellMeDesc": "Mes projets",
-    "generate": "Générer",
-    "generateDesc": "Un résumé rapide"
+    "portfolio": "• Portfolio Workspace"
   },
   "skillsPage": {
     "title": "Espace de travail technologique",
-    "subtitle": "Environnements de développement",
     "description": "Sélectionnez un environnement pour inspecter son espace de travail.",
     "workspaceSummary": "Résumé de l'espace de travail",
     "techDistribution": "Distribution technologique",
@@ -528,7 +397,6 @@
     "overviewTitle": "Explorer l'expérience",
     "overviewDescription": "Consultez les informations disponibles sur le parcours et les projets.",
     "openSection": "Voir les détails",
-    "milestones": "Jalons",
     "education": "Éducation",
     "educationDesc": "Parcours académique et détails des études.",
     "internships": "Stages",
@@ -806,10 +674,7 @@
       "projectsCompleted": "Documents académiques vérifiés",
       "milestonesCompleted": "Étapes terminées"
     },
-    "backToExperience": "Retour à l'expérience",
     "programLabel": "Programme",
-    "documentCaption": "Document justificatif",
-    "openDocument": "Ouvrir le document en taille réelle",
     "previewImage": "Prévisualiser l’image",
     "closePreview": "Fermer l’aperçu de l’image",
     "downloadDocument": "Télécharger le document",
@@ -904,278 +769,6 @@
         "description": "Le certificat du baccalauréat 2022 indique une note de 16.00 sur 20.",
         "imageAlt": "Certificat du baccalauréat algérien de 2022",
         "documentName": "Certificat du premier baccalauréat"
-      }
-    },
-    "items": {
-      "estin": {
-        "timelineYear": "Actuellement",
-        "timelineTitle": "Étudiant à l'ESTIN",
-        "timelineSubtitle": "Deuxième année classe préparatoire",
-        "bannerTitle": "Étudiant à l'ESTIN",
-        "bannerBadge": "En cours — 2025 →",
-        "bannerQuote": "\"L'ingénierie commence là où s'arrête le confort.\"",
-        "about": "Actuellement inscrit en deuxième année du cycle préparatoire à l'ESTIN (École Supérieure en Technologies de l'Information et du Numérique), l'une des meilleures écoles d'ingénieurs d'Algérie. Le programme est intensif et couvre les mathématiques avancées, la physique et les fondamentaux de l'informatique.",
-        "metrics": {
-          "institution": "Établissement",
-          "institutionValue": "ESTIN",
-          "institutionSub": "École d'ingénieurs",
-          "cycle": "Cycle",
-          "cycleValue": "2ème Année",
-          "cycleSub": "Préparatoire",
-          "started": "Début",
-          "startedValue": "2025",
-          "startedSub": "En cours",
-          "goal": "Objectif",
-          "goalValue": "Ingénieur",
-          "goalSub": "Diplôme"
-        },
-        "highlights": [
-          "Admis dans l'une des meilleures écoles d'ingénieurs d'Algérie après sélection rigoureuse",
-          "Programme intensif en mathématiques avancées, physique et fondamentaux informatiques",
-          "Solides bases théoriques pour la spécialisation en ingénierie",
-          "Adaptation réussie à un environnement académique très exigeant"
-        ],
-        "info": {
-          "levelLabel": "Niveau",
-          "levelValue": "Cycle Préparatoire",
-          "schoolLabel": "École",
-          "schoolValue": "ESTIN Béjaïa",
-          "locationLabel": "Lieu",
-          "locationValue": "Béjaïa, Algérie",
-          "focusLabel": "Focus",
-          "focusValue": "Maths · Physique · Info",
-          "statusLabel": "Statut",
-          "statusValue": "En cours",
-          "yearLabel": "Année",
-          "yearValue": "2ème Année Prépa",
-          "sinceLabel": "Depuis",
-          "sinceValue": "2025"
-        },
-        "docs": ["Certificat de scolarité"]
-      },
-      "bachelor": {
-        "timelineYear": "2025",
-        "timelineTitle": "Diplôme de Licence",
-        "timelineSubtitle": "Obtenu",
-        "bannerTitle": "Diplôme de Licence",
-        "bannerBadge": "Obtenu en 2025",
-        "bannerQuote": "\"La fin d'un voyage, le début de possibilités infinies.\"",
-        "about": "Obtention de ma Licence en Informatique à l'Université M'Hamed Bougara avec spécialisation en Développement Web et Infographie. Ce parcours de 4 ans a renforcé mes compétences en génie logiciel et conception de systèmes.",
-        "metrics": {
-          "institution": "Université",
-          "institutionValue": "M'Hamed Bougara",
-          "institutionSub": "Boumerdès",
-          "cycle": "Domaine",
-          "cycleValue": "Informatique",
-          "cycleSub": "Sciences",
-          "started": "Durée",
-          "startedValue": "2021–2025",
-          "startedSub": "4 Ans",
-          "goal": "Moyenne",
-          "goalValue": "14.31 / 20",
-          "goalSub": "Mention Bien"
-        },
-        "highlights": [
-          "Excellents résultats académiques dans les matières principales d'informatique",
-          "Réalisation de multiples projets pratiques et applications réelles",
-          "Spécialisation en Développement Web et Infographie",
-          "Solide expertise en développement full-stack et architecture système"
-        ],
-        "info": {
-          "levelLabel": "Diplôme",
-          "levelValue": "Licence",
-          "focusLabel": "Domaine",
-          "focusValue": "Informatique",
-          "specializationLabel": "Spécialisation",
-          "specializationValue": "Dev Web & Graphique",
-          "schoolLabel": "Établissement",
-          "schoolValue": "M'Hamed Bougara",
-          "locationLabel": "Lieu",
-          "locationValue": "Boumerdès, Algérie",
-          "statusLabel": "Statut",
-          "statusValue": "Obtenu",
-          "creditsLabel": "Crédits",
-          "creditsValue": "180 ECTS",
-          "graduatedLabel": "Diplômé",
-          "graduatedValue": "2025"
-        },
-        "docs": ["Attestation de réussite.pdf", "Relevé de notes.pdf", "Lettre de fin d'études.pdf"]
-      },
-      "fullstack-2024": {
-        "timelineYear": "2024",
-        "timelineTitle": "Spécialisation Génie Full Stack",
-        "timelineSubtitle": "4ème Année Finale",
-        "bannerTitle": "Ingénierie Full Stack",
-        "bannerBadge": "Spécialisation — 2024",
-        "bannerQuote": "\"Livre rapidement, apprends encore plus vite.\"",
-        "about": "Dernière année universitaire axée sur la spécialisation en ingénierie full-stack. Approfondissement des technologies web modernes : React, Next.js, Node.js, NestJS et bases de données.",
-        "metrics": {
-          "institution": "Stack",
-          "institutionValue": "Full Stack",
-          "institutionSub": "Dev Web",
-          "cycle": "Projets",
-          "cycleValue": "8+",
-          "cycleSub": "Réalisés",
-          "started": "Année",
-          "startedValue": "2024",
-          "startedSub": "4ème Année",
-          "goal": "Focus",
-          "goalValue": "React + NestJS",
-          "goalSub": "TypeScript"
-        },
-        "highlights": [
-          "Maîtrise de l'écosystème full-stack : React, Next.js, NestJS, MongoDB, PostgreSQL",
-          "Conception et déploiement de plusieurs applications web complètes",
-          "Première expérience de stage appliquant des compétences en entreprise",
-          "Compréhension approfondie de TypeScript, des API REST et de l'architecture propre"
-        ],
-        "info": {
-          "levelLabel": "Année",
-          "levelValue": "4ème Année (Finale)",
-          "focusLabel": "Spécialisation",
-          "focusValue": "Web Full Stack",
-          "stackLabel": "Stack Principale",
-          "stackValue": "React · NestJS",
-          "schoolLabel": "Établissement",
-          "schoolValue": "M'Hamed Bougara",
-          "statusLabel": "Statut",
-          "statusValue": "Terminé",
-          "periodLabel": "Période",
-          "periodValue": "Sep 2024 – Juin 2025"
-        },
-        "docs": ["Relevé 4ème Année.pdf", "Rapports de projets.pdf"]
-      },
-      "major-2023": {
-        "timelineYear": "2023",
-        "timelineTitle": "Cours Majeurs de Génie Logiciel",
-        "timelineSubtitle": "3ème Année",
-        "bannerTitle": "Majeure Génie Logiciel",
-        "bannerBadge": "Cours Majeurs — 2023",
-        "bannerQuote": "\"Conçois avant de coder. Réfléchis avant de taper.\"",
-        "about": "La troisième année a introduit le programme principal de génie logiciel — Design Patterns, Architecture Logicielle, Algorithmes Avancés et méthodes formelles.",
-        "metrics": {
-          "institution": "Focus",
-          "institutionValue": "Architecture",
-          "institutionSub": "Design Patterns",
-          "cycle": "Langages",
-          "cycleValue": "Java · C++",
-          "cycleSub": "Python",
-          "started": "Année",
-          "startedValue": "2023",
-          "startedSub": "3ème Année",
-          "goal": "Modules",
-          "goalValue": "12+",
-          "goalSub": "Unités Majeures"
-        },
-        "highlights": [
-          "Étude des design patterns classiques : Factory, Observer, Strategy, Singleton",
-          "Apprentissage des principes d'architecture logicielle et modélisation UML",
-          "Algorithmes avancés et analyse de complexité (programmation dynamique, graphes)",
-          "Réalisation d'un projet logiciel en équipe selon la méthode agile"
-        ],
-        "info": {
-          "levelLabel": "Année",
-          "levelValue": "3rd Year",
-          "focusLabel": "Focus",
-          "focusValue": "Génie Logiciel",
-          "languagesLabel": "Langages",
-          "languagesValue": "Java · C++ · Python",
-          "schoolLabel": "Établissement",
-          "schoolValue": "M'Hamed Bougara",
-          "statusLabel": "Statut",
-          "statusValue": "Terminé",
-          "periodLabel": "Période",
-          "periodValue": "Sep 2023 – Juin 2024"
-        },
-        "docs": ["Relevé 3ème Année.pdf", "Rapport de projet logiciel.pdf"]
-      },
-      "year2-2022": {
-        "timelineYear": "2022",
-        "timelineTitle": "Deuxième Année Universitaire",
-        "timelineSubtitle": "2ème Année",
-        "bannerTitle": "Deuxième Année Universitaire",
-        "bannerBadge": "Modules Fondamentaux — 2022",
-        "bannerQuote": "\"Chaque système étudié ajoute un nouvel objectif pour voir le monde.\"",
-        "about": "La deuxième année a approfondi la théorie informatique : Systèmes d'exploitation, Réseaux, Bases de données et programmation C avancée.",
-        "metrics": {
-          "institution": "Focus",
-          "institutionValue": "Systèmes",
-          "institutionSub": "Théorie Info",
-          "cycle": "Langages",
-          "cycleValue": "C / C++",
-          "cycleSub": "SQL",
-          "started": "Année",
-          "startedValue": "2022",
-          "startedSub": "2ème Année",
-          "goal": "Modules",
-          "goalValue": "10+",
-          "goalSub": "Unités Clés"
-        },
-        "highlights": [
-          "Maîtrise des concepts de systèmes d'exploitation : processus, threads, mémoire",
-          "Étude approfondie des réseaux informatiques (modèle TCP/IP, OSI, routage)",
-          "Apprentissage des bases de données relationnelles et du langage SQL",
-          "Développement d'une réflexion orientée systèmes en C et C++"
-        ],
-        "info": {
-          "levelLabel": "Année",
-          "levelValue": "2ème Année",
-          "focusLabel": "Focus",
-          "focusValue": "SE · Réseaux · BDD",
-          "languagesLabel": "Langages",
-          "languagesValue": "C · C++ · SQL",
-          "schoolLabel": "Établissement",
-          "schoolValue": "M'Hamed Bougara",
-          "statusLabel": "Statut",
-          "statusValue": "Terminé",
-          "periodLabel": "Période",
-          "periodValue": "Sep 2022 – Juin 2023"
-        },
-        "docs": ["Relevé 2ème Année.pdf"]
-      },
-      "year1-2021": {
-        "timelineYear": "2021",
-        "timelineTitle": "Début de Première Année",
-        "timelineSubtitle": "1ère Année",
-        "bannerTitle": "Première Année Universitaire",
-        "bannerBadge": "Fondations — 2021",
-        "bannerQuote": "\"Chaque expert a un jour été un débutant.\"",
-        "about": "La première année à l'Université M'Hamed Bougara a marqué le véritable début de mon parcours en Informatique. Introduction à la programmation en C, Mathématiques discrètes, Logique et Architecture des ordinateurs.",
-        "metrics": {
-          "institution": "Étape",
-          "institutionValue": "1ère Année",
-          "institutionSub": "Fondation",
-          "cycle": "Premier Langage",
-          "cycleValue": "C",
-          "cycleSub": "Programmation",
-          "started": "Année",
-          "startedValue": "2021",
-          "startedSub": "1ère Année",
-          "goal": "Modules",
-          "goalValue": "8+",
-          "goalSub": "Unités Clés"
-        },
-        "highlights": [
-          "Premiers pas en programmation avec le langage C — boucles, fonctions, pointeurs, tableaux",
-          "Bases mathématiques solides en mathématiques discrètes et logique formelle",
-          "Compréhension du fonctionnement matériel des ordinateurs via l'architecture",
-          "Première année validée avec succès, confirmant ma passion pour l'informatique"
-        ],
-        "info": {
-          "levelLabel": "Année",
-          "levelValue": "1ère Année",
-          "focusLabel": "Focus",
-          "focusValue": "Intro à l'Info",
-          "languagesLabel": "Langage",
-          "languagesValue": "Programmation C",
-          "schoolLabel": "Établissement",
-          "schoolValue": "M'Hamed Bougara",
-          "statusLabel": "Statut",
-          "statusValue": "Terminé",
-          "periodLabel": "Période",
-          "periodValue": "Sep 2021 – Juin 2022"
-        },
-        "docs": ["Relevé 1ère Année.pdf"]
       }
     }
   },
@@ -1797,7 +1390,6 @@
   },
   "projectsSidebar": {
     "projectHub": "Hub Projets",
-    "projectWorkspace": "Espace de travail projet",
     "projectOverview": "Aperçu du Projet",
     "overviewInsights": "Sélectionnez un projet pour voir ses détails",
     "openCaseStudy": "Ouvrir l'Étude de Cas",
@@ -1809,7 +1401,6 @@
     "toolkitTitle": "Boîte à Outils",
     "searchPlaceholder": "Rechercher des technologies ...",
     "recentlyUsed": "Récemment utilisé",
-    "categories": "Catégories",
     "categoryNames": {
       "frontend": "Frontend",
       "backend": "Backend",
@@ -1860,8 +1451,7 @@
     "browser": "Navigateur",
     "screen": "Écran",
     "language": "Langue",
-    "timezone": "Fuseau horaire",
-    "unavailable": "Indisponible"
+    "timezone": "Fuseau horaire"
   },
   "certificationsPage": {
     "title": "Certifications",

@@ -4,11 +4,11 @@ import Link from 'next/link';
 
 import {
   ArrowDown,
-  Award,
   BriefcaseBusiness,
   Code2,
   Download,
   GraduationCap,
+  Lock,
   MapPin,
 } from 'lucide-react';
 
@@ -19,8 +19,6 @@ import { SimpleMobileNav } from '@/components/home/simple-mobile-nav';
 import { SimpleAvatarCard } from '@/components/home/simple-avatar-card';
 import { SimpleSelectedWork } from '@/components/home/simple-selected-work';
 import { DetailsDialog, ParallaxSection } from '@/components/home/simple-portfolio-motion';
-import bachelorCertificate from '@/assets/images/experience/education/certificate.png';
-import { certifications } from '@/data/certifications';
 import somiphosCertificate from '@/assets/images/experience/internships/somiphos.jpg';
 import algerieTelecomCertificate from '@/assets/images/experience/internships/algerie-telecom.jpg';
 import algerieTelecomLogo from '@/assets/images/experience/internships/Logo_Algérie_Télécom.png';
@@ -55,7 +53,7 @@ const education: {
   focus: string;
   highlights: string[];
   skills: string[];
-  image?: StaticImageData;
+  image: string;
 }[] = [
   {
     period: '2026/27 · Current',
@@ -72,6 +70,7 @@ const education: {
       'Building foundations for the engineering cycle.',
     ],
     skills: ['Mathematics', 'Physics', 'Algorithms', 'Computer science fundamentals'],
+    image: '/timeline/07.jpg',
   },
   {
     period: '2025/26 · Completed',
@@ -87,6 +86,7 @@ const education: {
       'Annual average: 12.32/20.',
     ],
     skills: ['Mathematics', 'Physics', 'Computer science'],
+    image: '/timeline/06.jpg',
   },
   {
     period: '2024/25 · Completed',
@@ -102,7 +102,7 @@ const education: {
       'Recorded 180 cumulative ECTS credits.',
     ],
     skills: ['Informatics', 'Web development', 'Infographics'],
-    image: bachelorCertificate,
+    image: '/timeline/05.png',
   },
   {
     period: '2024 · Completed',
@@ -114,6 +114,7 @@ const education: {
     focus: 'Baccalaureate examination',
     highlights: ['Baccalaureate result: 17.80/20.'],
     skills: ['General studies'],
+    image: '/timeline/04.jpg',
   },
   {
     period: '2023/24 · Completed',
@@ -126,6 +127,7 @@ const education: {
     focus: 'Informatics · Web development · Infographics',
     highlights: ['Completed the 2023/24 academic year.', 'Annual average: 13.65/20.'],
     skills: ['Informatics', 'Web development', 'Infographics'],
+    image: '/timeline/03.png',
   },
   {
     period: '2022/23 · Completed',
@@ -138,6 +140,7 @@ const education: {
     focus: 'Informatics · Web development · Infographics',
     highlights: ['Completed the 2022/23 academic year.', 'Annual average: 13.20/20.'],
     skills: ['Informatics', 'Web development', 'Infographics'],
+    image: '/timeline/02.png',
   },
   {
     period: '2022 · Completed',
@@ -149,6 +152,7 @@ const education: {
     focus: 'Baccalaureate examination',
     highlights: ['Baccalaureate result: 16.00/20.'],
     skills: ['General studies'],
+    image: '/timeline/01.png',
   },
 ];
 
@@ -575,32 +579,29 @@ export default function SimplePortfolioPage() {
                       <p>
                         <span className="font-semibold text-foreground">Status:</span> {item.status}
                       </p>
-                      {item.image && (
+                      <div className="relative mt-2 h-72 w-full overflow-hidden rounded-[8px] border border-border">
                         <Image
                           src={item.image}
-                          alt="Bachelor degree certificate"
-                          className="mt-2 max-h-72 w-full rounded-[8px] border border-border object-contain"
+                          alt={`${item.title} academic record`}
+                          fill
+                          className="object-contain"
                           sizes="(max-width: 672px) 90vw, 600px"
                         />
-                      )}
+                      </div>
                     </DetailsDialog>
                   </div>
-                  {item.image && (
-                    <div className="mt-4 flex items-center gap-3 border-t border-border pt-3">
-                      <div className="relative h-10 w-16 overflow-hidden rounded-[2px] border border-border bg-white p-0.5">
-                        <Image
-                          src={item.image}
-                          alt="Bachelor degree certificate preview"
-                          fill
-                          className="object-contain p-0.5"
-                          sizes="64px"
-                        />
-                      </div>
-                      <span className="text-[10px] text-foreground-tertiary">
-                        Degree certificate
-                      </span>
+                  <div className="mt-4 flex items-center gap-3 border-t border-border pt-3">
+                    <div className="relative h-16 w-24 overflow-hidden rounded-[4px] border border-border bg-white p-0.5">
+                      <Image
+                        src={item.image}
+                        alt={`${item.title} academic record preview`}
+                        fill
+                        className="object-contain p-0.5"
+                        sizes="96px"
+                      />
                     </div>
-                  )}
+                    <span className="text-[10px] text-foreground-tertiary">Academic record</span>
+                  </div>
                 </article>
               ))}
             </div>
@@ -614,56 +615,37 @@ export default function SimplePortfolioPage() {
           <div className="mb-7 flex items-end justify-between gap-4">
             <div>
               <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
-                Learning, validated
+                Currently working toward certifications
               </p>
               <h2 className="font-beni text-4xl uppercase leading-none sm:text-5xl">
                 Certifications
               </h2>
             </div>
+            <Lock aria-hidden="true" className="size-6 text-muted-foreground" />
           </div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {certifications.map((certificate) => (
-              <article
-                key={certificate.title}
-                className="group flex gap-3 rounded-[8px] border border-border bg-card p-3 transition-colors hover:border-primary/40"
-              >
-                <div className="relative h-[76px] w-[104px] shrink-0 overflow-hidden rounded-[8px] border border-border bg-background">
-                  <Image
-                    src={certificate.image}
-                    alt={`${certificate.title} certificate`}
-                    fill
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    sizes="104px"
-                  />
-                </div>
-                <div className="min-w-0 self-center">
-                  <p className="text-[9px] font-semibold uppercase tracking-wider text-primary">
-                    {certificate.provider}
-                  </p>
-                  <h3 className="mt-1 font-sans text-xs font-semibold leading-4">
-                    {certificate.title}
-                  </h3>
-                  <p className="mt-1.5 text-[9px] text-foreground-tertiary">{certificate.issued}</p>
-                  <div className="mt-2">
-                    <DetailsDialog triggerLabel="View certificate" title={certificate.title}>
-                      <p className="font-semibold text-foreground">{certificate.provider}</p>
-                      <p>{certificate.issued}</p>
-                      <Image
-                        src={certificate.image}
-                        alt={`${certificate.title} certificate`}
-                        className="mt-2 max-h-80 w-full rounded-[8px] border border-border object-contain"
-                        sizes="(max-width: 672px) 90vw, 600px"
-                      />
-                    </DetailsDialog>
-                  </div>
-                </div>
-              </article>
-            ))}
+          <div
+            aria-describedby="simple-certifications-working-message"
+            aria-labelledby="simple-certifications-locked-title"
+            className="rounded-[8px] border border-border/60 bg-card p-8 text-center"
+            role="status"
+          >
+            <div className="mx-auto mb-3 flex size-11 items-center justify-center rounded-full bg-muted text-muted-foreground">
+              <Lock aria-hidden="true" className="size-5" />
+            </div>
+            <h3
+              id="simple-certifications-locked-title"
+              className="font-beni text-3xl font-bold leading-snug text-foreground"
+            >
+              Certifications locked
+            </h3>
+            <p
+              id="simple-certifications-working-message"
+              className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground"
+            >
+              I&apos;m currently working toward earning certifications. This section will be updated
+              when I have real credentials to share.
+            </p>
           </div>
-          <p className="mt-3 flex items-center gap-1.5 text-[10px] text-foreground-tertiary">
-            <Award className="size-3.5 text-primary" />
-            Credentials and issue dates are shown as listed in the portfolio certification records.
-          </p>
         </ParallaxSection>
 
         <ParallaxSection
