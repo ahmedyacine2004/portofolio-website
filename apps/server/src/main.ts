@@ -1,4 +1,5 @@
 import cookieParser from 'cookie-parser';
+import express from 'express';
 import helmet from 'helmet';
 
 import { ValidationPipe } from '@nestjs/common';
@@ -10,9 +11,10 @@ import { GlobalExceptionFilter } from './common/filters/global-exception.filter'
 import { setupSwagger } from './common/swagger/swagger.config';
 
 async function bootstrap(): Promise<void> {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule, { bodyParser: false });
 
   app.use(cookieParser());
+  app.use(express.json({ limit: '20mb' }));
 
   const configService = app.get(ConfigService);
 

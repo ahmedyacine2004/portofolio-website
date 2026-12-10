@@ -1,19 +1,10 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import {
-  Code2,
-  Globe,
-  MessageSquare,
-  Paperclip,
-  Send,
-  ThumbsDown,
-  ThumbsUp,
-  X,
-  Zap,
-} from 'lucide-react';
+import { Paperclip, Send, ThumbsDown, ThumbsUp, X, Zap } from 'lucide-react';
 import Image from 'next/image';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
+import ReactMarkdown from 'react-markdown';
 
 import RobotImage from '@/assets/images/ai-assistant/robot.png';
 import { useTranslation } from '@/hooks/use-translation';
@@ -24,9 +15,12 @@ interface ChatMessage {
   role: 'user' | 'assistant';
   text: string;
   time: string;
+  attachments?: AssistantAttachment[];
 }
 
 type MessageFeedback = 'like' | 'dislike';
+
+const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
 const getStoredPreference = (key: string, fallback: boolean) => {
   if (typeof window === 'undefined') return fallback;
@@ -44,15 +38,14 @@ const getStoredPreference = (key: string, fallback: boolean) => {
 export default function AIAssistantPage() {
   const { t } = useTranslation();
   const aiAssistantEnabled = getStoredPreference('aiAssistantEnabled', true);
-  const autoSuggest = getStoredPreference('autoSuggest', true);
   const contextAwareness = getStoredPreference('contextAwareness', true);
 
   const [inputMessage, setInputMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [activeContext, setActiveContext] = useState<'portfolio' | 'web' | 'code'>('portfolio');
   const [isAttachmentModalOpen, setIsAttachmentModalOpen] = useState(false);
   const [pendingPrompt, setPendingPrompt] = useState<string | null>(null);
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
+  const [attachmentError, setAttachmentError] = useState<string | null>(null);
   const [messageFeedback, setMessageFeedback] = useState<Record<string, MessageFeedback>>({});
   const [messages, setMessages] = useState<ChatMessage[]>(() => [
     {
@@ -62,33 +55,6 @@ export default function AIAssistantPage() {
       time: 'now',
     },
   ]);
-
-  const suggestionCards = useMemo(
-    () =>
-      autoSuggest
-        ? [
-            {
-              id: 'summarize',
-              title: t('aiAssistantPage.suggestions.summarize.title'),
-              subtitle: t('aiAssistantPage.suggestions.summarize.subtitle'),
-              icon: MessageSquare,
-            },
-            {
-              id: 'tell-me',
-              title: t('aiAssistantPage.suggestions.tellMe.title'),
-              subtitle: t('aiAssistantPage.suggestions.tellMe.subtitle'),
-              icon: MessageSquare,
-            },
-            {
-              id: 'generate',
-              title: t('aiAssistantPage.suggestions.generate.title'),
-              subtitle: t('aiAssistantPage.suggestions.generate.subtitle'),
-              icon: MessageSquare,
-            },
-          ]
-        : [],
-    [autoSuggest, t],
-  );
 
   const sendPrompt = async (prompt?: string, attachmentsToSend: AssistantAttachment[] = []) => {
     if (!aiAssistantEnabled) {
@@ -117,7 +83,13 @@ export default function AIAssistantPage() {
 
     setMessages((prev) => [
       ...prev,
-      { id: crypto.randomUUID(), role: 'user', text: userMessageText, time },
+      {
+        id: crypto.randomUUID(),
+        role: 'user',
+        text: userMessageText,
+        time,
+        attachments: attachmentsToSend,
+      },
     ]);
     setInputMessage('');
     setSelectedFiles([]);
@@ -168,7 +140,12 @@ export default function AIAssistantPage() {
 
               resolve({
                 name: file.name,
-                type: file.type.startsWith('image/') ? 'image' : 'text',
+                type: file.type.startsWith('image/')
+                  ? 'image'
+                  : file.type === 'application/pdf'
+                    ? 'document'
+                    : 'text',
+                mimeType: file.type || 'application/octet-stream',
                 data,
               });
             };
@@ -180,6 +157,7 @@ export default function AIAssistantPage() {
 
   const openAttachmentModal = (promptText?: string) => {
     setPendingPrompt(promptText ?? (inputMessage || null));
+    setAttachmentError(null);
     setIsAttachmentModalOpen(true);
   };
 
@@ -199,6 +177,30 @@ export default function AIAssistantPage() {
     const files = Array.from(event.target.files ?? []);
     if (files.length === 0) return;
 
+    const supportedTypes = [
+      'application/pdf',
+      'text/plain',
+      'text/markdown',
+      'text/csv',
+      'application/json',
+    ];
+    const hasUnsupportedFile = files.some(
+      (file) => !file.type.startsWith('image/') && !supportedTypes.includes(file.type),
+    );
+
+    if (hasUnsupportedFile) {
+      setAttachmentError(t('aiAssistantPage.fileTypeError'));
+      event.target.value = '';
+      return;
+    }
+
+    if (files.some((file) => file.size > MAX_FILE_SIZE)) {
+      setAttachmentError(t('aiAssistantPage.fileSizeError'));
+      event.target.value = '';
+      return;
+    }
+
+    setAttachmentError(null);
     setSelectedFiles(files);
     event.target.value = '';
   };
@@ -234,7 +236,7 @@ export default function AIAssistantPage() {
             <div className="mt-4 flex flex-col gap-2">
               <input
                 type="file"
-                multiple
+                accept=".pdf,.txt,.md,.csv,.json,image/*"
                 onChange={handleFileSelection}
                 className="font-inter w-full rounded-xs border border-border bg-muted/20 p-2 text-xs text-foreground file:mr-2 file:rounded-xs file:border-0 file:bg-primary file:px-2 file:py-1 file:text-[10px] file:font-bold file:text-primary-foreground"
               />
@@ -247,6 +249,12 @@ export default function AIAssistantPage() {
                     </div>
                   ))}
                 </div>
+              )}
+
+              {attachmentError && (
+                <p role="alert" className="font-inter text-xs text-destructive">
+                  {attachmentError}
+                </p>
               )}
             </div>
 
@@ -266,12 +274,16 @@ export default function AIAssistantPage() {
                 onClick={async () => {
                   if (selectedFiles.length === 0) return;
 
-                  const attachments = await convertFilesToAttachments(selectedFiles);
-                  const finalPrompt =
-                    pendingPrompt || inputMessage || 'Please review the attached file.';
-                  setPendingPrompt(null);
-                  setIsAttachmentModalOpen(false);
-                  await sendPrompt(finalPrompt, attachments);
+                  try {
+                    const attachments = await convertFilesToAttachments(selectedFiles);
+                    const finalPrompt =
+                      pendingPrompt || inputMessage || 'Please review the attached file.';
+                    setPendingPrompt(null);
+                    setIsAttachmentModalOpen(false);
+                    await sendPrompt(finalPrompt, attachments);
+                  } catch {
+                    setAttachmentError(t('aiAssistantPage.fileReadError'));
+                  }
                 }}
                 className="rounded-xs bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground disabled:cursor-not-allowed disabled:opacity-60"
                 disabled={selectedFiles.length === 0 || isLoading}
@@ -328,39 +340,6 @@ export default function AIAssistantPage() {
             </div>
           </motion.div>
 
-          {/* Suggestion Cards */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: 0.05 }}
-            className="grid grid-cols-3 gap-2.5 shrink-0 p-0.5"
-          >
-            {suggestionCards.map((card) => {
-              const Icon = card.icon;
-              return (
-                <button
-                  suppressHydrationWarning
-                  key={card.id}
-                  type="button"
-                  onClick={() => openAttachmentModal(`${card.title} ${card.subtitle}`)}
-                  className="flex items-center gap-2.5 p-2.5 rounded-xs bg-background shadow-gray-300 dark:shadow-[0_0_5px_rgba(255,255,255,0.015)] hover:shadow-md transition-all group cursor-pointer text-left"
-                >
-                  <div className="size-7 rounded-xs bg-primary/10 flex items-center justify-center text-primary group-hover:scale-105 transition-transform shrink-0">
-                    <Icon className="size-3.5" />
-                  </div>
-                  <div className="min-w-0">
-                    <h2 className="font-inter text-[11px] font-bold text-foreground leading-tight truncate">
-                      {card.title}
-                    </h2>
-                    <p className="font-inter text-[9px] text-muted-foreground truncate mt-0.5">
-                      {card.subtitle}
-                    </p>
-                  </div>
-                </button>
-              );
-            })}
-          </motion.div>
-
           {/* Chat Workspace Area */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -369,11 +348,25 @@ export default function AIAssistantPage() {
             className="flex-1 min-h-[260px] flex flex-col justify-between rounded-sm bg-background p-3 shadow-gray-300 dark:shadow-[0_0_5px_rgba(255,255,255,0.015)]"
           >
             {/* Scrollable Message History */}
-            <div className="flex-1 overflow-y-auto space-y-3 p-1.5 scrollbar-none lg:max-h-[220px]">
+            <div className="flex-1 min-h-0 overflow-y-auto space-y-3 p-1.5 scrollbar-none">
               {messages.map((message) =>
                 message.role === 'user' ? (
                   <div key={message.id} className="flex flex-col items-end gap-0.5">
-                    <div className="font-inter rounded-xs bg-primary text-primary-foreground px-3 py-1.5 text-[11px] font-medium max-w-xs shadow-xs whitespace-pre-wrap break-words">
+                    <div className="font-inter rounded-xs bg-primary text-primary-foreground px-3 py-1.5 text-[11px] font-medium max-w-xs shadow-xs break-words">
+                      {message.attachments
+                        ?.filter((attachment) => attachment.type === 'image' && attachment.data)
+                        .map((attachment, index) => (
+                          <Image
+                            key={`${attachment.name ?? 'image'}-${index}`}
+                            src={`data:${attachment.mimeType ?? 'image/jpeg'};base64,${attachment.data}`}
+                            alt={attachment.name ?? 'Attached image'}
+                            width={220}
+                            height={140}
+                            sizes="220px"
+                            unoptimized
+                            className="mb-2 max-h-36 w-full rounded-xs object-contain"
+                          />
+                        ))}
                       {message.text}
                     </div>
                     <span className="font-inter text-[9px] text-muted-foreground px-1">
@@ -388,8 +381,8 @@ export default function AIAssistantPage() {
 
                     <div className="flex-1 space-y-1.5 min-w-0">
                       <div className="rounded-xs bg-muted/40 p-3 shadow-gray-300 dark:shadow-[0_0_5px_rgba(255,255,255,0.015)] space-y-2">
-                        <div className="font-inter text-[11px] text-foreground whitespace-pre-wrap break-words">
-                          {message.text}
+                        <div className="font-inter text-[11px] text-foreground break-words [&_blockquote]:border-l-2 [&_blockquote]:border-primary/50 [&_blockquote]:pl-3 [&_blockquote]:text-muted-foreground [&_h1]:mb-2 [&_h1]:font-inter [&_h1]:text-base [&_h1]:font-bold [&_h2]:mb-2 [&_h2]:font-inter [&_h2]:text-sm [&_h2]:font-bold [&_h3]:mb-1 [&_h3]:font-inter [&_h3]:font-bold [&_h4]:font-inter [&_h4]:font-bold [&_h5]:font-inter [&_h5]:font-bold [&_h6]:font-inter [&_h6]:font-bold [&_li]:ml-4 [&_li]:list-disc [&_ol_li]:list-decimal [&_p]:mb-2 [&_p:last-child]:mb-0 [&_strong]:font-bold [&_ul]:mb-2">
+                          <ReactMarkdown>{message.text}</ReactMarkdown>
                         </div>
                       </div>
 
@@ -475,58 +468,7 @@ export default function AIAssistantPage() {
                   className="font-inter w-full bg-transparent text-[11px] text-foreground placeholder:text-muted-foreground focus:outline-none px-1"
                 />
 
-                <div className="flex items-center justify-between flex-wrap gap-1.5 pt-1.5">
-                  <div className="flex items-center gap-1 flex-wrap">
-                    <button
-                      suppressHydrationWarning
-                      type="button"
-                      aria-pressed={activeContext === 'portfolio'}
-                      onClick={() => {
-                        setActiveContext('portfolio');
-                        void sendPrompt('Tell me about Ahmed Yassine Abbane and his portfolio.');
-                      }}
-                      className={`font-inter px-2 py-0.5 rounded-xs bg-background text-[9px] font-medium text-foreground hover:bg-muted transition-colors shadow-gray-300 dark:shadow-[0_0_5px_rgba(255,255,255,0.015)] cursor-pointer ${
-                        activeContext === 'portfolio' ? 'ring-1 ring-primary/80' : ''
-                      }`}
-                    >
-                      {t('aiAssistantPage.portfolioContext')}
-                    </button>
-                    <button
-                      suppressHydrationWarning
-                      type="button"
-                      aria-pressed={activeContext === 'web'}
-                      onClick={() => {
-                        setActiveContext('web');
-                        void sendPrompt(
-                          'What are the latest trends in AI and modern web development?',
-                        );
-                      }}
-                      className={`font-inter px-2 py-0.5 rounded-xs bg-background text-[9px] font-medium text-foreground hover:bg-muted transition-colors shadow-gray-300 dark:shadow-[0_0_5px_rgba(255,255,255,0.015)] flex items-center gap-1 cursor-pointer ${
-                        activeContext === 'web' ? 'ring-1 ring-primary/80' : ''
-                      }`}
-                    >
-                      <Globe className="size-2.5 text-muted-foreground" />
-                      <span>{t('aiAssistantPage.webSearch')}</span>
-                    </button>
-                    <button
-                      suppressHydrationWarning
-                      type="button"
-                      aria-pressed={activeContext === 'code'}
-                      onClick={() => {
-                        setActiveContext('code');
-                        void sendPrompt(
-                          'Explain best practices for clean frontend architecture and TypeScript code.',
-                        );
-                      }}
-                      className={`font-inter px-2 py-0.5 rounded-xs bg-background text-[9px] font-medium text-foreground hover:bg-muted transition-colors shadow-gray-300 dark:shadow-[0_0_5px_rgba(255,255,255,0.015)] flex items-center gap-1 cursor-pointer ${
-                        activeContext === 'code' ? 'ring-1 ring-primary/80' : ''
-                      }`}
-                    >
-                      <Code2 className="size-2.5 text-muted-foreground" />
-                      <span>{t('aiAssistantPage.codeInsights')}</span>
-                    </button>
-                  </div>
-
+                <div className="flex items-center justify-end flex-wrap gap-1.5 pt-1.5">
                   <div className="flex items-center gap-1.5">
                     <button
                       suppressHydrationWarning

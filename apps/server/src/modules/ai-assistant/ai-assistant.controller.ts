@@ -2,9 +2,11 @@ import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
 import { Type } from 'class-transformer';
 import {
   IsArray,
+  IsIn,
   IsNotEmpty,
   IsOptional,
   IsString,
+  MaxLength,
   ValidateNested,
 } from 'class-validator';
 
@@ -13,7 +15,8 @@ import { AIAssistantService } from './ai-assistant.service';
 class AssistantAttachmentDto {
   @IsOptional()
   @IsString()
-  type?: 'image' | 'text';
+  @IsIn(['image', 'text', 'document'])
+  type?: 'image' | 'text' | 'document';
 
   @IsOptional()
   @IsString()
@@ -25,6 +28,11 @@ class AssistantAttachmentDto {
 
   @IsOptional()
   @IsString()
+  mimeType?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(14 * 1024 * 1024)
   data?: string;
 }
 
@@ -57,48 +65,13 @@ export class AIAssistantController {
       };
     }
 
-    const attachmentSummary = (body.attachments ?? [])
-      .map((attachment) => {
-        if (!attachment?.name) {
-          return null;
-        }
-
-        if (attachment?.type === 'image') {
-          return `${attachment.name} (image attachment)`;
-        }
-
-        if (attachment?.type === 'text' || attachment?.data) {
-          try {
-            const rawData = attachment.data ?? '';
-            const decodedText = rawData
-              ? Buffer.from(rawData, 'base64')
-                  .toString('utf-8')
-                  .replace(/\s+/g, ' ')
-                  .trim()
-              : '';
-
-            if (decodedText) {
-              return `${attachment.name} (text attachment: ${decodedText.slice(0, 500)})`;
-            }
-
-            return `${attachment.name} (text attachment)`;
-          } catch {
-            return `${attachment.name} (text attachment)`;
-          }
-        }
-
-        return `${attachment.name} attachment`;
-      })
-      .filter(Boolean)
-      .join(', ');
-
     return {
       success: true,
       message: 'Assistant answer generated successfully',
       data: {
         reply: await this.aiAssistantService.generateAnswer(
           message,
-          attachmentSummary,
+          body.attachments ?? [],
         ),
         timestamp: new Date().toISOString(),
       },

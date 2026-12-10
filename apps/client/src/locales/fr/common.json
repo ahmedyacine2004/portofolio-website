@@ -1469,28 +1469,14 @@
     "attachFileDesc": "Sélectionnez un fichier à envoyer avec votre message.",
     "cancel": "Annuler",
     "sendWithFile": "Envoyer avec fichier",
+    "fileTypeError": "Seuls les fichiers PDF, image, texte, CSV, Markdown et JSON sont pris en charge.",
+    "fileSizeError": "Chaque fichier doit faire au maximum 10 Mo.",
+    "fileReadError": "Le fichier sélectionné n'a pas pu être lu. Veuillez réessayer.",
     "thinking": "Réflexion en cours...",
     "inputPlaceholder": "Posez-moi n'importe quelle question sur le portfolio d'Ahmed Yassine Abbane...",
-    "portfolioContext": "Contexte Portfolio",
-    "webSearch": "Recherche Web",
-    "codeInsights": "Analyse Code",
     "disabledMessage": "L'assistant IA est actuellement désactivé dans les paramètres.",
     "unavailableMessage": "L'assistant est temporairement indisponible. Veuillez réessayer dans un moment.",
     "noAnswerMessage": "Je n'ai pas pu générer une réponse pour le moment.",
-    "suggestions": {
-      "summarize": {
-        "title": "Résumer",
-        "subtitle": "Son expérience"
-      },
-      "tellMe": {
-        "title": "Parlez-moi de",
-        "subtitle": "Ses projets"
-      },
-      "generate": {
-        "title": "Générer",
-        "subtitle": "Lettre de motivation"
-      }
-    },
     "ariaLike": "J'aime cette réponse",
     "ariaDislike": "Je n'aime pas cette réponse"
   },

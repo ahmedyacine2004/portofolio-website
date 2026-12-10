@@ -1,5 +1,13 @@
 import { Injectable } from '@nestjs/common';
 
+export interface AssistantAttachment {
+  type?: 'image' | 'text' | 'document';
+  name?: string;
+  url?: string;
+  mimeType?: string;
+  data?: string;
+}
+
 @Injectable()
 export class AIAssistantService {
   private readonly portfolioContext = {
@@ -125,33 +133,125 @@ export class AIAssistantService {
     return portfolioKeywords.some((keyword) => q.includes(keyword));
   }
 
+  private decodeTextAttachment(attachment: AssistantAttachment): string {
+    if (!attachment.data) {
+      return '';
+    }
+
+    return Buffer.from(attachment.data, 'base64')
+      .toString('utf-8')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  private buildAttachmentSummary(attachments: AssistantAttachment[]): string {
+    return attachments
+      .map((attachment) => {
+        const name = attachment.name ?? 'attachment';
+
+        if (attachment.type === 'image') {
+          return `${name} (image attachment)`;
+        }
+
+        if (attachment.type === 'document') {
+          return `${name} (PDF document attachment)`;
+        }
+
+        const decodedText = this.decodeTextAttachment(attachment);
+        return decodedText
+          ? `${name} (text attachment: ${decodedText.slice(0, 500)})`
+          : `${name} (text attachment)`;
+      })
+      .join(', ');
+  }
+
+  private buildGeminiParts(
+    message: string,
+    attachments: AssistantAttachment[],
+  ): Array<
+    | { text: string }
+    | {
+        inline_data: {
+          mime_type: string;
+          data: string;
+        };
+      }
+  > {
+    const parts: Array<
+      | { text: string }
+      | {
+          inline_data: {
+            mime_type: string;
+            data: string;
+          };
+        }
+    > = [
+      {
+        text: `You are a general-purpose AI assistant. Answer the user's question using the attached files when provided. If the user asks about Ahmed Yassine Abbane or his portfolio, do not answer from general knowledge; redirect them to the portfolio assistant. Keep the answer conversational, concise, and factual.\n\nUSER QUESTION: ${message}`,
+      },
+    ];
+
+    for (const attachment of attachments) {
+      const mimeType =
+        attachment.mimeType ??
+        (attachment.type === 'image' ? 'image/jpeg' : 'application/pdf');
+
+      if (
+        attachment.data &&
+        (attachment.type === 'image' || attachment.type === 'document')
+      ) {
+        parts.push({
+          inline_data: {
+            mime_type: mimeType,
+            data: attachment.data,
+          },
+        });
+        continue;
+      }
+
+      const decodedText = this.decodeTextAttachment(attachment);
+      if (decodedText) {
+        parts.push({
+          text: `ATTACHED FILE "${attachment.name ?? 'attachment'}":\n${decodedText}`,
+        });
+      }
+    }
+
+    return parts;
+  }
+
   private async tryExternalLLM(
     message: string,
-    attachmentSummary: string,
+    attachments: AssistantAttachment[],
   ): Promise<string | null> {
     const provider = (process.env.AI_PROVIDER ?? 'groq').toLowerCase();
     const groqKey = process.env.GROQ_API_KEY;
     const geminiKey = process.env.GEMINI_API_KEY;
+    const hasMultimodalAttachment = attachments.some(
+      (attachment) =>
+        attachment.type === 'image' ||
+        attachment.type === 'document' ||
+        attachment.mimeType?.startsWith('image/') ||
+        attachment.mimeType === 'application/pdf',
+    );
+    const selectedProvider =
+      hasMultimodalAttachment && geminiKey ? 'gemini' : provider;
 
-    if (provider === 'groq' && !groqKey) {
+    if (selectedProvider === 'groq' && !groqKey) {
       return null;
     }
 
-    if (provider === 'gemini' && !geminiKey) {
+    if (selectedProvider === 'gemini' && !geminiKey) {
       return null;
     }
 
     try {
       const requestBody =
-        provider === 'gemini'
+        selectedProvider === 'gemini'
           ? {
               contents: [
                 {
-                  parts: [
-                    {
-                      text: `You are a general-purpose AI assistant. Respond naturally and briefly. If the user asks about Ahmed Yassine Abbane or his portfolio, do not answer from general knowledge; politely redirect them to his portfolio and say you are the portfolio AI assistant. If the user asks casual or off-topic questions, answer normally and say you are an AI agent. Keep it conversational, human, concise, and factual.\n\nUSER QUESTION: ${message}\nATTACHMENTS: ${attachmentSummary || 'none'}`,
-                    },
-                  ],
+                  parts: this.buildGeminiParts(message, attachments),
                 },
               ],
             }
@@ -165,21 +265,21 @@ export class AIAssistantService {
                 },
                 {
                   role: 'user',
-                  content: `QUESTION: ${message}\nATTACHMENTS: ${attachmentSummary || 'none'}`,
+                  content: `QUESTION: ${message}\nATTACHMENTS: ${this.buildAttachmentSummary(attachments) || 'none'}`,
                 },
               ],
               temperature: 0.7,
             };
 
       const response = await fetch(
-        provider === 'gemini'
+        selectedProvider === 'gemini'
           ? `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${geminiKey}`
           : 'https://api.groq.com/openai/v1/chat/completions',
         {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            ...(provider === 'groq'
+            ...(selectedProvider === 'groq'
               ? { Authorization: `Bearer ${groqKey}` }
               : {}),
           },
@@ -193,7 +293,7 @@ export class AIAssistantService {
 
       const data = await response.json();
 
-      if (provider === 'gemini') {
+      if (selectedProvider === 'gemini') {
         const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
         return typeof text === 'string' && text.trim() ? text.trim() : null;
       }
@@ -280,9 +380,10 @@ export class AIAssistantService {
 
   async generateAnswer(
     message: string,
-    attachmentSummary = '',
+    attachments: AssistantAttachment[] = [],
   ): Promise<string> {
     const normalizedQuestion = this.withTyposHandled(message);
+    const attachmentSummary = this.buildAttachmentSummary(attachments);
 
     if (this.isPortfolioQuestion(normalizedQuestion)) {
       return this.generateLocalAnswer(normalizedQuestion, attachmentSummary);
@@ -290,7 +391,7 @@ export class AIAssistantService {
 
     const externalAnswer = await this.tryExternalLLM(
       normalizedQuestion,
-      attachmentSummary,
+      attachments,
     );
     if (externalAnswer) {
       return externalAnswer;

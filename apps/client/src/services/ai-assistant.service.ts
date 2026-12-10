@@ -1,7 +1,8 @@
 export interface AssistantAttachment {
-  type?: 'image' | 'text';
+  type?: 'image' | 'text' | 'document';
   name?: string;
   url?: string;
+  mimeType?: string;
   data?: string;
 }
 

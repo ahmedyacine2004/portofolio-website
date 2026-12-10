@@ -1465,28 +1465,14 @@
     "attachFileDesc": "Select a file to send with your message.",
     "cancel": "Cancel",
     "sendWithFile": "Send with file",
+    "fileTypeError": "Only PDF, image, text, CSV, Markdown, and JSON files are supported.",
+    "fileSizeError": "Each file must be 10 MB or smaller.",
+    "fileReadError": "The selected file could not be read. Please try again.",
     "thinking": "Thinking...",
     "inputPlaceholder": "Ask me anything about Ahmed Yassine Abbane's portfolio...",
-    "portfolioContext": "Portfolio Context",
-    "webSearch": "Web Search",
-    "codeInsights": "Code Insights",
     "disabledMessage": "The AI assistant is currently disabled in settings.",
     "unavailableMessage": "The assistant is temporarily unavailable. Please try again in a moment.",
     "noAnswerMessage": "I could not generate an answer right now.",
-    "suggestions": {
-      "summarize": {
-        "title": "Summarize",
-        "subtitle": "His experience"
-      },
-      "tellMe": {
-        "title": "Tell me about",
-        "subtitle": "His projects"
-      },
-      "generate": {
-        "title": "Generate",
-        "subtitle": "Cover letter"
-      }
-    },
     "ariaLike": "Like this response",
     "ariaDislike": "Dislike this response"
   },

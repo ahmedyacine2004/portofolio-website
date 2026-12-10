@@ -96,11 +96,68 @@ describe('AIAssistantService', () => {
     expect(response.success).toBe(true);
     expect(generateAnswer).toHaveBeenCalledWith(
       'Review my resume and tell me what stands out most.',
-      expect.stringContaining('courses.txt'),
+      [
+        expect.objectContaining({
+          name: 'courses.txt',
+          type: 'text',
+          data: expect.any(String),
+        }),
+      ],
     );
-    expect(generateAnswer).toHaveBeenCalledWith(
-      'Review my resume and tell me what stands out most.',
-      expect.stringContaining('React'),
-    );
+  });
+
+  it('should send image and PDF attachment bytes to Gemini', async () => {
+    const fetchMock = jest.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        candidates: [
+          {
+            content: {
+              parts: [{ text: 'I read the attached files.' }],
+            },
+          },
+        ],
+      }),
+    });
+
+    global.fetch = fetchMock as typeof fetch;
+
+    const answer = await service.generateAnswer('Summarize these files.', [
+      {
+        type: 'image',
+        name: 'design.png',
+        mimeType: 'image/png',
+        data: 'iVBORw0KGgo=',
+      },
+      {
+        type: 'document',
+        name: 'resume.pdf',
+        mimeType: 'application/pdf',
+        data: 'JVBERi0xLjQ=',
+      },
+    ]);
+
+    expect(answer).toBe('I read the attached files.');
+    const request = fetchMock.mock.calls[0]?.[1];
+    const requestBody = JSON.parse(request.body as string) as {
+      contents: Array<{
+        parts: Array<{
+          inline_data?: { mime_type: string; data: string };
+        }>;
+      }>;
+    };
+
+    expect(requestBody.contents[0]?.parts).toContainEqual({
+      inline_data: {
+        mime_type: 'image/png',
+        data: 'iVBORw0KGgo=',
+      },
+    });
+    expect(requestBody.contents[0]?.parts).toContainEqual({
+      inline_data: {
+        mime_type: 'application/pdf',
+        data: 'JVBERi0xLjQ=',
+      },
+    });
   });
 });
