@@ -381,7 +381,7 @@ export default function AIAssistantPage() {
 
                     <div className="flex-1 space-y-1.5 min-w-0">
                       <div className="rounded-xs bg-muted/40 p-3 shadow-gray-300 dark:shadow-[0_0_5px_rgba(255,255,255,0.015)] space-y-2">
-                        <div className="font-inter text-[11px] text-foreground break-words [&_blockquote]:border-l-2 [&_blockquote]:border-primary/50 [&_blockquote]:pl-3 [&_blockquote]:text-muted-foreground [&_h1]:mb-2 [&_h1]:font-inter [&_h1]:text-base [&_h1]:font-bold [&_h2]:mb-2 [&_h2]:font-inter [&_h2]:text-sm [&_h2]:font-bold [&_h3]:mb-1 [&_h3]:font-inter [&_h3]:font-bold [&_h4]:font-inter [&_h4]:font-bold [&_h5]:font-inter [&_h5]:font-bold [&_h6]:font-inter [&_h6]:font-bold [&_li]:ml-4 [&_li]:list-disc [&_ol_li]:list-decimal [&_p]:mb-2 [&_p:last-child]:mb-0 [&_strong]:font-bold [&_ul]:mb-2">
+                        <div className="ai-assistant-markdown text-[11px] text-foreground break-words [&_blockquote]:border-l-2 [&_blockquote]:border-primary/50 [&_blockquote]:pl-3 [&_blockquote]:text-muted-foreground [&_h1]:mb-2 [&_h1]:text-base [&_h1]:font-bold [&_h2]:mb-2 [&_h2]:text-sm [&_h2]:font-bold [&_h3]:mb-1 [&_h3]:font-bold [&_h4]:font-bold [&_h5]:font-bold [&_h6]:font-bold [&_li]:ml-4 [&_li]:list-disc [&_ol_li]:list-decimal [&_p]:mb-2 [&_p:last-child]:mb-0 [&_strong]:font-bold [&_ul]:mb-2">
                           <ReactMarkdown>{message.text}</ReactMarkdown>
                         </div>
                       </div>
