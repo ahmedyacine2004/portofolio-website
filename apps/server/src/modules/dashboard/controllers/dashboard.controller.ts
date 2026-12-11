@@ -1,12 +1,20 @@
 import {
+  BadRequestException,
+  Body,
   Controller,
   Get,
+  HttpCode,
+  HttpStatus,
+  Post,
   Query,
   Req,
   UnauthorizedException,
 } from '@nestjs/common';
 import type { Request } from 'express';
-import { DashboardActivityQueryDto } from '../dto/dashboard.dto';
+import {
+  DashboardActivityQueryDto,
+  TrackPortfolioEventDto,
+} from '../dto/dashboard.dto';
 import { DashboardService } from '../services/dashboard.service';
 
 @Controller('api/dashboard')
@@ -15,6 +23,56 @@ export class DashboardController {
 
   private isAdminSession(req: Request): boolean {
     return req.cookies?.admin_session === 'authenticated';
+  }
+
+  private getRawIp(req: Request): string {
+    const forwarded = req.headers['x-forwarded-for'];
+    return (
+      (Array.isArray(forwarded)
+        ? forwarded[0]
+        : forwarded?.split(',')[0]?.trim()) ??
+      req.socket.remoteAddress ??
+      '0.0.0.0'
+    );
+  }
+
+  @Post('track')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  trackPortfolioEvent(
+    @Req() req: Request,
+    @Body() event: TrackPortfolioEventDto,
+  ): void {
+    const common = {
+      ip: this.getRawIp(req),
+      page: event.page,
+      sessionId: event.sessionId,
+      userAgent: req.headers['user-agent'] ?? '',
+    };
+
+    if (event.eventType === 'page_view') {
+      this.dashboardService.trackPageView({
+        ...common,
+        referrer: event.referrer ?? '',
+      });
+      return;
+    }
+
+    if (
+      !event.metricName ||
+      event.metricValue === undefined ||
+      !event.metricRating ||
+      !event.navigationType
+    ) {
+      throw new BadRequestException('Web vital fields are required');
+    }
+
+    this.dashboardService.trackWebVital({
+      ...common,
+      metricName: event.metricName,
+      metricValue: event.metricValue,
+      metricRating: event.metricRating,
+      navigationType: event.navigationType,
+    });
   }
 
   @Get('summary')

@@ -3,6 +3,8 @@ import { join, resolve } from 'path';
 import { randomUUID } from 'crypto';
 
 import { Injectable } from '@nestjs/common';
+import { InjectConnection } from '@nestjs/mongoose';
+import type { Connection } from 'mongoose';
 import type {
   AnalyticsSummary,
   ApiRequestLog,
@@ -14,11 +16,13 @@ import type {
   GoalProgressItem,
   HourlyStat,
   PageViewStat,
+  PublicVisitorLog,
   ReferrerStat,
   SessionRecord,
   SessionStats,
   SystemHealthStatus,
   VisitorLog,
+  WebVitalRecord,
 } from '../interfaces/dashboard.interface';
 
 // ─── Circular Buffer ──────────────────────────────────────────────────────────
@@ -139,6 +143,8 @@ function startOfWeek(ts: number): number {
 
 @Injectable()
 export class DashboardService {
+  constructor(@InjectConnection() private readonly connection: Connection) {}
+
   private readonly startTime = Date.now();
   private readonly workspaceRoot = resolve(process.cwd(), '..', '..');
   private readonly clientDataRoot = join(
@@ -154,6 +160,7 @@ export class DashboardService {
   // ─── Telemetry stores ───────────────────────────────────────────────────
   private readonly visitorBuffer = new CircularBuffer<VisitorLog>(500);
   private readonly requestBuffer = new CircularBuffer<ApiRequestLog>(1000);
+  private readonly webVitalBuffer = new CircularBuffer<WebVitalRecord>(1000);
   private readonly sessions = new Map<string, SessionRecord>();
 
   // ─── Filesystem helpers ─────────────────────────────────────────────────
@@ -274,17 +281,48 @@ export class DashboardService {
     }
   }
 
+  trackPageView(opts: {
+    ip: string;
+    page: string;
+    referrer: string;
+    userAgent: string;
+    sessionId: string;
+  }): void {
+    this.trackVisitor(opts);
+  }
+
+  trackWebVital(opts: {
+    page: string;
+    sessionId: string;
+    metricName: WebVitalRecord['metricName'];
+    metricValue: number;
+    metricRating: WebVitalRecord['metricRating'];
+    navigationType: string;
+  }): void {
+    this.webVitalBuffer.push({
+      id: randomUUID(),
+      page: opts.page,
+      metricName: opts.metricName,
+      metricValue: opts.metricValue,
+      metricRating: opts.metricRating,
+      navigationType: opts.navigationType,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
   private trackVisitor(opts: {
     ip: string;
     page: string;
     referrer: string;
     userAgent: string;
+    sessionId?: string;
   }): void {
     const now = Date.now();
     const deviceLabel = parseDeviceLabel(opts.userAgent);
 
     // Session key: ip + ua fingerprint
-    const sessionKey = `${opts.ip}::${opts.userAgent.slice(0, 60)}`;
+    const sessionKey =
+      opts.sessionId ?? `${opts.ip}::${opts.userAgent.slice(0, 60)}`;
 
     const existing = this.sessions.get(sessionKey);
     if (existing) {
@@ -292,7 +330,7 @@ export class DashboardService {
       existing.pageCount += 1;
     } else {
       this.sessions.set(sessionKey, {
-        sessionId: randomUUID(),
+        sessionId: opts.sessionId ?? randomUUID(),
         ip: opts.ip,
         userAgent: opts.userAgent,
         deviceLabel,
@@ -327,13 +365,14 @@ export class DashboardService {
     this.visitorBuffer.push(visitor);
   }
 
-  getVisitorLogs(limit = 50): VisitorLog[] {
+  getVisitorLogs(limit = 50): PublicVisitorLog[] {
     return this.visitorBuffer
       .all()
       .slice(0, limit)
       .map((v) => {
-        const { rawIp: _rawIp, ...safe } = v;
-        return safe as VisitorLog;
+        const { rawIp, ...safe } = v;
+        void rawIp;
+        return safe;
       });
   }
 
@@ -357,6 +396,16 @@ export class DashboardService {
     );
     const requestsToday = allRequests.filter(
       (r) => new Date(r.timestamp).getTime() >= todayStart,
+    );
+
+    const visitorSessionsToday = new Set(
+      visitorsToday.map((visitor) => visitor.sessionId),
+    );
+    const visitorSessionsWeek = new Set(
+      visitorsWeek.map((visitor) => visitor.sessionId),
+    );
+    const visitorSessionsTotal = new Set(
+      allVisitors.map((visitor) => visitor.sessionId),
     );
 
     // Top pages
@@ -442,12 +491,48 @@ export class DashboardService {
           )
         : 0;
 
-    const uniqueIpsToday = new Set(visitorsToday.map((v) => v.ip)).size;
+    const uniqueIpsToday = new Set(visitorsToday.map((v) => v.rawIp)).size;
+
+    const webVitalsToday = this.webVitalBuffer
+      .all()
+      .filter((v) => new Date(v.timestamp).getTime() >= todayStart);
+    const webVitalNames: WebVitalRecord['metricName'][] = [
+      'TTFB',
+      'FCP',
+      'LCP',
+      'FID',
+      'CLS',
+      'INP',
+    ];
+    const webVitals = webVitalNames
+      .map((name) => {
+        const values = webVitalsToday
+          .filter((v) => v.metricName === name)
+          .sort((a, b) => a.metricValue - b.metricValue);
+        if (values.length === 0) return null;
+
+        const percentileIndex = Math.max(
+          0,
+          Math.ceil(values.length * 0.75) - 1,
+        );
+        const percentile = values[percentileIndex];
+
+        return {
+          name,
+          value:
+            name === 'CLS'
+              ? Math.round(percentile.metricValue * 1000) / 1000
+              : Math.round(percentile.metricValue),
+          rating: percentile.metricRating,
+          samples: values.length,
+        };
+      })
+      .filter((value): value is NonNullable<typeof value> => value !== null);
 
     return {
-      visitorsToday: visitorsToday.length,
-      visitorsThisWeek: visitorsWeek.length,
-      visitorsTotal: allVisitors.length,
+      visitorsToday: visitorSessionsToday.size,
+      visitorsThisWeek: visitorSessionsWeek.size,
+      visitorsTotal: visitorSessionsTotal.size,
       pageViewsToday: visitorsToday.length,
       uniqueIpsToday,
       topPages,
@@ -458,6 +543,9 @@ export class DashboardService {
       requestsToday: requestsToday.length,
       errorsToday,
       avgLatencyMs,
+      performance: {
+        webVitals,
+      },
     };
   }
 
@@ -505,13 +593,6 @@ export class DashboardService {
   // ─── Existing public API ────────────────────────────────────────────────
 
   getSummary(): DashboardSummaryResponse {
-    const projectFiles = this.listProjectFiles();
-    const skillFiles = this.listSkillFiles();
-    const totalLines = this.getCodeLineCount();
-    const projectCount = projectFiles.length;
-    const skillCount = skillFiles.length;
-    const codeVolume = Math.round(totalLines / 100) / 10;
-
     const analytics = this.getAnalytics();
     const health = this.getHealth();
 
@@ -527,8 +608,28 @@ export class DashboardService {
         subtext: `${analytics.visitorsThisWeek} this week`,
       },
       {
+        id: 'page-views-today',
+        label: 'Page Views Today',
+        value: `${analytics.pageViewsToday}`,
+        change: `${analytics.visitorsToday} unique sessions`,
+        trend: 'up',
+        icon: 'Eye',
+        color: 'bg-cyan-500',
+        subtext: `${analytics.visitorsThisWeek} unique sessions this week`,
+      },
+      {
+        id: 'unique-visitors-today',
+        label: 'Unique Visitors',
+        value: `${analytics.uniqueIpsToday}`,
+        change: `${analytics.visitorsToday} browser sessions`,
+        trend: 'up',
+        icon: 'Globe',
+        color: 'bg-indigo-500',
+        subtext: `${analytics.visitorsTotal} unique sessions recorded`,
+      },
+      {
         id: 'requests-today',
-        label: 'API Requests',
+        label: 'Server Requests',
         value: analytics.requestsToday > 0 ? `${analytics.requestsToday}` : '0',
         change:
           analytics.errorsToday > 0
@@ -540,34 +641,17 @@ export class DashboardService {
         subtext: `${analytics.avgLatencyMs}ms avg latency`,
       },
       {
-        id: 'projects',
-        label: 'Total Projects',
-        value: `${projectCount}+`,
-        change: `${Math.max(2, Math.round(projectCount / 4))} active surfaces`,
-        trend: 'up',
-        icon: 'FolderKanban',
-        color: 'bg-emerald-500',
-        subtext: `${projectCount} project files tracked`,
-      },
-      {
-        id: 'skills',
-        label: 'Technologies',
-        value: `${skillCount + 10}+`,
-        change: `${skillCount} workspace domains`,
-        trend: 'neutral',
-        icon: 'Code2',
-        color: 'bg-amber-500',
-        subtext: 'TypeScript, React, NestJS',
-      },
-      {
-        id: 'code-volume',
-        label: 'Code Volume',
-        value: `${Math.round(codeVolume)}k+`,
-        change: 'Lines of Code',
+        id: 'avg-latency',
+        label: 'Average Latency',
+        value: `${analytics.avgLatencyMs}ms`,
+        change:
+          analytics.errorsToday > 0
+            ? `${analytics.errorsToday} errors today`
+            : 'No errors',
         trend: 'up',
         icon: 'Zap',
-        color: 'bg-rose-500',
-        subtext: `Across ${projectCount} repositories`,
+        color: 'bg-amber-500',
+        subtext: `${analytics.requestsTotal} server requests recorded`,
       },
       {
         id: 'system-uptime',
@@ -583,22 +667,6 @@ export class DashboardService {
 
     return {
       metrics,
-      workStatus: {
-        availability: 'Available for Full-time & Freelance',
-        focus: 'Building CONSULTIFY & Exploring AI-driven Workspaces',
-        timezone: 'GMT+1 (Algiers, Algeria)',
-        location: 'Tebessa, Algeria · ESTIN Student',
-      },
-      highlights: {
-        featuredProject: {
-          name: 'CONSULTIFY',
-          slug: 'consultify',
-          tech: ['React', 'Next.js', 'Node.js', 'MongoDB', 'Tailwind CSS'],
-          status: 'In Active Development',
-        },
-        totalCommitsEstimate: Math.round(projectCount * 30),
-        linesOfCodeEstimate: `${Math.round(codeVolume)}k+`,
-      },
     };
   }
 
@@ -794,9 +862,14 @@ export class DashboardService {
             recentReqs.reduce((a, r) => a + r.latencyMs, 0) / recentReqs.length,
           )
         : 0;
+    const databaseStatus =
+      this.connection.readyState === 1 ? 'connected' : 'disconnected';
 
     return {
-      status: 'healthy',
+      status:
+        databaseStatus === 'connected' && memoryPercent < 90
+          ? 'healthy'
+          : 'degraded',
       uptimeSeconds,
       uptimeFormatted: `${hours}h ${minutes}m ${seconds}s`,
       memoryUsageMb,
@@ -806,7 +879,7 @@ export class DashboardService {
       cpuSystem: Math.round(cpu.system / 1000),
       nodeVersion: process.version,
       environment: process.env.NODE_ENV ?? 'development',
-      databaseStatus: 'connected',
+      databaseStatus,
       apiLatencyMs: avgLatencyMs,
       version: '1.0.0',
       requestsTotal: allReqs.length,

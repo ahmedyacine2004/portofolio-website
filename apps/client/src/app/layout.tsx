@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
 
+import { PortfolioTelemetry } from '@/components/analytics/portfolio-telemetry';
 import { AppShell } from '@/components/layout/app-shell';
 import { siteName, siteUrl } from '@/lib/site';
 import { QueryProvider } from '@/providers/query-provider';
@@ -217,6 +218,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         />
       </head>
       <body>
+        <PortfolioTelemetry />
         <ThemeProvider>
           <QueryProvider>
             <AppShell>{children}</AppShell>

@@ -2,7 +2,7 @@
 
 import type { AnalyticsSummary } from '@/types/dashboard.types';
 import { useTranslation } from '@/hooks/use-translation';
-import { Globe, Laptop, Monitor, Smartphone, Tablet, TrendingUp } from 'lucide-react';
+import { Gauge, Globe, Laptop, Monitor, Smartphone, Tablet, TrendingUp } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 interface DashboardAnalyticsProps {
@@ -33,6 +33,17 @@ function MiniBar({ pct, color }: { pct: number; color: string }) {
       <div className={`h-full rounded-full ${color}`} style={{ width: `${pct}%` }} />
     </div>
   );
+}
+
+function formatVitalValue(name: string, value: number): string {
+  if (name === 'CLS') return value.toFixed(3);
+  return `${Math.round(value)} ms`;
+}
+
+function getVitalRatingColor(rating: string): string {
+  if (rating === 'good') return 'text-emerald-500';
+  if (rating === 'poor') return 'text-rose-500';
+  return 'text-amber-500';
 }
 
 export function DashboardAnalytics({ analytics, isLoading }: DashboardAnalyticsProps) {
@@ -167,6 +178,37 @@ export function DashboardAnalytics({ analytics, isLoading }: DashboardAnalyticsP
                   </div>
                 );
               })}
+            </div>
+          )}
+        </div>
+
+        {/* Browser performance */}
+        <div className="rounded-sm bg-background p-3 shadow-gray-300 dark:shadow-[0_0_5px_rgba(255,255,255,0.015)]">
+          <h2 className="font-inter mb-2 flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+            <Gauge className="size-3" />
+            {t('dashboard.browserPerformance', 'Browser Performance')}
+          </h2>
+          {analytics.performance.webVitals.length === 0 ? (
+            <p className="py-2 text-center text-[7px] text-muted-foreground">
+              {t('dashboard.noPerformanceData', 'No browser performance samples yet.')}
+            </p>
+          ) : (
+            <div className="grid grid-cols-2 gap-x-3 gap-y-2">
+              {analytics.performance.webVitals.map((vital) => (
+                <div key={vital.name} className="flex items-center justify-between gap-2">
+                  <div>
+                    <span className="text-[7px] font-semibold text-foreground">{vital.name}</span>
+                    <p className="text-[5.5px] text-muted-foreground">
+                      {vital.samples} {t('dashboard.samples', 'samples')}
+                    </p>
+                  </div>
+                  <span
+                    className={`font-mono text-[7px] font-semibold ${getVitalRatingColor(vital.rating)}`}
+                  >
+                    {formatVitalValue(vital.name, vital.value)}
+                  </span>
+                </div>
+              ))}
             </div>
           )}
         </div>

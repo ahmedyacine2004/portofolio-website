@@ -64,17 +64,6 @@ export interface DashboardWorkStatus {
 
 export interface DashboardSummaryResponse {
   metrics: DashboardMetric[];
-  workStatus: DashboardWorkStatus;
-  highlights: {
-    featuredProject: {
-      name: string;
-      slug: string;
-      tech: string[];
-      status: string;
-    };
-    totalCommitsEstimate: number;
-    linesOfCodeEstimate: string;
-  };
 }
 
 export interface DashboardStatsResponse {
@@ -111,6 +100,8 @@ export interface VisitorLog {
   timestamp: string;
   sessionId: string;
 }
+
+export type PublicVisitorLog = Omit<VisitorLog, 'rawIp'>;
 
 export interface ApiRequestLog {
   id: string;
@@ -162,6 +153,26 @@ export interface AnalyticsSummary {
   requestsToday: number;
   errorsToday: number;
   avgLatencyMs: number;
+  performance: {
+    webVitals: WebVitalStat[];
+  };
+}
+
+export interface WebVitalStat {
+  name: 'TTFB' | 'FCP' | 'LCP' | 'FID' | 'CLS' | 'INP';
+  value: number;
+  rating: 'good' | 'needs-improvement' | 'poor';
+  samples: number;
+}
+
+export interface WebVitalRecord {
+  id: string;
+  page: string;
+  metricName: WebVitalStat['name'];
+  metricValue: number;
+  metricRating: WebVitalStat['rating'];
+  navigationType: string;
+  timestamp: string;
 }
 
 export interface SessionStats {

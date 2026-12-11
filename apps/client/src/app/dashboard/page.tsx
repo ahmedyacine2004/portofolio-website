@@ -6,25 +6,20 @@ import {
   Activity,
   AlertTriangle,
   Eye,
-  FolderKanban,
   Globe,
   LogOut,
   RefreshCw,
   Server,
   Users,
   Wifi,
-  Code2,
   Zap,
   ShieldCheck,
-  GraduationCap,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
-import { DashboardActivityFeed } from '@/components/dashboard/dashboard-activity-feed';
 import { DashboardAnalytics } from '@/components/dashboard/dashboard-analytics';
 import { DashboardRequestLog } from '@/components/dashboard/dashboard-request-log';
 import { DashboardSessions } from '@/components/dashboard/dashboard-sessions';
-import { DashboardStatistics } from '@/components/dashboard/dashboard-statistics';
 import { DashboardSystemHealth } from '@/components/dashboard/dashboard-system-health';
 import { DashboardVisitorLog } from '@/components/dashboard/dashboard-visitor-log';
 import { useDashboard } from '@/hooks/use-dashboard';
@@ -36,9 +31,6 @@ import { useAdminAuthStore } from '@/stores/admin-auth.store';
 const ICON_MAP: Record<string, LucideIcon> = {
   Users,
   Activity,
-  FolderKanban,
-  Code2,
-  GraduationCap,
   Zap,
   ShieldCheck,
   Eye,
@@ -89,61 +81,6 @@ function StatCard({ icon: Icon, label, value, sub, color, isLoading }: StatCardP
   );
 }
 
-// ─── Goal row ──────────────────────────────────────────────────────────────
-
-function GoalRow({
-  title,
-  category,
-  progress,
-  targetDate,
-  status,
-  statusLabel,
-}: {
-  title: string;
-  category: string;
-  progress: number;
-  targetDate: string;
-  status: string;
-  statusLabel: string;
-}) {
-  const statusColor =
-    status === 'active'
-      ? 'text-sky-600 dark:text-sky-400 bg-sky-500/10'
-      : status === 'completed'
-        ? 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10'
-        : 'text-muted-foreground bg-muted';
-
-  const barColor =
-    progress >= 90 ? 'bg-emerald-500' : progress >= 60 ? 'bg-sky-500' : 'bg-amber-500';
-
-  return (
-    <div>
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <p className="truncate font-inter text-[7.5px] font-semibold leading-tight">{title}</p>
-          <p className="text-[6px] text-muted-foreground">
-            {category} · {targetDate}
-          </p>
-        </div>
-        <div className="flex shrink-0 items-center gap-1">
-          <span
-            className={`rounded-xs px-1 py-px text-[5.5px] font-semibold uppercase ${statusColor}`}
-          >
-            {statusLabel}
-          </span>
-          <span className="font-mono text-[7px] font-bold">{progress}%</span>
-        </div>
-      </div>
-      <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-muted">
-        <div
-          className={`h-full rounded-full transition-all duration-700 ${barColor}`}
-          style={{ width: `${progress}%` }}
-        />
-      </div>
-    </div>
-  );
-}
-
 // ─── Page ─────────────────────────────────────────────────────────────────
 
 export default function DashboardPage() {
@@ -162,20 +99,10 @@ export default function DashboardPage() {
     }
   }, [isAuthenticated, refreshSession]);
 
-  const {
-    data,
-    isLoading,
-    isRefreshing,
-    hasError,
-    isLiveFeed,
-    lastUpdated,
-    activityFilter,
-    setActivityFilter,
-    refresh,
-  } = useDashboard();
+  const { data, isLoading, isRefreshing, hasError, isLiveFeed, lastUpdated, refresh } =
+    useDashboard();
 
   const metrics = useMemo(() => data.summary?.metrics ?? [], [data.summary]);
-  const activities = data.activity ?? [];
   const analytics = data.analytics;
   const sessions = data.sessions;
 
@@ -183,14 +110,14 @@ export default function DashboardPage() {
     switch (m.id) {
       case 'visitors-today':
         return t('dashboard.metrics.visitorsToday', m.label);
+      case 'page-views-today':
+        return t('dashboard.metrics.pageViewsToday', m.label);
+      case 'unique-visitors-today':
+        return t('dashboard.metrics.uniqueVisitorsToday', m.label);
       case 'requests-today':
         return t('dashboard.metrics.apiRequests', m.label);
-      case 'projects':
-        return t('dashboard.metrics.totalProjects', m.label);
-      case 'skills':
-        return t('dashboard.metrics.technologies', m.label);
-      case 'code-volume':
-        return t('dashboard.metrics.codeVolume', m.label);
+      case 'avg-latency':
+        return t('dashboard.metrics.averageLatency', m.label);
       case 'system-uptime':
         return t('dashboard.metrics.systemUptime', m.label);
       default:
@@ -200,12 +127,6 @@ export default function DashboardPage() {
 
   const getMetricSubtext = (m: { id: string; subtext?: string }) => {
     if (!m.subtext) return undefined;
-    if (m.id === 'code-volume' && m.subtext.includes('16 Repositories')) {
-      return t('dashboard.metrics.acrossRepos', m.subtext);
-    }
-    if (m.id === 'system-uptime' && m.subtext.toLowerCase().includes('backend offline')) {
-      return t('dashboard.metrics.backendOffline', m.subtext);
-    }
     return m.subtext;
   };
 
@@ -214,13 +135,6 @@ export default function DashboardPage() {
       return t('dashboard.metrics.unavailable', m.value);
     }
     return m.value;
-  };
-
-  const getGoalStatusLabel = (status: string) => {
-    if (status === 'active') return t('dashboard.statusActive', 'Active');
-    if (status === 'completed') return t('dashboard.statusCompleted', 'Completed');
-    if (status === 'planned') return t('dashboard.statusPlanned', 'Planned');
-    return status;
   };
 
   // ─── Unauthenticated gate ───────────────────────────────────────────────
@@ -328,7 +242,10 @@ export default function DashboardPage() {
             </span>
             <span className="size-1 rounded-full bg-muted-foreground/60" />
             <span>
-              {t('dashboard.telemetrySubtitle', 'Next.js + NestJS telemetry · refreshes every 15s')}
+              {t(
+                'dashboard.telemetrySubtitle',
+                'Portfolio page views + browser Web Vitals · refreshes every 15s',
+              )}
             </span>
           </div>
         </header>
@@ -339,7 +256,7 @@ export default function DashboardPage() {
             <AlertTriangle className="size-3 shrink-0" />
             {t(
               'dashboard.cachedWarning',
-              'Backend server is currently unreachable. Displaying cached fallback data. Live telemetry is unavailable.',
+              'Backend server is currently unreachable. No live telemetry is available.',
             )}
           </div>
         )}
@@ -381,84 +298,13 @@ export default function DashboardPage() {
               <DashboardVisitorLog visitors={data.visitors} isLoading={isLoading} />
             </div>
 
-            {/* Activity + Stats */}
-            <div className="grid gap-3 lg:grid-cols-[1.3fr_0.7fr]">
-              <DashboardActivityFeed
-                items={activities}
-                isLoading={isLoading}
-                filter={activityFilter}
-                onFilterChange={setActivityFilter}
-              />
-
-              <div className="space-y-3">
-                <DashboardSessions sessions={sessions} isLoading={isLoading} />
-                <DashboardStatistics stats={data.stats} isLoading={isLoading} />
-              </div>
-            </div>
+            <DashboardSessions sessions={sessions} isLoading={isLoading} />
           </div>
 
           {/* Right sidebar */}
           <aside className="space-y-3">
             {/* System health */}
             <DashboardSystemHealth health={data.health} isLoading={isLoading} />
-
-            {/* Goals */}
-            <div className="rounded-sm bg-background p-3 shadow-gray-300 dark:shadow-[0_0_5px_rgba(255,255,255,0.015)]">
-              <h2 className="font-inter text-[9px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
-                {t('dashboard.goalsProgress', 'Goals & Progress')}
-              </h2>
-              <div className="mt-3 space-y-3">
-                {isLoading
-                  ? Array.from({ length: 4 }).map((_, i) => (
-                      <div key={i} className="space-y-1 animate-pulse">
-                        <div className="h-2 w-32 rounded bg-muted" />
-                        <div className="h-1.5 w-full rounded-full bg-muted" />
-                      </div>
-                    ))
-                  : data.goals.map((g) => (
-                      <GoalRow key={g.id} {...g} statusLabel={getGoalStatusLabel(g.status)} />
-                    ))}
-              </div>
-            </div>
-
-            {/* Work status */}
-            <div className="rounded-sm bg-background p-3 shadow-gray-300 dark:shadow-[0_0_5px_rgba(255,255,255,0.015)]">
-              <h2 className="font-inter text-[9px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
-                {t('dashboard.workStatus', 'Work Status')}
-              </h2>
-              <div className="mt-3 space-y-1.5 text-[7.5px] text-foreground/80">
-                <p>
-                  {data.summary?.workStatus.availability === 'Available for Full-time & Freelance'
-                    ? t('dashboard.defaultAvailability', 'Available for Full-time & Freelance')
-                    : (data.summary?.workStatus.availability ??
-                      t('dashboard.defaultAvailability', 'Available for Full-time & Freelance'))}
-                </p>
-                <p>
-                  {data.summary?.workStatus.focus?.includes('CONSULTIFY')
-                    ? t(
-                        'dashboard.defaultFocus',
-                        'Building CONSULTIFY & exploring AI-driven workspaces',
-                      )
-                    : (data.summary?.workStatus.focus ??
-                      t(
-                        'dashboard.defaultFocus',
-                        'Building CONSULTIFY & exploring AI-driven workspaces',
-                      ))}
-                </p>
-                <p className="text-muted-foreground">
-                  {data.summary?.workStatus.timezone?.includes('Algiers')
-                    ? t('dashboard.defaultTimezone', 'GMT+1 (Algiers, Algeria)')
-                    : (data.summary?.workStatus.timezone ??
-                      t('dashboard.defaultTimezone', 'GMT+1 (Algiers, Algeria)'))}
-                </p>
-                <p className="text-muted-foreground">
-                  {data.summary?.workStatus.location?.includes('ESTIN')
-                    ? t('dashboard.defaultLocation', 'Tebessa, Algeria · ESTIN Student')
-                    : (data.summary?.workStatus.location ??
-                      t('dashboard.defaultLocation', 'Tebessa, Algeria · ESTIN Student'))}
-                </p>
-              </div>
-            </div>
 
             {/* Quick actions */}
             <div className="rounded-sm bg-background p-3 shadow-gray-300 dark:shadow-[0_0_5px_rgba(255,255,255,0.015)]">
