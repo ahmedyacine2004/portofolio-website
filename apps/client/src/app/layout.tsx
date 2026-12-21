@@ -91,7 +91,13 @@ export const metadata: Metadata = {
   },
 
   icons: {
-    icon: '/favicon.ico',
+    icon: [
+      {
+        url: '/favicon.ico?v=2',
+        sizes: '48x48',
+        type: 'image/x-icon',
+      },
+    ],
   },
 };
 
@@ -115,6 +121,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
               {
                 '@context': 'https://schema.org',
                 '@type': 'Person',
+                '@id': `${siteUrl}#person`,
                 name: 'Ahmed Yassine Abbane',
                 url: siteUrl.toString(),
                 jobTitle: 'Full-Stack Developer',
@@ -135,9 +142,14 @@ export default function RootLayout({ children }: RootLayoutProps) {
               {
                 '@context': 'https://schema.org',
                 '@type': 'WebSite',
-                name: `${siteName} Portfolio`,
+                '@id': `${siteUrl}#website`,
+                name: siteName,
+                alternateName: `${siteName} Portfolio`,
                 url: siteUrl.toString(),
                 inLanguage: 'en-US',
+                publisher: {
+                  '@id': `${siteUrl}#person`,
+                },
                 about: {
                   '@type': 'Person',
                   name: 'Ahmed Yassine Abbane',

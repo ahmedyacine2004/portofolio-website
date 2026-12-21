@@ -58,6 +58,7 @@ export function DetailsDialog({ triggerLabel, title, children }: DetailsDialogPr
         type="button"
         aria-haspopup="dialog"
         onClick={() => setIsOpen(true)}
+        suppressHydrationWarning
         className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-primary transition-colors hover:text-primary-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
       >
         {triggerLabel}
@@ -80,6 +81,7 @@ export function DetailsDialog({ triggerLabel, title, children }: DetailsDialogPr
               type="button"
               autoFocus
               onClick={() => dialogRef.current?.close()}
+              suppressHydrationWarning
               aria-label="Close details"
               className="flex size-8 shrink-0 items-center justify-center rounded-[8px] border border-border text-lg text-foreground-secondary transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >

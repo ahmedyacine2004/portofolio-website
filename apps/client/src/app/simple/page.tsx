@@ -15,10 +15,13 @@ import {
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { SimpleContactForm } from '@/components/home/simple-contact-form';
 import { SimpleBackToTop } from '@/components/home/simple-back-to-top';
-import { SimpleMobileNav } from '@/components/home/simple-mobile-nav';
 import { SimpleAvatarCard } from '@/components/home/simple-avatar-card';
 import { SimpleSelectedWork } from '@/components/home/simple-selected-work';
+import { SimpleSkillsSection } from '@/components/home/simple-skills-section';
+import { SimpleScroll3DTransition } from '@/components/home/simple-scroll-3d-transition';
 import { DetailsDialog, ParallaxSection } from '@/components/home/simple-portfolio-motion';
+import { simpleSkills } from '@/data/simple-skills';
+import { simpleScrollStories } from '@/data/simple-scroll-stories';
 import somiphosCertificate from '@/assets/images/experience/internships/somiphos.jpg';
 import algerieTelecomCertificate from '@/assets/images/experience/internships/algerie-telecom.jpg';
 import algerieTelecomLogo from '@/assets/images/experience/internships/Logo_Algérie_Télécom.png';
@@ -29,19 +32,6 @@ export const metadata: Metadata = {
   description:
     'Ahmed Yassine Abbane — full-stack web developer and graphic designer building digital experiences through code and design.',
 };
-
-const skills = [
-  'React',
-  'Next.js',
-  'TypeScript',
-  'Tailwind CSS',
-  'Node.js',
-  'NestJS',
-  'MongoDB',
-  'PostgreSQL',
-  'Figma',
-  'Docker',
-];
 
 const education: {
   period: string;
@@ -253,6 +243,12 @@ export default function SimplePortfolioPage() {
             </a>
             <a
               className="text-sm text-foreground-secondary transition-colors hover:text-primary"
+              href="#skills"
+            >
+              Skills
+            </a>
+            <a
+              className="text-sm text-foreground-secondary transition-colors hover:text-primary"
               href="#experience"
             >
               Experience
@@ -278,7 +274,6 @@ export default function SimplePortfolioPage() {
           </nav>
 
           <div className="flex items-center gap-2.5">
-            <SimpleMobileNav />
             <Link
               href="/studio"
               className="rounded-full border border-border px-3 py-2 text-[11px] font-semibold text-foreground-secondary transition-colors hover:border-primary hover:text-primary sm:px-4 sm:text-xs"
@@ -347,9 +342,17 @@ export default function SimplePortfolioPage() {
           </div>
         </ParallaxSection>
 
+        <SimpleScroll3DTransition story={simpleScrollStories.heroToWork} />
+
         <ParallaxSection>
           <SimpleSelectedWork />
         </ParallaxSection>
+
+        <SimpleScroll3DTransition story={simpleScrollStories.workToSkills} />
+
+        <SimpleSkillsSection />
+
+        <SimpleScroll3DTransition story={simpleScrollStories.skillsToExperience} />
 
         <ParallaxSection
           id="experience"
@@ -503,6 +506,8 @@ export default function SimplePortfolioPage() {
           </div>
         </ParallaxSection>
 
+        <SimpleScroll3DTransition story={simpleScrollStories.experienceToEducation} />
+
         <ParallaxSection
           id="education"
           className="scroll-mt-20 border-y border-border/70 bg-background-secondary/35"
@@ -608,6 +613,8 @@ export default function SimplePortfolioPage() {
           </div>
         </ParallaxSection>
 
+        <SimpleScroll3DTransition story={simpleScrollStories.educationToCertifications} />
+
         <ParallaxSection
           id="certifications"
           className="scroll-mt-20 mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20"
@@ -647,6 +654,8 @@ export default function SimplePortfolioPage() {
             </p>
           </div>
         </ParallaxSection>
+
+        <SimpleScroll3DTransition story={simpleScrollStories.certificationsToAbout} />
 
         <ParallaxSection
           id="about"
@@ -698,12 +707,12 @@ export default function SimplePortfolioPage() {
               </h3>
             </div>
             <div className="flex flex-wrap gap-2">
-              {skills.map((skill) => (
+              {simpleSkills.map(({ name }) => (
                 <span
-                  key={skill}
+                  key={name}
                   className="rounded-[8px] border border-border bg-card px-3 py-1.5 text-[11px] font-medium text-foreground-secondary transition-colors hover:border-primary/50 hover:text-primary"
                 >
-                  {skill}
+                  {name}
                 </span>
               ))}
             </div>
@@ -723,6 +732,8 @@ export default function SimplePortfolioPage() {
             </div>
           </div>
         </ParallaxSection>
+
+        <SimpleScroll3DTransition story={simpleScrollStories.aboutToContact} />
 
         <ParallaxSection>
           <SimpleContactForm />

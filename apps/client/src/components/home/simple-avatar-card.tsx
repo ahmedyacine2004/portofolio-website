@@ -18,6 +18,7 @@ export function SimpleAvatarCard() {
       <button
         type="button"
         onClick={() => setIsFlipped((current) => !current)}
+        suppressHydrationWarning
         aria-label={isFlipped ? 'Show portrait photo' : 'Flip card to see profile avatar'}
         aria-pressed={isFlipped}
         className="relative block h-[430px] w-full cursor-pointer rounded-lg text-left shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary [perspective:1800px]"

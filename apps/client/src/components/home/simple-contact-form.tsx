@@ -179,6 +179,7 @@ export function SimpleContactForm() {
                     aria-describedby={
                       errors[field.name] ? `simple-contact-${field.name}-error` : undefined
                     }
+                    suppressHydrationWarning
                     className="w-full rounded-[8px] border border-border bg-background px-3 py-2.5 text-xs outline-none transition-colors placeholder:text-foreground-tertiary focus:border-primary focus:ring-2 focus:ring-primary/15 aria-[invalid=true]:border-danger"
                     placeholder={field.placeholder}
                     disabled={isSubmitting}
@@ -216,6 +217,7 @@ export function SimpleContactForm() {
                     aria-describedby={
                       errors[field.name] ? `simple-contact-${field.name}-error` : undefined
                     }
+                    suppressHydrationWarning
                     className="w-full resize-y rounded-[8px] border border-border bg-background px-3 py-2.5 text-xs outline-none transition-colors placeholder:text-foreground-tertiary focus:border-primary focus:ring-2 focus:ring-primary/15 aria-[invalid=true]:border-danger"
                     placeholder={field.placeholder}
                     disabled={isSubmitting}
@@ -233,6 +235,7 @@ export function SimpleContactForm() {
                     aria-describedby={
                       errors[field.name] ? `simple-contact-${field.name}-error` : undefined
                     }
+                    suppressHydrationWarning
                     className="w-full rounded-[8px] border border-border bg-background px-3 py-2.5 text-xs outline-none transition-colors placeholder:text-foreground-tertiary focus:border-primary focus:ring-2 focus:ring-primary/15 aria-[invalid=true]:border-danger"
                     placeholder={field.placeholder}
                     disabled={isSubmitting}
@@ -270,6 +273,7 @@ export function SimpleContactForm() {
               <button
                 type="submit"
                 disabled={isSubmitting}
+                suppressHydrationWarning
                 className="inline-flex items-center gap-2 rounded-[8px] bg-primary px-5 py-2.5 text-xs font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 hover:bg-primary/90 disabled:pointer-events-none disabled:opacity-60"
               >
                 {isSubmitting ? (
