@@ -8,6 +8,7 @@ import { NestFactory } from '@nestjs/core';
 
 import { AppModule } from './app.module';
 import { GlobalExceptionFilter } from './common/filters/global-exception.filter';
+import { logger } from './common/logger';
 import { setupSwagger } from './common/swagger/swagger.config';
 
 async function bootstrap(): Promise<void> {
@@ -94,6 +95,6 @@ async function bootstrap(): Promise<void> {
 
   await app.listen(port);
 
-  console.log(`🚀 Server running on http://localhost:${port}/api`);
+  logger.success(`Server running on http://localhost:${port}/api`);
 }
 void bootstrap();

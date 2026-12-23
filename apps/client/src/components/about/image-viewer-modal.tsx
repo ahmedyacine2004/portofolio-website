@@ -2,6 +2,7 @@
 
 import { useDownload } from '@/hooks/use-download';
 import { useTheme } from '@/hooks/use-theme';
+import { logger } from '@/lib/logger';
 import { useImageViewerStore } from '@/stores/image-viewer.store';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -78,7 +79,7 @@ export function ImageViewerModal() {
       fileSize: activeImage.size,
       fileType: activeImage.type.toLowerCase() === 'png' ? 'png' : 'jpg',
       onError: (error) => {
-        console.error('Image download failed:', error);
+        logger.error('Image download failed', error);
       },
     });
   }, [activeImage, download]);

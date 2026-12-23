@@ -3,6 +3,8 @@
  * in the Download Manager
  */
 
+import { logger } from '@/lib/logger';
+
 export interface DownloadOptions {
   fileName: string;
   fileSize?: string;
@@ -73,7 +75,7 @@ export function triggerBrowserDownload(url: string, fileName: string): void {
     link.click();
     document.body.removeChild(link);
   } catch (error) {
-    console.error('Failed to trigger download:', error);
+    logger.error('Failed to trigger download', error);
     throw new Error(`Failed to download ${fileName}`);
   }
 }
@@ -100,23 +102,4 @@ export function getFileMetadata(
     fileSize,
     fileType,
   };
-}
-
-/**
- * Format current time for download timestamp
- */
-export function getTimestamp(): string {
-  return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-}
-
-/**
- * Validate if a URL is valid
- */
-export function isValidUrl(url: string): boolean {
-  try {
-    new URL(url, typeof window !== 'undefined' ? window.location.origin : '');
-    return true;
-  } catch {
-    return false;
-  }
 }

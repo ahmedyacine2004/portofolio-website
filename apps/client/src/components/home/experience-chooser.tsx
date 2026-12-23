@@ -302,7 +302,8 @@ export function ExperienceChooser() {
                 alt=""
                 width={16}
                 height={16}
-                className={`size-4 ${iconClassName}`}
+                className={`h-4 w-auto ${iconClassName}`}
+                style={{ height: '16px', width: 'auto' }}
               />
             </a>
           ))}

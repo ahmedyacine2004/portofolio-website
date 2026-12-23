@@ -12,7 +12,7 @@ export default async function AfterEffectsWorkspacePage() {
 
   return (
     <div className="h-full w-full overflow-y-auto">
-      <SkillDetailView category="design" skillKey="after-effects" />
+      <SkillDetailView category="design" skillKey="after-effects" fillViewport={false} />
       <AfterEffectsGallery projects={projects} />
     </div>
   );

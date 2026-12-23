@@ -50,6 +50,8 @@ From the repository root:
 - `npm run lint:server`
 - `npm run format`
 
+The repository uses a root npm workspace lockfile. Run dependency commands from the repository root instead of maintaining separate app lockfiles.
+
 ## Troubleshooting
 
 - If the frontend fails to start, verify that dependencies were installed correctly.
@@ -61,3 +63,4 @@ From the repository root:
 - Use the client and server terminals separately while developing.
 - Keep your environment variables scoped to the relevant app.
 - Run linting and builds before opening a pull request.
+- Keep source folders free of empty directories and generated TypeScript build-info files.

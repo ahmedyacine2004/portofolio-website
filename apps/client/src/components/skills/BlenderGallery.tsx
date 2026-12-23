@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { LazyVideo } from './LazyVideo';
 
 type BlenderMedia = {
   src: string;
@@ -12,26 +13,6 @@ type BlenderProject = {
   title: string;
   media: BlenderMedia[];
 };
-
-function BlenderVideo({ media, projectTitle }: { media: BlenderMedia; projectTitle: string }) {
-  return (
-    <video
-      autoPlay
-      loop
-      muted
-      playsInline
-      preload="metadata"
-      className="block bg-muted"
-      aria-label={`${projectTitle} - ${media.label}`}
-      style={{
-        width: '100%',
-        height: 'auto',
-      }}
-    >
-      <source src={media.src} type="video/mp4" />
-    </video>
-  );
-}
 
 const blenderProjects: BlenderProject[] = [
   {
@@ -229,7 +210,7 @@ export default function BlenderGallery() {
                       }}
                     />
                   ) : (
-                    <BlenderVideo media={media} projectTitle={project.title} />
+                    <LazyVideo src={media.src} label={`${project.title} - ${media.label}`} />
                   )}
                   <span className="absolute bottom-1 left-1 max-w-[calc(100%-0.5rem)] truncate rounded border border-border/50 bg-background/90 px-1 py-0.5 font-sans text-[9px] text-foreground shadow-sm">
                     {media.label}

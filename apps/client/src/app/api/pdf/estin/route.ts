@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { NextResponse } from 'next/server';
+import { logger } from '@/lib/logger';
 
 export const runtime = 'nodejs';
 
@@ -27,7 +28,7 @@ export async function GET() {
     });
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
-    console.error('[API /api/pdf/estin error]:', error);
+    logger.error('API /api/pdf/estin failed', error);
     return new NextResponse(`Server error: ${errorMessage}`, { status: 500 });
   }
 }

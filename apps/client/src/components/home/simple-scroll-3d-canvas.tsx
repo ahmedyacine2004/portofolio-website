@@ -9,7 +9,7 @@ import {
   useGLTF,
 } from '@react-three/drei';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Suspense, useEffect, useRef } from 'react';
+import { Suspense, useEffect, useMemo, useRef } from 'react';
 import type { MotionValue } from 'motion/react';
 import type { Group } from 'three';
 
@@ -40,6 +40,15 @@ function ScrollModel({ progress, reducedMotion, model }: ScrollSceneProps) {
   const groupRef = useRef<Group>(null);
   const { scene, animations } = useGLTF(model.path);
   const { actions } = useAnimations(animations, groupRef);
+  const modelScene = useMemo(() => {
+    if (!model.hiddenObjects?.length) return scene;
+
+    const clonedScene = scene.clone(true);
+    model.hiddenObjects.forEach((name) => {
+      clonedScene.getObjectByName(name)?.removeFromParent();
+    });
+    return clonedScene;
+  }, [model.hiddenObjects, scene]);
 
   useEffect(() => {
     const firstAnimation = animations[0];
@@ -104,7 +113,7 @@ function ScrollModel({ progress, reducedMotion, model }: ScrollSceneProps) {
   return (
     <group ref={groupRef}>
       <Center>
-        <primitive object={scene} />
+        <primitive object={modelScene} />
       </Center>
     </group>
   );

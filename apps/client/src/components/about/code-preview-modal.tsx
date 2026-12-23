@@ -14,6 +14,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { logger } from '@/lib/logger';
 
 type CodePreviewModalProps = {
   isOpen: boolean;
@@ -60,7 +61,7 @@ export function CodePreviewModal({
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
-      console.error('Failed to copy content:', err);
+      logger.error('Failed to copy content', err);
     }
   };
 

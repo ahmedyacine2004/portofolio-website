@@ -1,105 +1,7 @@
 'use client';
 
 import type { AfterEffectsGalleryProject } from '@/data/skills/aftereffects-gallery';
-import { useEffect, useRef, useState } from 'react';
-
-type VisibilityListener = (isVisible: boolean) => void;
-
-const visibilityListeners = new Map<Element, VisibilityListener>();
-let visibilityObserver: IntersectionObserver | null = null;
-
-function observeVideo(video: HTMLVideoElement, listener: VisibilityListener) {
-  if (typeof IntersectionObserver === 'undefined') {
-    listener(true);
-    return () => {};
-  }
-
-  if (!visibilityObserver) {
-    visibilityObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          visibilityListeners.get(entry.target)?.(entry.isIntersecting);
-        });
-      },
-      { rootMargin: '0px' },
-    );
-  }
-
-  visibilityListeners.set(video, listener);
-  visibilityObserver.observe(video);
-
-  return () => {
-    visibilityObserver?.unobserve(video);
-    visibilityListeners.delete(video);
-    if (visibilityListeners.size === 0) {
-      visibilityObserver?.disconnect();
-      visibilityObserver = null;
-    }
-  };
-}
-
-function AfterEffectsVideo({ src, label }: { src: string; label: string }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-  const [hasPlaybackError, setHasPlaybackError] = useState(false);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) {
-      return;
-    }
-
-    return observeVideo(video, setIsVisible);
-  }, []);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) {
-      return;
-    }
-
-    if (!isVisible) {
-      video.pause();
-      video.removeAttribute('src');
-      video.load();
-      return;
-    }
-
-    void video.play().catch((error: unknown) => {
-      if (error instanceof DOMException && error.name === 'AbortError') {
-        return;
-      }
-
-      setHasPlaybackError(true);
-    });
-  }, [isVisible]);
-
-  return (
-    <div className="relative">
-      <video
-        ref={videoRef}
-        src={isVisible ? src : undefined}
-        autoPlay={isVisible}
-        loop
-        muted
-        playsInline
-        preload="none"
-        aria-label={label}
-        className="block w-full bg-muted"
-        onError={() => {
-          if (isVisible) {
-            setHasPlaybackError(true);
-          }
-        }}
-      />
-      {hasPlaybackError && (
-        <span className="absolute inset-0 flex items-center justify-center bg-muted px-2 text-center font-sans text-xs text-muted-foreground">
-          Video unavailable
-        </span>
-      )}
-    </div>
-  );
-}
+import { LazyVideo } from './LazyVideo';
 
 export default function AfterEffectsGallery({
   projects,
@@ -143,7 +45,7 @@ export default function AfterEffectsGallery({
             <div className="mt-1 grid bg-background">
               {project.media.map((media) => (
                 <div key={media.src} className="relative min-w-0 overflow-hidden bg-muted">
-                  <AfterEffectsVideo src={media.src} label={`${project.title} - ${media.label}`} />
+                  <LazyVideo src={media.src} label={`${project.title} - ${media.label}`} />
                   <span className="absolute bottom-1 left-1 max-w-[calc(100%-0.5rem)] truncate rounded border border-border/50 bg-background/90 px-1 py-0.5 font-sans text-[9px] text-foreground shadow-sm">
                     {media.label}
                   </span>

@@ -9,6 +9,7 @@ export interface SimpleScrollModel {
   scale: number;
   rotation: readonly [number, number, number];
   position: readonly [number, number, number];
+  hiddenObjects?: readonly string[];
 }
 
 export interface SimpleScrollStory {
@@ -24,10 +25,11 @@ export interface SimpleScrollStory {
 export const simpleScrollStories = {
   heroToWork: {
     model: {
-      path: '/models/story/Lantern.glb',
-      scale: 0.12,
+      path: '/models/story/supplied/alienware-laptop.glb',
+      scale: 0.5,
       rotation: [0.08, 0.18, 0],
       position: [0, 0.15, 0],
+      hiddenObjects: ['1111111111111'],
     },
     intro: {
       eyebrow: 'The beginning',
@@ -54,8 +56,8 @@ export const simpleScrollStories = {
   },
   workToSkills: {
     model: {
-      path: '/models/story/ToyCar.glb',
-      scale: 30,
+      path: '/models/story/supplied/motherboard.glb',
+      scale: 0.35,
       rotation: [0.08, -0.22, 0],
       position: [0, -0.15, 0],
     },
@@ -84,8 +86,8 @@ export const simpleScrollStories = {
   },
   skillsToExperience: {
     model: {
-      path: '/models/story/AntiqueCamera.glb',
-      scale: 0.4,
+      path: '/models/story/supplied/robot-playground.glb',
+      scale: 0.9,
       rotation: [0.06, 0.3, 0],
       position: [0, 0.05, 0],
     },
@@ -114,8 +116,8 @@ export const simpleScrollStories = {
   },
   experienceToEducation: {
     model: {
-      path: '/models/story/CesiumMan.glb',
-      scale: 1.65,
+      path: '/models/story/supplied/desktop-pc.glb',
+      scale: 0.56,
       rotation: [0.02, -0.16, 0],
       position: [0, -0.15, 0],
     },
@@ -144,8 +146,8 @@ export const simpleScrollStories = {
   },
   educationToCertifications: {
     model: {
-      path: '/models/story/Fox.glb',
-      scale: 0.04,
+      path: '/models/story/supplied/keyboard.glb',
+      scale: 0.1,
       rotation: [0.02, 0.24, 0],
       position: [0, -0.1, 0],
     },
@@ -174,8 +176,8 @@ export const simpleScrollStories = {
   },
   certificationsToAbout: {
     model: {
-      path: '/models/story/IridescenceLamp.glb',
-      scale: 6,
+      path: '/models/story/supplied/mouse.glb',
+      scale: 0.0028,
       rotation: [0.08, -0.18, 0],
       position: [0, 0.1, 0],
     },
@@ -204,8 +206,8 @@ export const simpleScrollStories = {
   },
   aboutToContact: {
     model: {
-      path: '/models/story/WaterBottle.glb',
-      scale: 10,
+      path: '/models/story/supplied/cpu-destruction.glb',
+      scale: 24,
       rotation: [0.08, 0.18, 0],
       position: [0, -0.05, 0],
     },

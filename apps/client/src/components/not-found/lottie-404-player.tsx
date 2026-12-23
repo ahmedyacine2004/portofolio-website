@@ -2,6 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
+import { logger } from '@/lib/logger';
 
 const Lottie = dynamic(() => import('lottie-react'), { ssr: false });
 
@@ -25,7 +26,7 @@ export function Lottie404Player({ className }: Lottie404PlayerProps) {
         if (isMounted) setAnimationData(data);
       })
       .catch((err) => {
-        console.error('Lottie 404 animation load error:', err);
+        logger.error('Lottie 404 animation load error', err);
         if (isMounted) setHasError(true);
       });
 

@@ -1,6 +1,7 @@
 'use client';
 
 import { useTheme } from '@/hooks/use-theme';
+import { logger } from '@/lib/logger';
 import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 
@@ -17,8 +18,6 @@ export function LottiePlayer({ className }: LottiePlayerProps) {
 
   useEffect(() => {
     let isMounted = true;
-    setAnimationData(null);
-    setHasError(false);
 
     // Use dark variant (white text) in dark mode, original (black text) in light mode
     const file =
@@ -30,10 +29,13 @@ export function LottiePlayer({ className }: LottiePlayerProps) {
         return res.json();
       })
       .then((data) => {
-        if (isMounted) setAnimationData(data);
+        if (isMounted) {
+          setAnimationData(data);
+          setHasError(false);
+        }
       })
       .catch((err) => {
-        console.error('Lottie animation load error:', err);
+        logger.error('Lottie animation load error', err);
         if (isMounted) setHasError(true);
       });
 

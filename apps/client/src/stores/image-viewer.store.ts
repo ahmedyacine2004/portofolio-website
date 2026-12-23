@@ -39,7 +39,7 @@ type ImageViewerStore = {
 };
 
 // Default gallery shown in image viewer as seen in Image 3 screenshot
-export const DEFAULT_GALLERY_IMAGES: ImageMedia[] = [
+const DEFAULT_GALLERY_IMAGES: ImageMedia[] = [
   {
     id: 'img-1',
     name: 'avatar.png',

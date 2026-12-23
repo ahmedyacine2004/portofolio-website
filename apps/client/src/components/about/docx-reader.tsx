@@ -1,8 +1,10 @@
 'use client';
 
 import DocxIcon from '@/assets/icons/docx.svg';
+import { useDocxDocument } from '@/hooks/use-docx-document';
 import { useDownload } from '@/hooks/use-download';
 import { useTheme } from '@/hooks/use-theme';
+import { logger } from '@/lib/logger';
 import {
   AlertTriangle,
   Bell,
@@ -17,7 +19,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import Image from 'next/image';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { AboutTabBar } from './about-tab-bar';
 
 type DocxReaderProps = {
@@ -43,102 +45,11 @@ export function DocxReader({
   const isDark = theme === 'dark';
   const { download } = useDownload();
 
-  const [docxBuffer, setDocxBuffer] = useState<ArrayBuffer | null>(null);
   const [zoom, setZoom] = useState(100);
-  const [wordCount, setWordCount] = useState(0);
-  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle');
-  const [isLoading, setIsLoading] = useState(true);
-  const [loadError, setLoadError] = useState<string | null>(null);
 
   const documentContainerRef = useRef<HTMLDivElement>(null);
-  const docxRenderRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    async function loadDocx() {
-      setIsLoading(true);
-      setLoadError(null);
-      setDocxBuffer(null);
-      setWordCount(0);
-      setCopyStatus('idle');
-
-      try {
-        const response = await fetch(file, {
-          cache: 'no-store',
-          headers: {
-            Pragma: 'no-cache',
-            'Cache-Control': 'no-cache',
-          },
-        });
-
-        const contentType = response.headers.get('content-type') || '';
-
-        // Handle HTML 404 or server error responses
-        if (!response.ok || contentType.includes('text/html')) {
-          if (response.status === 404) {
-            throw new Error(
-              `DOCX file or API endpoint not found. Verify "${fileName}" is placed in "apps/client/public/documents/".`,
-            );
-          }
-          const rawText = await response.text().catch(() => '');
-          throw new Error(
-            rawText.startsWith('<!DOCTYPE') || rawText.startsWith('<html')
-              ? `Route returned 404 HTML page (${response.status}). Check route path.`
-              : rawText || `Request failed (${response.status} ${response.statusText})`,
-          );
-        }
-
-        const buffer = await response.arrayBuffer();
-
-        if (!buffer.byteLength) {
-          throw new Error('Received an empty file buffer (0 bytes).');
-        }
-
-        if (cancelled) return;
-        setDocxBuffer(buffer);
-      } catch (error) {
-        if (cancelled) return;
-        console.error('Failed to load DOCX:', error);
-        setLoadError(error instanceof Error ? error.message : 'Unable to load DOCX file.');
-      } finally {
-        if (!cancelled) {
-          setIsLoading(false);
-        }
-      }
-    }
-
-    void loadDocx();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [file, fileName]);
-
-  useEffect(() => {
-    if (!docxBuffer || !docxRenderRef.current) return;
-
-    const renderContainer = docxRenderRef.current;
-    renderContainer.innerHTML = '';
-
-    import('docx-preview')
-      .then(async ({ renderAsync }) => {
-        await renderAsync(docxBuffer, renderContainer, undefined, {
-          className: 'docx-preview-wrapper',
-          inWrapper: true,
-          ignoreWidth: false,
-          ignoreHeight: false,
-          experimental: true,
-        });
-
-        const documentText = renderContainer.innerText.trim();
-        setWordCount(documentText ? documentText.split(/\s+/).length : 0);
-      })
-      .catch((error) => {
-        console.error('Error rendering DOCX layout:', error);
-        setLoadError('Failed to format and render DOCX content.');
-      });
-  }, [docxBuffer]);
+  const { copyStatus, docxRenderRef, isLoading, loadError, setCopyStatus, wordCount } =
+    useDocxDocument(file, fileName);
 
   const zoomIn = useCallback(() => {
     setZoom((value) => Math.min(value + ZOOM_STEP, MAX_ZOOM));
@@ -158,7 +69,7 @@ export function DocxReader({
       url: file,
       fileType: 'doc',
       onError: (error) => {
-        console.error('Download failed:', error);
+        logger.error('Download failed', error);
       },
     });
   }, [file, fileName, download]);
@@ -174,10 +85,10 @@ export function DocxReader({
       await navigator.clipboard.writeText(documentText);
       setCopyStatus('copied');
     } catch (error) {
-      console.error('Unable to copy DOCX text:', error);
+      logger.error('Unable to copy DOCX text', error);
       setCopyStatus('error');
     }
-  }, []);
+  }, [docxRenderRef, setCopyStatus]);
 
   const handlePrint = useCallback(() => {
     window.print();
@@ -193,7 +104,7 @@ export function DocxReader({
         await documentContainerRef.current.requestFullscreen();
       }
     } catch (error) {
-      console.error('Unable to toggle fullscreen:', error);
+      logger.error('Unable to toggle fullscreen', error);
     }
   }, []);
 

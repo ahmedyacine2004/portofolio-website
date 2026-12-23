@@ -22,12 +22,13 @@
     "lint:server": "npm run lint --workspace=server",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
-    "clean": "node scripts/clean.js",
+    "postinstall": "patch-package",
     "prepare": "husky"
   },
   "devDependencies": {
     "husky": "^9.1.7",
     "lint-staged": "^17.3.0",
+    "patch-package": "^8.0.1",
     "prettier": "^3.9.6"
   },
   "lint-staged": {

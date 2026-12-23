@@ -110,6 +110,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
     <html
       lang="en"
       data-theme="dark"
+      data-scroll-behavior="smooth"
       className={cn(inter.variable, beni.variable, geistMono.variable, 'font-sans')}
       suppressHydrationWarning
     >

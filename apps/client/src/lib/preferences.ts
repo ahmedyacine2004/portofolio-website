@@ -65,7 +65,7 @@ export type AccentTokenSet = {
   primaryForeground: string;
 };
 
-export const ACCENT_PALETTES: Record<
+const ACCENT_PALETTES: Record<
   string,
   {
     dark: AccentTokenSet;
@@ -200,7 +200,7 @@ export const ACCENT_PALETTES: Record<
   },
 };
 
-export const parseScale = (value: string) => {
+const parseScale = (value: string) => {
   const numericValue = Number.parseFloat(value.replace('%', '')) || 100;
   return numericValue / 100;
 };

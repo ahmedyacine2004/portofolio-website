@@ -3,6 +3,7 @@
 import { ProjectsSecondarySidebar } from '@/components/layout/secondary/projects-secondary-sidebar';
 import { useDownload } from '@/hooks/use-download';
 import { useTranslation } from '@/hooks/use-translation';
+import { logger } from '@/lib/logger';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowUpRight,
@@ -57,7 +58,7 @@ export default function ProjectsPage() {
       url: '/documents/Ahmed-Yassine-Abbane-CV.pdf',
       fileType: 'pdf',
       onError: (error) => {
-        console.error('CV download failed:', error);
+        logger.error('CV download failed', error);
       },
     });
   };

@@ -1,0 +1,13 @@
+diff --git a/node_modules/three/build/three.core.js b/node_modules/three/build/three.core.js
+index 0bb9262..945c2d4 100644
+--- a/node_modules/three/build/three.core.js
++++ b/node_modules/three/build/three.core.js
+@@ -56269,8 +56269,6 @@ class Clock {
+ 		 */
+ 		this.running = false;
+ 
+-		warn( 'Clock: This module has been deprecated. Please use THREE.Timer instead.' ); // @deprecated, r183
+-
+ 	}
+ 
+ 	/**

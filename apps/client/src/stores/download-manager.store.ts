@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { logger } from '@/lib/logger';
 
 export type DownloadStatus = 'queued' | 'downloading' | 'completed' | 'failed' | 'cancelled';
 
@@ -56,7 +57,7 @@ const loadDownloadsFromStorage = (): DownloadItem[] => {
     const sevenDaysAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
     return parsed.filter((item) => (item.startTime || 0) > sevenDaysAgo);
   } catch (error) {
-    console.error('Failed to load downloads from storage:', error);
+    logger.error('Failed to load downloads from storage', error);
     return [];
   }
 };
@@ -73,7 +74,7 @@ const saveDownloadsToStorage = (items: DownloadItem[]): void => {
 
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(recentItems));
   } catch (error) {
-    console.error('Failed to save downloads to storage:', error);
+    logger.error('Failed to save downloads to storage', error);
   }
 };
 

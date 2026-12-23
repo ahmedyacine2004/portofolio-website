@@ -9,7 +9,7 @@ export const metadata = {
 export default function BlenderWorkspacePage() {
   return (
     <div className="h-full w-full overflow-y-auto">
-      <SkillDetailView category="design" skillKey="blender" />
+      <SkillDetailView category="design" skillKey="blender" fillViewport={false} />
       <BlenderGallery />
     </div>
   );

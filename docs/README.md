@@ -15,6 +15,7 @@ This directory contains the technical documentation for the portfolio applicatio
 - [Architecture](./architecture.md) — system structure and design decisions
 - [Frontend](./frontend.md) — client-side architecture and conventions
 - [Backend](./backend.md) — server-side architecture and modules
+- [Logging](./logging.md) — shared logger usage and conventions
 - [API](./api.md) — endpoints, conventions, and payload patterns
 - [Components](./components.md) — reusable UI component guidance
 - [Forms](./forms.md) — form architecture and validation patterns

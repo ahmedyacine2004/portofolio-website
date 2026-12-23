@@ -1,5 +1,6 @@
 import { useDownload } from '@/hooks/use-download';
 import { useTranslation } from '@/hooks/use-translation';
+import { logger } from '@/lib/logger';
 import { BriefcaseBusiness, Code2, FileText, Sparkles, Zap } from 'lucide-react';
 import Link from 'next/link';
 
@@ -17,7 +18,7 @@ export function HomeCards({ variant = 'desktop' }: HomeCardsProps) {
       url: '/documents/Ahmed-Yassine-Abbane-CV.pdf',
       fileType: 'pdf',
       onError: (error) => {
-        console.error('CV download failed:', error);
+        logger.error('CV download failed', error);
       },
     });
   };

@@ -605,9 +605,11 @@ const tabs: DetailTab[] = ['focus', 'approach', 'stack'];
 export default function SkillDetailView({
   category,
   skillKey,
+  fillViewport = true,
 }: {
   category: SkillGroup;
   skillKey: SkillKey;
+  fillViewport?: boolean;
 }) {
   const { t, tObject, tArray } = useTranslation();
   const [activeTab, setActiveTab] = useState<DetailTab>('focus');
@@ -645,7 +647,11 @@ export default function SkillDetailView({
   );
 
   return (
-    <main className="h-full w-full overflow-y-auto rounded-[8px] border border-border/50 bg-background p-3 text-foreground shadow-sm">
+    <main
+      className={`w-full rounded-[8px] border border-border/50 bg-background p-3 text-foreground shadow-sm ${
+        fillViewport ? 'h-full overflow-y-auto' : ''
+      }`}
+    >
       <div className="grid gap-3 lg:grid-cols-[220px_minmax(0,1fr)]">
         <aside className="rounded-[8px] border border-border/40 bg-card p-2">
           <div className="px-2 pb-2 pt-1">

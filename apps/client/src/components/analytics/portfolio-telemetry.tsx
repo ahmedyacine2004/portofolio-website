@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useReportWebVitals } from 'next/web-vitals';
 
 import { env } from '@/lib/env';
+import { logger } from '@/lib/logger';
 
 const SESSION_KEY = 'portfolio-analytics-session';
 const TRACKING_ENDPOINT = `${env.apiUrl}/dashboard/track`;
@@ -47,6 +48,7 @@ function getSessionId(): string {
 }
 
 function sendTelemetry(event: TelemetryEvent): void {
+  if (process.env.NODE_ENV !== 'production') return;
   if (window.location.pathname === '/dashboard') return;
 
   void fetch(TRACKING_ENDPOINT, {
@@ -56,9 +58,7 @@ function sendTelemetry(event: TelemetryEvent): void {
     keepalive: true,
     credentials: 'omit',
   }).catch((error: unknown) => {
-    if (process.env.NODE_ENV === 'development') {
-      console.warn('Portfolio telemetry could not be sent.', error);
-    }
+    logger.warn('Portfolio telemetry could not be sent', error);
   });
 }
 

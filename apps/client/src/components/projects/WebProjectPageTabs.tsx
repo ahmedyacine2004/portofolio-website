@@ -59,7 +59,7 @@ function slugify(text: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
-export function ProjectPageTabs() {
+function ProjectPageTabs() {
   const pathname = usePathname();
   const { t } = useTranslation();
   const segments = pathname.split('/');

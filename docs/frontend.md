@@ -26,6 +26,16 @@ Key folders include:
 - `src/services` — API service wrappers
 - `src/stores` — local UI state and client-side interactions
 
+## Separation of concerns
+
+- Route files compose components and pass route-specific data.
+- Components render UI and delegate stateful behavior to hooks.
+- Hooks own effects, async loading, and browser interactions.
+- `src/lib` contains shared, non-React utilities and the browser logger.
+- Data modules contain static content and typed domain data.
+
+The document reader components use dedicated hooks for DOCX and PDF loading so the presentation files do not mix network, rendering, and UI concerns.
+
 ## Routing
 
 The app uses the Next.js App Router. Page routes are defined in the `app` directory, with layout and page components kept close to the route they belong to.
@@ -36,6 +46,7 @@ The app uses the Next.js App Router. Page routes are defined in the `app` direct
 - Keep components small and focused.
 - Reuse shared UI primitives before introducing one-off implementations.
 - Maintain dark/light theme compatibility and accessible interaction states.
+- Use the shared logger from `src/lib/logger.ts`; do not call browser console methods directly.
 
 ## 3D experience notes
 

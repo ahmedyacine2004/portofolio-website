@@ -340,7 +340,8 @@ export default function ContactPage() {
                               alt={item.label}
                               width={16}
                               height={16}
-                              className="size-4"
+                              className="h-4 w-auto"
+                              style={{ height: '16px', width: 'auto' }}
                             />
                           ) : (
                             <Icon className="size-4" />

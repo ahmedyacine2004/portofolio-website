@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { NextRequest, NextResponse } from 'next/server';
+import { logger } from '@/lib/logger';
 
 export const runtime = 'nodejs';
 
@@ -38,7 +39,7 @@ export async function GET(request: NextRequest) {
     });
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
-    console.error('[API /api/docx error]:', error);
+    logger.error('API /api/docx failed', error);
     return new NextResponse(`Server error: ${errorMessage}`, { status: 500 });
   }
 }
